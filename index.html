@@ -40,7 +40,7 @@
 .expStimulus{font-size:30px;font-weight:800;text-align:center;letter-spacing:2px;padding:18px 8px;margin:8px 0;background:#0d192a;border-radius:10px}
 .expPrimary{width:100%;margin-top:8px;background:#1b4549;border-color:var(--mint)}
  .treeChildren[hidden]{display:none!important}button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.treeHead,.treeNode,.subtopic,.connections button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}#stage canvas{display:block;width:100%;height:100%;touch-action:none;overscroll-behavior:contain}#studyCard{scroll-margin-top:12px}#studyCard button{min-height:42px}#tree button:focus-visible,#studyCard button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head>
+</head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
 <div id="tools"><button id="natural" class="active">Realistický preparát</button><button id="atlas">Medicínsky atlas</button><button id="reset">Reset pohľadu</button></div>
 <div id="stage"><div id="loading">Pripájam anatomický 3D model…<small>Načítavam model z NIH. Ak sa do 25 sekúnd nezobrazí, ukážem konkrétnu chybu namiesto nekonečného čakania.</small></div><div id="status">Spúšťam 3D vykresľovanie</div><div id="hint">Otáčanie: potiahni prstom<br>Priblíženie: dva prsty</div></div>
@@ -75,11 +75,11 @@
 <div id="glossaryList"></div>
 </div>
 </section></div>
-<script>window.__neuroModuleStarted=false;window.setTimeout(()=>{if(!window.__neuroModuleStarted){const l=document.querySelector('#loading'),st=document.querySelector('#status');if(l){l.innerHTML='3D modul sa v tomto prehliadači nespustil.<small>Pravdepodobne sa nepodarilo načítať knižnicu Three.js z externého CDN. Skús otvoriť stránku priamo v Chrome alebo obnoviť stránku.</small><br><br><a href="https://3d.nih.gov/entries/3DPX-020960" target="_blank" rel="noopener">Otvoriť anatomický model na NIH</a>';st.textContent='Chyba spustenia 3D modulu';}}},10000);</script>
+<script>window.__neuroModuleStarted=false;window.__neuroModuleError='';window.addEventListener('error',e=>{window.__neuroModuleError=e.message||'Chyba pri načítaní JavaScript modulu';},true);window.addEventListener('unhandledrejection',e=>{window.__neuroModuleError=String(e.reason&&e.reason.message||e.reason||'Odmietnuté načítanie modulu');});window.setTimeout(()=>{if(!window.__neuroModuleStarted){const l=document.querySelector('#loading'),st=document.querySelector('#status');if(l){l.innerHTML='3D modul sa nespustil.<small>'+(window.__neuroModuleError?'Zachytená chyba: '+window.__neuroModuleError:'Prehliadač zablokoval alebo nedokončil načítanie knižníc 3D grafiky.')+'</small><br><br><a href="https://3d.nih.gov/entries/3DPX-020960" target="_blank" rel="noopener">Otvoriť anatomický model na NIH</a>';st.textContent='Chyba spustenia 3D modulu';}}},12000);</script>
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as THREE from 'https://esm.sh/three@0.160.0';
+import {OrbitControls} from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import {GLTFLoader} from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 window.__neuroModuleStarted=true;
 const stage=document.querySelector('#stage'),load=document.querySelector('#loading'),status=document.querySelector('#status');
 const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(36,1,.01,100);camera.position.set(0,.5,4);
