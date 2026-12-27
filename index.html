@@ -127,6 +127,17 @@
 .illusionQuestion button{background:#fff;color:#17232a;border-color:#a9a39a}
 .advFeedback{margin-top:12px;line-height:1.55}
 @media(max-width:600px){.advancedExp{padding:14px}.advExpTabs button{flex:1 1 42%}.advExpCard{padding:12px}}
+
+/* Prepojenie psychológie a neuroanatómie */
+.brainPsychBridge{margin:28px 0;padding:20px;border:1px solid rgba(126,190,190,.25);border-radius:20px;background:rgba(13,28,40,.5)}
+.brainPsychBridge h2{margin-top:0}.bridgeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.bridgeCard{padding:15px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid rgba(126,190,190,.17)}
+.bridgeCard h3{margin:0 0 8px}.bridgeCard p{line-height:1.55;margin:0 0 12px}
+.bridgeCard button{width:100%;min-height:44px;padding:10px 12px;border:1px solid rgba(126,190,190,.4);border-radius:11px;background:#193746;color:#eef8f7;font:inherit;cursor:pointer;touch-action:manipulation}
+.bridgeCard button:active{background:#28665f}
+.bridgeFeedback,.bridgeNote{padding:13px;border-radius:12px;background:rgba(120,170,170,.1);line-height:1.55}
+.bridgeNote{font-size:.92em}
+@media(max-width:650px){.brainPsychBridge{padding:14px}.bridgeGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -329,6 +340,39 @@
 <p class="advExpCaution"><strong>Dôležité:</strong> reakčný čas ovplyvňuje dotyková latencia, obnovovacia frekvencia displeja, prehliadač, únava, pozornosť aj okolité podmienky. Čísla z rôznych zariadení preto nemožno priamo porovnávať.</p>
 </section>
 </div>
+
+<section id="brainPsychBridge" class="brainPsychBridge">
+<h2>Prepojenie · Mozog a psychologické javy</h2>
+<p class="intro">Psychologické procesy nevznikajú v jednom izolovanom „centre“. Sú výsledkom spolupráce viacerých oblastí a nervových okruhov. Vyber jav, pozri si zapojené štruktúry a skús ich nájsť v 3D modeli.</p>
+<div class="bridgeGrid">
+<article class="bridgeCard">
+<h3>Pamäť a učenie</h3><p><strong>Hipokampus, prefrontálna kôra a spánkové oblasti.</strong> Hipokampus pomáha vytvárať nové epizodické spomienky; prefrontálne siete podporujú pracovnú pamäť a stratégie učenia. Ukladanie spomienok sa mení v čase a zapája rozsiahle siete.</p><button type="button" data-bridge="memory">Nájsť v 3D mozgu</button>
+</article>
+<article class="bridgeCard">
+<h3>Strach a emočné učenie</h3><p><strong>Amygdala, hipokampus, prefrontálna kôra a autonómne okruhy.</strong> Amygdala pomáha spracovať biologicky a emočne významné podnety; hipokampus pridáva kontext a prefrontálne siete sa podieľajú na regulácii a prehodnocovaní.</p><button type="button" data-bridge="emotion">Nájsť v 3D mozgu</button>
+</article>
+<article class="bridgeCard">
+<h3>Pozornosť a orientácia</h3><p><strong>Temenná a čelná kôra, talamus a zmyslové oblasti.</strong> Pozornosť pomáha vyberať relevantné informácie. Rôzne siete sa podieľajú na udržiavaní cieľa, presúvaní pozornosti a filtrovaní podnetov.</p><button type="button" data-bridge="attention">Nájsť v 3D mozgu</button>
+</article>
+<article class="bridgeCard">
+<h3>Rozhodovanie a sebaregulácia</h3><p><strong>Prefrontálna kôra, bazálne gangliá a cingulárna kôra.</strong> Tieto okruhy spolupracujú pri hodnotení možností, učení z následkov, výbere konania a sledovaní konfliktu či námahy.</p><button type="button" data-bridge="decision">Nájsť v 3D mozgu</button>
+</article>
+<article class="bridgeCard">
+<h3>Motivácia a odmena</h3><p><strong>Dopamínové dráhy, ventrálne striatum, prefrontálna kôra a ďalšie oblasti.</strong> Dopamín sa podieľa na učení z predikcie odmeny, motivácii a výbere konania. Nie je to jednoducho „chemikália šťastia“.</p><button type="button" data-bridge="reward">Nájsť v 3D mozgu</button>
+</article>
+<article class="bridgeCard">
+<h3>Jazyk a porozumenie</h3><p><strong>Spánkové a čelné jazykové siete.</strong> Porozumenie a tvorba reči vznikajú v spolupráci viacerých oblastí dominantnej hemisféry; presné zapojenie sa líši podľa úlohy a človeka.</p><button type="button" data-bridge="language">Nájsť v 3D mozgu</button>
+</article>
+<article class="bridgeCard">
+<h3>Pohyb a návyky</h3><p><strong>Motorická kôra, bazálne gangliá, talamus a mozoček.</strong> Motorické okruhy plánujú a vykonávajú pohyby, dolaďujú ich načasovanie a pomáhajú učiť sa pohybové zručnosti a návyky.</p><button type="button" data-bridge="movement">Nájsť v 3D mozgu</button>
+</article>
+<article class="bridgeCard">
+<h3>Stres a telesná reakcia</h3><p><strong>Hypotalamus, mozgový kmeň, amygdala a prefrontálne siete.</strong> Mozog koordinuje hormonálne a autonómne reakcie na záťaž. Ich priebeh závisí od situácie, predchádzajúcich skúseností aj telesného stavu.</p><button type="button" data-bridge="stress">Nájsť v 3D mozgu</button>
+</article>
+</div>
+<div id="bridgeFeedback" class="bridgeFeedback" aria-live="polite">Vyber jednu tému. Model sa pokúsi zvýrazniť súvisiace anatomické oblasti.</div>
+<p class="bridgeNote"><strong>Ako to čítať:</strong> zvýraznenie v 3D modeli je orientačná anatomická pomôcka, nie presná mapa psychologickej funkcie. Jedna oblasť môže participovať na viacerých procesoch a jeden proces zvyčajne zahŕňa viacero oblastí.</p>
+</section>
 <div id="glossary" class="glossary">
 <h2>Slovník neurovedy a psychológie</h2>
 <p class="intro">Krátke a presné vysvetlenia základných pojmov. Vyhľadaj pojem a otvor si jeho význam aj príklad.</p>
@@ -365,6 +409,25 @@ function meshColor(m){const n=(m.name||'').toLowerCase().replace(/[_-]/g,' ');co
 let selectedMeshes=new Set(),cameraGoal=null,targetGoal=null;
 function paint(){meshes.forEach(m=>{let base=baseMats.get(m);if(!base)return;setMat(m,base);if(atlas){let col=meshColor(m);m.material.color.copy(col);m.material.emissive.copy(col);m.material.emissiveIntensity=.055;}if(selectedMeshes.has(m)){m.material=m.material.clone();m.material.emissive=new THREE.Color(0x45fff0);m.material.emissiveIntensity=.85;}});}
 function focus(mesh,label,group){selectedMeshes=new Set(group||(mesh?[mesh]:[]));paint();document.querySelector('#selected').textContent=label||mesh?.name||'Celý mozog';if(mesh){let box=new THREE.Box3();(group||[mesh]).forEach(m=>box.expandByObject(m));let center=box.getCenter(new THREE.Vector3());targetGoal=center.clone();let dir=camera.position.clone().sub(controls.target).normalize();if(dir.lengthSq()<.01)dir.set(0,.2,1);cameraGoal=center.clone().add(dir.multiplyScalar(2.2));}}
+window.neuroFocusByKey=(key)=>{
+const rules={
+memory:/hippocamp|temporal|entorhinal|parahippocamp|frontal|prefrontal/i,
+emotion:/amygdal|hippocamp|cingulat|frontal|hypothalam/i,
+attention:/parietal|frontal|thalam|precuneus|precentral/i,
+decision:/frontal|prefrontal|cingulat|basal|striat|thalam/i,
+reward:/ventral tegment|nucleus accumbens|striat|caudate|putamen|midbrain|frontal/i,
+language:/temporal|frontal|inferior frontal|superior temporal|pars opercularis|pars triangularis/i,
+movement:/precentral|motor|basal|striat|putamen|caudate|thalam|cerebell/i,
+stress:/hypothalam|brain.?stem|amygdal|cingulat|frontal/i
+};
+const lessonsByKey={memory:'hippocampus',emotion:'amygdala',attention:'parietal',decision:'frontal',reward:'basal',language:'temporal',movement:'cerebellum',stress:'hypothalamus'};
+const rx=rules[key];if(!rx)return 0;
+const group=meshes.filter(m=>rx.test((m.name||'').replace(/[_-]/g,' ')));
+if(group.length){focus(group[0],({memory:'Pamäťové okruhy',emotion:'Emočné okruhy',attention:'Pozornostné siete',decision:'Rozhodovacie okruhy',reward:'Okruhy odmeny',language:'Jazykové siete',movement:'Pohybové okruhy',stress:'Stresové okruhy'})[key],group);}
+const lesson=lessonsByKey[key];if(lesson&&typeof showLesson==='function')showLesson(lesson);
+return group.length;
+};
+
 function resize(){let w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}window.addEventListener('resize',resize);resize();renderer.setAnimationLoop(()=>{if(cameraGoal&&targetGoal){camera.position.lerp(cameraGoal,.075);controls.target.lerp(targetGoal,.075);if(camera.position.distanceTo(cameraGoal)<.012&&controls.target.distanceTo(targetGoal)<.012){camera.position.copy(cameraGoal);controls.target.copy(targetGoal);cameraGoal=null;targetGoal=null;}}controls.update();renderer.render(scene,camera)});
 const modelURL='https://raw.githubusercontent.com/hubmapconsortium/ccf-releases/main/v2.0/models/3d-vh-m-allen-brain.glb';
 let settled=false;const timer=setTimeout(()=>{if(!settled){load.innerHTML='Načítanie modelu trvá príliš dlho.<small>3D modul sa spustil, ale súbor GLB zo servera sa ešte nesťahuje alebo je pripojenie blokované. Skús obnoviť stránku v Chrome.</small><br><br><a href="https://3d.nih.gov/entries/3DPX-020960" target="_blank" rel="noopener">Otvoriť zdrojový model NIH</a>';status.textContent='Časový limit načítania';}},60000);
@@ -720,6 +783,32 @@ root.querySelectorAll('[data-advexp]').forEach(b=>b.addEventListener('click',()=
 stage.addEventListener('click',e=>{if(e.target.closest('#reactionStart'))beginReaction();else if(e.target.closest('#reactionPad'))reactionTap();});
 stage.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='reactionPad'){e.preventDefault();reactionTap();}});
 show('reaction');
+})();
+</script>
+
+<script>
+(()=> {
+const root=document.querySelector('#brainPsychBridge');if(!root)return;
+const notes={
+memory:'Pamäť: hipokampus + spánkové a prefrontálne siete. V modeli hľadaj hipokampus a spánkový lalok; prefrontálne oblasti sú súčasťou čelného laloka.',
+emotion:'Emočné učenie: amygdala spolupracuje s hipokampom, prefrontálnou kôrou a autonómnymi okruhmi.',
+attention:'Pozornosť: čelné a temenné siete spolupracujú s talamom a zmyslovými oblasťami.',
+decision:'Rozhodovanie: prefrontálne a cingulárne oblasti spolupracujú s bazálnymi gangliami a talamom.',
+reward:'Motivácia a odmena: dopamínové okruhy spájajú stredný mozog, ventrálne striatum a prefrontálne oblasti. Povrchový atlas nemusí všetky časti dráhy zobrazovať samostatne.',
+language:'Jazyk: spánkové a čelné oblasti dominantnej hemisféry spolupracujú v rozsiahlej jazykovej sieti.',
+movement:'Pohyb: motorické oblasti čelného laloka spolupracujú s bazálnymi gangliami, talamom a mozočkom.',
+stress:'Stres: hypotalamus a mozgový kmeň koordinujú telesné reakcie; amygdala a prefrontálne siete prispievajú k vyhodnocovaniu a regulácii.'
+};
+root.querySelectorAll('[data-bridge]').forEach(b=>b.addEventListener('click',()=>{
+const key=b.dataset.bridge;const feedback=root.querySelector('#bridgeFeedback');
+feedback.textContent=notes[key]+' Pokus o zvýraznenie 3D štruktúr…';
+if(typeof window.neuroFocusByKey==='function'){
+const count=window.neuroFocusByKey(key);
+feedback.textContent=notes[key]+(count?' V modeli sa zvýraznilo '+count+' zodpovedajúcich častí.':' Niektoré z týchto oblastí model nemusí obsahovať ako samostatne pomenované objekty.');
+}else{
+feedback.textContent=notes[key]+' 3D modul sa ešte načítava alebo nie je dostupný; vysvetlenie môžeš používať aj samostatne.';
+}
+}));
 })();
 </script>
 </body></html>
