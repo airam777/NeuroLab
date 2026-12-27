@@ -39,7 +39,7 @@
 .expChoices button{flex:1;min-width:82px}
 .expStimulus{font-size:30px;font-weight:800;text-align:center;letter-spacing:2px;padding:18px 8px;margin:8px 0;background:#0d192a;border-radius:10px}
 .expPrimary{width:100%;margin-top:8px;background:#1b4549;border-color:var(--mint)}
- .treeChildren[hidden]{display:none!important}button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.treeHead,.treeNode,.subtopic,.connections button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}#stage canvas{display:block;width:100%;height:100%;touch-action:none;overscroll-behavior:contain}#studyCard{scroll-margin-top:12px}#studyCard button{min-height:42px}#tree button:focus-visible,#studyCard button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}</style>
+ .treeChildren[hidden]{display:none!important}button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.treeHead,.treeNode,.subtopic,.connections button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}#stage canvas{display:block;width:100%;height:100%;touch-action:none;overscroll-behavior:contain}#studyCard{scroll-margin-top:12px}#studyCard button{min-height:42px}#tree button:focus-visible,#studyCard button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.neuronLab{margin:22px 0;padding:18px;border:1px solid var(--line,#294254);border-radius:16px;background:rgba(13,25,42,.72)}.neuronLab h2{margin-top:0}.neuronDiagram{overflow:hidden;background:#0d192a;border:1px solid #294254;border-radius:13px;padding:8px;margin:12px 0}.neuronDiagram svg{display:block;width:100%;height:auto;max-height:300px}.neuronParts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.neuronParts button{min-height:42px;padding:9px 13px;border:1px solid #45636d;border-radius:10px;background:#142b3a;color:#e5f0f3;touch-action:manipulation}.neuronParts button.active{background:#1b4549;border-color:#75c9bd;box-shadow:inset 0 0 0 1px #75c9bd}.neuronInfo{padding:14px;border-radius:12px;background:#132638;border-left:3px solid #75c9bd;min-height:86px}.neuronInfo p{margin:7px 0 0;line-height:1.55}.neuronNote{font-size:12px;color:#b9d8d5;margin-bottom:0}@media(max-width:520px){.neuronLab{padding:12px}.neuronDiagram{padding:2px}.neuronDiagram svg{min-height:160px}.neuronParts button{flex:1 1 42%;font-size:13px}}</style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
 <div id="tools"><button id="natural" class="active">Realistický preparát</button><button id="atlas">Medicínsky atlas</button><button id="reset">Reset pohľadu</button></div>
@@ -52,7 +52,20 @@
 <div class="treeGroup"><button class="treeHead" data-group="limbic">❤️ Emočné a pamäťové okruhy <span>＋</span></button><div class="treeChildren" data-children="limbic"><button class="treeNode" data-topic="hippocampus">Hipokampus</button><button class="treeNode" data-topic="amygdala">Amygdala</button><button class="treeNode" data-topic="cingulate">Cingulárna kôra</button></div></div>
 <div class="treeGroup"><button class="treeHead" data-group="deep">🔗 Hlboké mozgové štruktúry <span>＋</span></button><div class="treeChildren" data-children="deep"><button class="treeNode" data-topic="thalamus">Talamus</button><button class="treeNode" data-topic="hypothalamus">Hypotalamus</button><button class="treeNode" data-topic="basal">Bazálne gangliá</button><button class="treeNode" data-topic="ventricles">Mozgové komory</button></div></div>
 <div class="treeGroup"><button class="treeHead" data-group="movement">⚖️ Pohyb, rovnováha a životné funkcie <span>＋</span></button><div class="treeChildren" data-children="movement"><button class="treeNode" data-topic="cerebellum">Mozoček</button><button class="treeNode" data-topic="brainstem">Mozgový kmeň</button></div></div>
-</div><article id="studyCard"><div class="tag" id="cardTag">Študijná karta</div><h3 id="cardTitle"></h3><div id="cardBody"></div></article><p class="hintline">Poznámka: kliknutie na model vyberá 3D diel. Mapa učenia slúži na systematické vysvetlenie; nie každý diel modelu má samostatný odborný popis.</p>
+</div><article id="studyCard"><div class="tag" id="cardTag">Študijná karta</div><h3 id="cardTitle"></h3><div id="cardBody"></div></article><div id="neuronLab" class="neuronLab">
+<h2>Neurón · základná nervová bunka</h2>
+<p class="intro">Preskúmaj stavbu neurónu. Vyber časť v schéme alebo v zozname; vysvetlenie sa zobrazí pod modelom. Ide o zjednodušenú učebnicovú schému, nie o mierkový anatomický model.</p>
+<div class="neuronDiagram" role="img" aria-label="Schéma neurónu s dendritmi, telom bunky, axónom, myelínovými pošvami a axónovými zakončeniami">
+<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g fill="none" stroke="#75c9bd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M170 151 L112 116 L73 77 M112 116 L62 120 M112 116 L91 164 L48 187 M170 151 L131 204 L104 247 M170 151 L161 88 L137 51 M170 151 L214 103 L230 65"/><path d="M221 151 C280 151 308 151 360 151 S470 151 570 151" stroke="#b8d7dc" stroke-width="9"/><path d="M570 151 L621 112 L653 80 M570 151 L629 151 L681 151 M570 151 L621 190 L653 224" stroke="#75c9bd" stroke-width="6"/></g>
+<circle cx="190" cy="151" r="42" fill="#285e68" stroke="#9be0d2" stroke-width="5"/><circle cx="190" cy="151" r="15" fill="#d4b77a"/>
+<g fill="#d8c18a" stroke="#f0d9a3" stroke-width="2"><rect x="300" y="130" width="48" height="42" rx="18"/><rect x="375" y="130" width="48" height="42" rx="18"/><rect x="450" y="130" width="48" height="42" rx="18"/></g><g fill="#d8c18a"><circle cx="665" cy="80" r="8"/><circle cx="692" cy="151" r="8"/><circle cx="665" cy="224" r="8"/></g>
+<circle class="neuronSignal" r="8" fill="#fff1a8"><animateMotion dur="3.2s" repeatCount="indefinite" path="M225 151 L570 151 L621 112"/></circle>
+<g fill="#d7e5ee" font-size="15" font-weight="600"><text x="35" y="25">Dendrity</text><text x="150" y="225">Telo bunky</text><text x="375" y="95">Axón</text><text x="360" y="205">Myelínová pošva</text><text x="590" y="260">Zakončenia</text></g></svg></div>
+<div class="neuronParts" aria-label="Časti neurónu"><button type="button" data-neuron-part="dendrites" class="active">Dendrity</button><button type="button" data-neuron-part="soma">Telo bunky</button><button type="button" data-neuron-part="axon">Axón</button><button type="button" data-neuron-part="myelin">Myelín</button><button type="button" data-neuron-part="terminals">Axónové zakončenia</button><button type="button" data-neuron-part="synapse">Synapsia</button></div>
+<div class="neuronInfo" aria-live="polite"><strong id="neuronPartTitle">Dendrity</strong><p id="neuronPartText">Dendrity sú rozvetvené výbežky, ktoré prijímajú signály od iných buniek. Informácie sa cez ich membránu a synaptické vstupy prenášajú smerom k telu neurónu.</p></div>
+<p class="neuronNote">Dôležité: neuróny nemajú vždy rovnaký tvar a nie každý používa presne túto schému. Prenos informácie závisí od typu bunky a jej spojení.</p></div>
+<p class="hintline">Poznámka: kliknutie na model vyberá 3D diel. Mapa učenia slúži na systematické vysvetlenie; nie každý diel modelu má samostatný odborný popis.</p>
 
 <div id="experimentLab">
 <h2>Experimentárium · Vyskúšaj si myseľ</h2>
@@ -236,5 +249,18 @@ document.querySelector('#experimentLab').addEventListener('click',e=>{
  const count=e.target.closest('[data-count]');if(count&&expMode==='attention'){const n=Number(count.dataset.count);expFeedback.textContent=n===attentionScore?'Správne. Počet písmen E bol '+attentionScore+'.':'Správny počet bol '+attentionScore+'. Skús znovu a postupuj po menších skupinách.';return;}
 });
 chooseExp('stroop');
+</script>
+<script>
+(()=>{const root=document.querySelector('#neuronLab');if(!root)return;
+const data={
+dendrites:['Dendrity','Dendrity sú rozvetvené výbežky, ktoré prijímajú signály od iných buniek. Informácie sa cez ich membránu a synaptické vstupy prenášajú smerom k telu neurónu.'],
+soma:['Telo bunky (soma)','Telo neurónu obsahuje jadro a väčšinu organel. Udržiava bunku a integruje množstvo prichádzajúcich synaptických vplyvov.'],
+axon:['Axón','Axón je výbežok, ktorým sa akčný potenciál šíri od oblasti začiatku axónu smerom k zakončeniam. Niektoré neuróny majú axón veľmi krátky, iné dlhý.'],
+myelin:['Myelínová pošva','Myelín tvorí izolačnú vrstvu okolo častí mnohých axónov. V periférnej nervovej sústave ho vytvárajú Schwannove bunky, v centrálnej oligodendrocyty. Umožňuje rýchlejšie vedenie vzruchu saltatórnym spôsobom medzi Ranvierovými zárezmi.'],
+terminals:['Axónové zakončenia','Na zakončeniach axónu sa nachádzajú synaptické kontakty. Keď dorazí akčný potenciál, môže spustiť uvoľnenie neurotransmiterov do synaptickej štrbiny.'],
+synapse:['Synapsia','Synapsia je spojenie, cez ktoré neurón komunikuje s ďalšou bunkou. Pri chemickej synapsii sa neurotransmiter uvoľní z presynaptického zakončenia, prejde synaptickou štrbinou a naviaže sa na receptory cieľovej bunky.']
+};
+root.addEventListener('click',e=>{const b=e.target.closest('[data-neuron-part]');if(!b)return;const item=data[b.dataset.neuronPart];if(!item)return;root.querySelectorAll('[data-neuron-part]').forEach(x=>x.classList.toggle('active',x===b));root.querySelector('#neuronPartTitle').textContent=item[0];root.querySelector('#neuronPartText').textContent=item[1];});
+})();
 </script>
 </body></html>
