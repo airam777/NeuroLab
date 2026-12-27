@@ -45,6 +45,27 @@
 .synapseLab{margin:18px 0;padding:16px;border:1px solid #35536b;border-radius:16px;background:rgba(13,25,42,.78)}.synapseLab h2{margin:0 0 6px;font-size:18px}.synapseDiagram{margin:12px 0;background:#0d192a;border:1px solid #294254;border-radius:12px;padding:8px}.synapseDiagram svg{display:block;width:100%;height:auto}.synapseStages{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.synapseStages button,.synapseControls button{flex:1 1 42%;min-height:44px;padding:9px;border:1px solid #45636d;border-radius:10px;background:#142b3a;color:#e5f0f3;touch-action:manipulation}.synapseStages button.active,.synapseControls .synapsePrimary{background:#1b4549;border-color:#75c9bd}.synapseInfo{padding:13px;border-left:3px solid #75c9bd;background:#132638;border-radius:10px;min-height:90px}.synapseInfo p{font-size:13px;line-height:1.55;margin:6px 0 0}.synapseControls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.synapseControls button:disabled{opacity:.4}.synapseFoot{font-size:11px;line-height:1.5;color:#b9d8d5;margin:12px 0 0}@media(max-width:520px){.synapseLab{padding:12px}.synapseDiagram{padding:2px}.synapseStages button,.synapseControls button{flex-basis:44%;font-size:12px}}
 
 .transmitterLab{margin:18px 0;padding:16px;border:1px solid #35536b;border-radius:16px;background:rgba(13,25,42,.78)}.transmitterLab h2{margin:0 0 6px;font-size:18px}.transmitterTabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.transmitterTabs button{flex:1 1 28%;min-width:100px;min-height:44px;padding:9px;border:1px solid #45636d;border-radius:10px;background:#142b3a;color:#e5f0f3;touch-action:manipulation}.transmitterTabs button.active{background:#1b4549;border-color:#75c9bd;box-shadow:inset 0 0 0 1px #75c9bd}.transmitterCard{display:flex;align-items:center;gap:14px;padding:14px;background:#132638;border:1px solid #35536b;border-radius:13px}.transmitterMolecule{flex:0 0 70px;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f0d9a3,#9d7951 70%);color:#152638;font-weight:900;font-size:18px;box-shadow:0 0 22px #d8b66d44}.transmitterTag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#75c9bd}.transmitterCard h3{margin:3px 0;font-size:19px}.transmitterCard p{margin:0;font-size:13px;line-height:1.5;color:#c7d6e8}.transmitterDetails{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.transmitterDetails>div{padding:12px;border-radius:11px;background:#132638;border:1px solid #294254}.transmitterDetails strong{font-size:12px;color:#9be0d2}.transmitterDetails p{font-size:12px;line-height:1.55;margin:6px 0 0;color:#d4dfeb}.transmitterNote{font-size:12px;line-height:1.55;margin-top:11px;padding:12px;border-left:3px solid #d8b66d;background:#29283a;border-radius:9px;color:#e5e0d1}@media(max-width:520px){.transmitterLab{padding:12px}.transmitterDetails{grid-template-columns:1fr}.transmitterTabs button{flex-basis:42%}}
+
+/* Nervová sústava – interaktívna mapa */
+.nervousLab{margin:18px 0;padding:16px;border:1px solid #35536b;border-radius:16px;background:linear-gradient(145deg,#102638,#172c3c);color:#e5f0f3}
+.nervousLab h2{margin:0 0 8px}.nervousLab .intro{color:#c7d6e8}
+.nervousMap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.nervousBranch{padding:12px;border:1px solid #36566b;border-radius:12px;background:#132638}
+.nervousBranch h3{margin:0 0 9px;font-size:15px;color:#9be0d2}
+.nervousChoices{display:flex;flex-wrap:wrap;gap:7px}
+.nervousChoices button,.nervousModes button{min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid #49677a;background:#1a3447;color:#e5f0f3;touch-action:manipulation}
+.nervousChoices button.active,.nervousModes button.active{background:#24534f;border-color:#75c9bd;box-shadow:inset 0 0 0 1px #75c9bd}
+.nervousModes{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.nervousReadout{padding:14px;border:1px solid #45677a;border-radius:12px;background:#0e2030;min-height:140px}
+.nervousReadout h3{margin:0 0 7px;color:#ffe1a0}
+.nervousReadout p{font-size:13px;line-height:1.6;color:#d4dfeb;margin:7px 0}
+.nervousFlow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:12px 0;padding:12px;border-radius:11px;background:#172e40;text-align:center}
+.nervousFlow strong{font-size:12px}.nervousFlow span{color:#9be0d2;font-size:20px}
+.nervousCompare{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.nervousCompare>div{padding:12px;border:1px solid #36566b;border-radius:11px;background:#132638}
+.nervousCompare strong{color:#9be0d2;font-size:13px}.nervousCompare p{font-size:12px;line-height:1.55;color:#d4dfeb;margin:6px 0 0}
+.nervousFoot{font-size:12px;line-height:1.55;color:#c7d6e8;margin:12px 0 0}
+@media(max-width:520px){.nervousLab{padding:12px}.nervousMap,.nervousCompare{grid-template-columns:1fr}.nervousFlow{grid-template-columns:1fr}.nervousFlow span{transform:rotate(90deg)}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -114,7 +135,31 @@
 <div class="synapseControls"><button type="button" id="synapsePrev">Predchádzajúci</button><button type="button" id="synapseNext">Ďalší krok</button><button type="button" id="synapsePlay" class="synapsePrimary">Prehrať postup</button><button type="button" id="synapseReset">Reset</button></div>
 <p class="synapseFoot">Dôležité: neurotransmiter nemusí postsynaptickú bunku vždy „zapnúť“. Podľa typu receptora a iónového kanála môže vyvolať excitačný alebo inhibičný účinok. Nie všetky synapsie sú chemické – existujú aj elektrické synapsie.</p>
 </section>
-<section id="transmitterLab" class="transmitterLab">
+
+<section id="nervousLab" class="nervousLab">
+<h2>Laboratórium nervovej sústavy</h2>
+<p class="intro">Od mozgu a miechy až po nervy, ktoré prenášajú informácie z tela a späť. Vyber oblasť a preskúmaj, ako je nervová sústava organizovaná.</p>
+<div class="nervousMap">
+<div class="nervousBranch"><h3>1 · Základné rozdelenie</h3><div class="nervousChoices">
+<button type="button" data-nervous="cns" class="active">CNS</button><button type="button" data-nervous="pns">PNS</button>
+</div></div>
+<div class="nervousBranch"><h3>2 · Funkčné systémy</h3><div class="nervousChoices">
+<button type="button" data-nervous="somatic">Somatický systém</button><button type="button" data-nervous="autonomic">Autonómny systém</button><button type="button" data-nervous="enteric">Enterický systém</button>
+</div></div>
+</div>
+<div class="nervousModes" role="group" aria-label="Vetvy autonómneho systému">
+<button type="button" data-nervous="sympathetic">Sympatikus</button><button type="button" data-nervous="parasympathetic">Parasympatikus</button>
+</div>
+<div class="nervousReadout" aria-live="polite"><h3 id="nervousTitle">Centrálna nervová sústava (CNS)</h3><p id="nervousDesc">CNS tvorí mozog a miecha. Prijíma a integruje informácie a koordinuje odpovede organizmu.</p><p id="nervousExample">Príklad: keď sa dotkneš horúceho predmetu, informácia sa spracúva v nervových okruhoch; rýchly ochranný reflex môže byť koordinovaný už v mieche.</p></div>
+<div class="nervousFlow"><strong id="nervousFrom">Receptory v tele</strong><span>→</span><strong id="nervousTo">CNS · mozog a miecha</strong></div>
+<div class="nervousModes" role="group" aria-label="Smer prenosu informácií"><button type="button" data-flow="afferent" class="active">Aferentná dráha · do CNS</button><button type="button" data-flow="efferent">Eferentná dráha · z CNS</button></div>
+<div class="nervousCompare">
+<div><strong>Sympatikus · mobilizácia</strong><p>Vhodne zvyšuje pripravenosť pri námahe alebo ohrození: zrýchľuje srdcovú činnosť, rozširuje zrenice a presúva zdroje k činnostiam potrebným na reakciu.</p></div>
+<div><strong>Parasympatikus · obnova</strong><p>Podporuje trávenie a pokojové funkcie: za vhodných okolností spomaľuje srdcovú činnosť a podporuje činnosť tráviacej sústavy.</p></div>
+</div>
+<p class="nervousFoot"><strong>Dôležité:</strong> sympatikus a parasympatikus nie sú jednoduché tlačidlá „zapnuté/vypnuté“. Môžu byť aktívne súčasne a ich účinok závisí od orgánu, situácie a konkrétnych nervových dráh. Enterický systém tvorí rozsiahla sieť neurónov v stene tráviacej sústavy; komunikuje s CNS a autonómnymi dráhami, no dokáže koordinovať aj miestne reflexy.</p>
+</section>
+\n<section id="transmitterLab" class="transmitterLab">
 <h2>Laboratórium neurotransmiterov</h2>
 <p class="intro">Chemické poslovia nervovej sústavy. Vyber molekulu a preskúmaj, kde pôsobí, čo ovplyvňuje a prečo sa nedá zredukovať na jednu populárnu nálepku.</p>
 <div class="transmitterTabs" role="group" aria-label="Výber neurotransmitera">
@@ -381,6 +426,23 @@ acetylcholine:{symbol:'ACh',className:'Esterový neurotransmiter',name:'Acetylch
 const fields={symbol:'#transmitterSymbol',className:'#transmitterClass',name:'#transmitterName',summary:'#transmitterSummary',where:'#transmitterWhere',role:'#transmitterRole',example:'#transmitterExample',myth:'#transmitterMyth'};
 function select(key){const item=data[key];if(!item)return;Object.entries(fields).forEach(([k,sel])=>root.querySelector(sel).textContent=item[k]);root.querySelectorAll('[data-transmitter]').forEach(b=>b.classList.toggle('active',b.dataset.transmitter===key));}
 root.querySelectorAll('[data-transmitter]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.transmitter)));select('dopamine');
+})();
+</script>
+
+<script>
+(()=>{const root=document.querySelector('#nervousLab');if(!root)return;
+const info={
+cns:['Centrálna nervová sústava (CNS)','CNS tvorí mozog a miecha. Prijíma a integruje informácie, vytvára modely situácie a koordinuje správanie aj telesné odpovede.','Príklad: pri dotyku horúceho predmetu môže miecha sprostredkovať rýchly ochranný reflex; mozog následne vedome spracuje bolesť a okolnosti.','Receptory v tele','CNS · mozog a miecha'],
+pns:['Periférna nervová sústava (PNS)','PNS tvoria nervy a gangliá mimo mozgu a miechy. Spája CNS so zmyslovými receptormi, svalmi, orgánmi a ďalšími tkanivami.','Príklad: nervy prenesú informáciu o dotyku z kože do CNS a motorické signály z CNS k svalom.','Telo · receptory a orgány','CNS · mozog a miecha'],
+somatic:['Somatický nervový systém','Zahŕňa senzorické dráhy z kože, svalov a kĺbov a motorické dráhy ovládajúce kostrové svaly. Podieľa sa na vedomom pohybe, ale aj na reflexoch.','Príklad: cítiš polohu ruky a rozhodneš sa zdvihnúť pohár; motorické neuróny aktivujú príslušné svaly.','Koža, svaly a kĺby','CNS a kostrové svaly'],
+autonomic:['Autonómny nervový systém','Reguluje mnohé vnútorné funkcie, napríklad činnosť srdca, ciev, žliaz a tráviacej sústavy. Jeho hlavné vetvy sú sympatikus a parasympatikus.','Príklad: pri zmene polohy tela sa autonómne okruhy podieľajú na úprave srdcovej činnosti a cievneho tonusu.','CNS a vnútorné orgány','Srdce, cievy, žľazy a orgány'],
+sympathetic:['Sympatikus','Vetva autonómneho systému, ktorá pomáha mobilizovať organizmus pri námahe, ohrození alebo potrebe rýchlej reakcie. Nie je však aktívna iba pri strachu.','Príklad: pred dôležitým vystúpením môžeš cítiť rýchlejší pulz, zvýšenú bdelosť a potenie.','CNS a autonómne gangliá','Srdce, cievy, zrenice a ďalšie orgány'],
+parasympathetic:['Parasympatikus','Vetva autonómneho systému, ktorá podporuje pokojové a obnovovacie funkcie vrátane trávenia. Neznamená úplnú nečinnosť organizmu.','Príklad: po jedle v pokojnom prostredí sa podporuje trávenie a mnohé telesné funkcie sa vracajú k pokojovému režimu.','CNS a autonómne gangliá','Srdce, tráviaca sústava a ďalšie orgány'],
+enteric:['Enterický nervový systém','Sieť neurónov v stene tráviacej sústavy. Koordinuje pohyby čreva, sekréciu a miestne reflexy; komunikuje s autonómnym systémom aj CNS.','Príklad: črevo dokáže koordinovať peristaltické pohyby aj prostredníctvom miestnych nervových okruhov bez toho, aby mozog riadil každý jednotlivý pohyb.','Stena tráviacej sústavy','Svalovina, žľazy a miestne nervové okruhy']
+};
+function select(key){const a=info[key];if(!a)return;root.querySelector('#nervousTitle').textContent=a[0];root.querySelector('#nervousDesc').textContent=a[1];root.querySelector('#nervousExample').textContent=a[2];root.querySelectorAll('[data-nervous]').forEach(b=>b.classList.toggle('active',b.dataset.nervous===key));root.querySelector('#nervousFrom').textContent=a[3];root.querySelector('#nervousTo').textContent=a[4];}
+root.querySelectorAll('[data-nervous]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.nervous)));
+root.querySelectorAll('[data-flow]').forEach(b=>b.addEventListener('click',()=>{const aff=b.dataset.flow==='afferent';root.querySelectorAll('[data-flow]').forEach(x=>x.classList.toggle('active',x===b));root.querySelector('#nervousFrom').textContent=aff?'Receptory v tele':'CNS · mozog a miecha';root.querySelector('#nervousTo').textContent=aff?'CNS · mozog a miecha':'Svaly a orgány';root.querySelector('#nervousTitle').textContent=aff?'Aferentná (senzorická) dráha':'Eferentná (výstupná) dráha';root.querySelector('#nervousDesc').textContent=aff?'Vedie informácie z receptorov smerom do centrálnej nervovej sústavy. Môže ísť napríklad o dotyk, bolesť, teplotu alebo informáciu o polohe tela.':'Vedie povely z centrálnej nervovej sústavy k výkonným orgánom. Somatické eferentné dráhy ovládajú kostrové svaly; autonómne dráhy regulujú hladké svaly, srdce a žľazy.';root.querySelector('#nervousExample').textContent=aff?'Príklad: receptory v koži zachytia teplo a senzorické neuróny prenesú informáciu do CNS.':'Príklad: CNS vyšle motorický signál, ktorý aktivuje svaly ruky, alebo autonómny signál upraví činnosť vnútorného orgánu.';}));
 })();
 </script>
 </body></html>
