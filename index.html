@@ -16,6 +16,19 @@
 .glossTerm small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
 .glossDetail{padding:0 12px 12px;color:#c7d6e8;font-size:12px;line-height:1.55}
 .glossDetail p{margin:6px 0}
+
+#experimentLab{padding:16px 0 8px;margin-top:18px;border-top:1px solid var(--line)}
+#experimentLab h2{font-size:18px;margin:0 0 5px}
+.experimentTabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.expTab.active{border-color:var(--mint);background:#1b4549}
+.experimentCard{border:1px solid #35536b;border-radius:13px;padding:12px;background:#132238}
+#expIntro{font-size:12px;line-height:1.55;color:#c7d6e8}
+#expTask{margin-top:12px}
+#expFeedback{font-size:12px;line-height:1.5;color:#b9d8d5;margin-top:9px}
+.expChoices{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.expChoices button{flex:1;min-width:82px}
+.expStimulus{font-size:30px;font-weight:800;text-align:center;letter-spacing:2px;padding:18px 8px;margin:8px 0;background:#0d192a;border-radius:10px}
+.expPrimary{width:100%;margin-top:8px;background:#1b4549;border-color:var(--mint)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 const glossaryTerms=[
@@ -45,6 +58,32 @@ glossarySearch.addEventListener('input',renderGlossary);
 glossaryList.addEventListener('click',e=>{const b=e.target.closest('[data-gloss]');if(!b)return;const detail=b.nextElementSibling,open=!detail.hidden;detail.hidden=open;b.setAttribute('aria-expanded',String(!open));b.lastElementChild.textContent=open?'＋':'−';});
 renderGlossary();
 
+
+const expIntro=document.querySelector('#expIntro'),expTask=document.querySelector('#expTask'),expFeedback=document.querySelector('#expFeedback');
+let expMode='stroop',stroopItems=[],stroopIndex=0,stroopScore=0,memorySequence='',memoryVisible=false,attentionTarget='E',attentionScore=0,attentionDone=false;
+const colorSet=[{name:'červená',hex:'#ff625f'},{name:'modrá',hex:'#5ca8ff'},{name:'zelená',hex:'#68d391'},{name:'žltá',hex:'#f5d35e'}];
+function chooseExp(mode){
+ expMode=mode;document.querySelectorAll('.expTab').forEach(b=>b.classList.toggle('active',b.dataset.exp===mode));expFeedback.textContent='';
+ if(mode==='stroop'){expIntro.textContent='Stroopov jav: pomenovanie farby atramentu môže byť náročnejšie, keď slovo označuje inú farbu. Skús ignorovať význam slova a vyber iba farbu písma.';expTask.innerHTML='<button class="expPrimary" id="startExp">Spustiť 5 pokusov</button>';return;}
+ if(mode==='memory'){expIntro.textContent='Pracovná pamäť dočasne udržiava informácie, s ktorými práve pracujeme. Zapamätaj si číselnú sekvenciu a potom ju zadaj.';expTask.innerHTML='<button class="expPrimary" id="startExp">Ukázať sekvenciu</button>';return;}
+ expIntro.textContent='Selektívna pozornosť pomáha vyberať relevantné podnety spomedzi rušivých. Spočítaj všetky písmená E v rade znakov.';expTask.innerHTML='<button class="expPrimary" id="startExp">Zobraziť úlohu</button>';
+}
+function startStroop(){stroopItems=[];stroopIndex=0;stroopScore=0;for(let i=0;i<5;i++){let word=colorSet[Math.floor(Math.random()*4)],ink=colorSet[Math.floor(Math.random()*4)];stroopItems.push({word,ink});}showStroop();}
+function showStroop(){if(stroopIndex>=5){expTask.innerHTML='<p>Dokončené: '+stroopScore+' z 5 správnych odpovedí.</p><button class="expPrimary" id="restartExp">Skúsiť znova</button>';expFeedback.textContent='Všímaj si, či ťa význam slova zvádzal k odpovedi. Päť pokusov je iba krátka ukážka, nie meranie schopností.';return;}const x=stroopItems[stroopIndex];expTask.innerHTML='<div class="expStimulus" style="color:'+x.ink.hex+'">'+x.word.name.toUpperCase()+'</div><p style="font-size:12px">Vyber farbu písma · pokus '+(stroopIndex+1)+'/5</p><div class="expChoices">'+colorSet.map((z)=>'<button data-color="'+z.name+'">'+z.name+'</button>').join('')+'</div>'; }
+function startMemory(){memorySequence=Array.from({length:5},()=>Math.floor(Math.random()*10)).join('');memoryVisible=true;expTask.innerHTML='<div class="expStimulus" id="memoryStimulus">'+memorySequence+'</div><p style="font-size:12px">Zapamätaj si čísla. Keď budeš pripravený/á, skry ich.</p><button class="expPrimary" id="hideMemory">Skryť sekvenciu</button>';expFeedback.textContent='Nerob si snímku obrazovky; skús si sekvenciu vybaviť z pamäti.';}
+function hideMemory(){memoryVisible=false;expTask.innerHTML='<label for="memoryAnswer" style="font-size:12px">Zadaj čísla v rovnakom poradí</label><input id="memoryAnswer" inputmode="numeric" maxlength="5" style="width:100%;padding:12px;margin-top:8px;background:#0d192a;color:white;border:1px solid #30445f;border-radius:9px"><button class="expPrimary" id="checkMemory">Vyhodnotiť</button>';}
+function startAttention(){attentionTarget='E';attentionDone=false;attentionScore=0;const chars='ABCEDEFGHEJKE';let seq=Array.from({length:48},()=>chars[Math.floor(Math.random()*chars.length)]);attentionScore=seq.filter(x=>x===attentionTarget).length;expTask.innerHTML='<div class="expStimulus" style="font-size:22px;letter-spacing:5px;line-height:1.8">'+seq.join(' ')+'</div><p style="font-size:12px">Koľko písmen E si napočítal/a?</p><div class="expChoices">'+[0,1,2,3,4,5,6,7,8,9,10,11,12].map(n=>'<button data-count="'+n+'">'+n+'</button>').join('')+'</div>';expFeedback.textContent='Sústreď sa iba na písmeno E. Ostatné znaky ignoruj.';}
+document.querySelector('#experimentLab').addEventListener('click',e=>{
+ const tab=e.target.closest('[data-exp]');if(tab){chooseExp(tab.dataset.exp);return;}
+ if(e.target.id==='startExp'){if(expMode==='stroop')startStroop();else if(expMode==='memory')startMemory();else startAttention();return;}
+ if(e.target.id==='restartExp'){startStroop();return;}
+ const color=e.target.closest('[data-color]');if(color&&expMode==='stroop'){if(color.dataset.color===stroopItems[stroopIndex].ink.name)stroopScore++;stroopIndex++;showStroop();return;}
+ if(e.target.id==='hideMemory'){hideMemory();return;}
+ if(e.target.id==='checkMemory'){const answer=document.querySelector('#memoryAnswer').value;const ok=answer===memorySequence;expFeedback.textContent=(ok?'Presne tak! ':'Správna sekvencia bola '+memorySequence+'. ')+'Skús si všimnúť, či ti pomohlo opakovanie, zoskupovanie alebo vizuálna predstava.';return;}
+ const count=e.target.closest('[data-count]');if(count&&expMode==='attention'){const n=Number(count.dataset.count);expFeedback.textContent=n===attentionScore?'Správne. Počet písmen E bol '+attentionScore+'.':'Správny počet bol '+attentionScore+'. Skús znovu a postupuj po menších skupinách.';return;}
+});
+chooseExp('stroop');
+
 </script></head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
 <div id="tools"><button id="natural" class="active">Realistický preparát</button><button id="atlas">Medicínsky atlas</button><button id="reset">Reset pohľadu</button></div>
@@ -58,6 +97,21 @@ renderGlossary();
 <div class="treeGroup"><button class="treeHead" data-group="deep">🔗 Hlboké mozgové štruktúry <span>＋</span></button><div class="treeChildren" data-children="deep"><button class="treeNode" data-topic="thalamus">Talamus</button><button class="treeNode" data-topic="hypothalamus">Hypotalamus</button><button class="treeNode" data-topic="basal">Bazálne gangliá</button><button class="treeNode" data-topic="ventricles">Mozgové komory</button></div></div>
 <div class="treeGroup"><button class="treeHead" data-group="movement">⚖️ Pohyb, rovnováha a životné funkcie <span>＋</span></button><div class="treeChildren" data-children="movement"><button class="treeNode" data-topic="cerebellum">Mozoček</button><button class="treeNode" data-topic="brainstem">Mozgový kmeň</button></div></div>
 </div><article id="studyCard"><div class="tag" id="cardTag">Študijná karta</div><h3 id="cardTitle"></h3><div id="cardBody"></div></article><p class="hintline">Poznámka: kliknutie na model vyberá 3D diel. Mapa učenia slúži na systematické vysvetlenie; nie každý diel modelu má samostatný odborný popis.</p>
+
+<div id="experimentLab">
+<h2>Experimentárium · Vyskúšaj si myseľ</h2>
+<p class="intro">Krátke bezpečné ukážky kognitívnych javov. Nie sú to klinické testy ani diagnostika; výsledok ovplyvňuje zariadenie, únava, skúsenosť aj prostredie.</p>
+<div class="experimentTabs">
+<button class="expTab active" data-exp="stroop">Stroopov jav</button>
+<button class="expTab" data-exp="memory">Pracovná pamäť</button>
+<button class="expTab" data-exp="attention">Selektívna pozornosť</button>
+</div>
+<div class="experimentCard">
+<div id="expIntro">**Stroopov jav:** pomenovanie farby atramentu môže byť náročnejšie, keď slovo označuje inú farbu. Ide o ukážku konfliktu medzi automatickým čítaním a úlohou pomenovať farbu.</div>
+<div id="expTask"></div>
+<div id="expFeedback" aria-live="polite"></div>
+</div>
+</div>
 <div id="glossary" class="glossary">
 <h2>Slovník neurovedy a psychológie</h2>
 <p class="intro">Krátke a presné vysvetlenia základných pojmov. Vyhľadaj pojem a otvor si jeho význam aj príklad.</p>
