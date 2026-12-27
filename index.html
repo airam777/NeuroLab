@@ -41,6 +41,8 @@
 .expPrimary{width:100%;margin-top:8px;background:#1b4549;border-color:var(--mint)}
  .treeChildren[hidden]{display:none!important}button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.treeHead,.treeNode,.subtopic,.connections button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}#stage canvas{display:block;width:100%;height:100%;touch-action:none;overscroll-behavior:contain}#studyCard{scroll-margin-top:12px}#studyCard button{min-height:42px}#tree button:focus-visible,#studyCard button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.neuronLab{margin:22px 0;padding:18px;border:1px solid var(--line,#294254);border-radius:16px;background:rgba(13,25,42,.72)}.neuronLab h2{margin-top:0}.neuronDiagram{overflow:hidden;background:#0d192a;border:1px solid #294254;border-radius:13px;padding:8px;margin:12px 0}.neuronDiagram svg{display:block;width:100%;height:auto;max-height:300px}.neuronParts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.neuronParts button{min-height:42px;padding:9px 13px;border:1px solid #45636d;border-radius:10px;background:#142b3a;color:#e5f0f3;touch-action:manipulation}.neuronParts button.active{background:#1b4549;border-color:#75c9bd;box-shadow:inset 0 0 0 1px #75c9bd}.neuronInfo{padding:14px;border-radius:12px;background:#132638;border-left:3px solid #75c9bd;min-height:86px}.neuronInfo p{margin:7px 0 0;line-height:1.55}.neuronNote{font-size:12px;color:#b9d8d5;margin-bottom:0}@media(max-width:520px){.neuronLab{padding:12px}.neuronDiagram{padding:2px}.neuronDiagram svg{min-height:160px}.neuronParts button{flex:1 1 42%;font-size:13px}}
 .signalLab{margin:18px 0;padding:16px;border:1px solid #35536b;border-radius:16px;background:rgba(13,25,42,.78)}.signalLab h2{margin:0 0 6px;font-size:18px}.signalGraph{margin:12px 0;background:#0d192a;border:1px solid #294254;border-radius:12px;padding:8px}.signalGraph svg{display:block;width:100%;height:auto}.signalReadout{padding:13px;border-left:3px solid #75c9bd;background:#132638;border-radius:10px}.signalReadout strong{display:block}.signalReadout span{display:block;color:#ffe59a;font-weight:800;font-size:20px;margin:5px 0}.signalReadout p{margin:4px 0 0;line-height:1.55;font-size:13px}.signalControls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.signalControls button{flex:1 1 42%;min-height:44px;padding:9px;border:1px solid #45636d;border-radius:10px;background:#142b3a;color:#e5f0f3}.signalControls .signalPrimary{background:#1b4549;border-color:#75c9bd}.signalControls button:disabled{opacity:.4}.signalFoot{font-size:11px;line-height:1.5;color:#b9d8d5;margin:12px 0 0}@media(max-width:520px){.signalLab{padding:12px}.signalGraph{padding:2px}.signalControls button{flex-basis:44%}}
+
+.synapseLab{margin:18px 0;padding:16px;border:1px solid #35536b;border-radius:16px;background:rgba(13,25,42,.78)}.synapseLab h2{margin:0 0 6px;font-size:18px}.synapseDiagram{margin:12px 0;background:#0d192a;border:1px solid #294254;border-radius:12px;padding:8px}.synapseDiagram svg{display:block;width:100%;height:auto}.synapseStages{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.synapseStages button,.synapseControls button{flex:1 1 42%;min-height:44px;padding:9px;border:1px solid #45636d;border-radius:10px;background:#142b3a;color:#e5f0f3;touch-action:manipulation}.synapseStages button.active,.synapseControls .synapsePrimary{background:#1b4549;border-color:#75c9bd}.synapseInfo{padding:13px;border-left:3px solid #75c9bd;background:#132638;border-radius:10px;min-height:90px}.synapseInfo p{font-size:13px;line-height:1.55;margin:6px 0 0}.synapseControls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.synapseControls button:disabled{opacity:.4}.synapseFoot{font-size:11px;line-height:1.5;color:#b9d8d5;margin:12px 0 0}@media(max-width:520px){.synapseLab{padding:12px}.synapseDiagram{padding:2px}.synapseStages button,.synapseControls button{flex-basis:44%;font-size:12px}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -82,6 +84,34 @@
 <div class="signalControls"><button type="button" id="signalPrev">Predchádzajúci</button><button type="button" id="signalNext">Ďalší krok</button><button type="button" id="signalStart" class="signalPrimary">Spustiť priebeh</button><button type="button" id="signalReset">Reset</button></div>
 <p class="signalFoot">Hodnoty sú orientačné a zjednodušené. Konkrétny priebeh sa líši podľa typu neurónu. Na⁺/K⁺ pumpa dlhodobo udržiava iónové gradienty; rýchlu repolarizáciu počas impulzu spôsobuje najmä inaktivácia Na⁺ kanálov a zvýšený výstup K⁺.</p>
 </div>
+<section id="synapseLab" class="synapseLab">
+<h2>Laboratórium synapsie · komunikácia medzi neurónmi</h2>
+<p class="intro">Preskúmaj chemickú synapsiu krok za krokom. Po príchode elektrického impulzu sa uvoľní chemický posol, ktorý ovplyvní ďalšiu bunku.</p>
+<div class="synapseDiagram">
+<svg viewBox="0 0 720 390" role="img" aria-label="Schéma chemickej synapsie s presynaptickým zakončením, vezikulami, vápnikovými kanálmi, synaptickou štrbinou a postsynaptickými receptormi">
+<rect x="45" y="25" width="630" height="130" rx="38" fill="#285e68" stroke="#75c9bd" stroke-width="3"/>
+<text x="65" y="52" fill="#e5f0f3" font-size="17" font-weight="700">Presynaptické zakončenie</text>
+<g id="vesicleGroup" fill="#d8b66d" stroke="#fff0bd" stroke-width="2"><circle cx="180" cy="95" r="20"/><circle cx="260" cy="105" r="20"/><circle cx="340" cy="92" r="20"/><circle cx="420" cy="105" r="20"/></g>
+<g fill="#0d192a" stroke="#ffe59a" stroke-width="2"><circle cx="180" cy="95" r="6"/><circle cx="260" cy="105" r="6"/><circle cx="340" cy="92" r="6"/><circle cx="420" cy="105" r="6"/></g>
+<g id="calciumChannels" stroke="#9ec9ff" stroke-width="5" fill="none"><path d="M535 25V55 M550 25V55 M535 55Q542 68 550 55"/></g>
+<text x="560" y="48" fill="#9ec9ff" font-size="13">Ca²⁺</text>
+<path d="M45 155H675" stroke="#75c9bd" stroke-width="5"/>
+<path d="M45 235H675" stroke="#d8b66d" stroke-width="5"/>
+<text x="65" y="195" fill="#c7d6e8" font-size="14">Synaptická štrbina</text>
+<g id="transmitterDots" fill="#ffe59a"><circle cx="210" cy="176" r="6"/><circle cx="270" cy="194" r="6"/><circle cx="350" cy="177" r="6"/><circle cx="430" cy="205" r="6"/></g>
+<g id="receptors" fill="#8e9fe0" stroke="#c7d6ff" stroke-width="3"><path d="M185 235V265Q185 282 200 282Q215 282 215 265V235Z"/><path d="M330 235V265Q330 282 345 282Q360 282 360 265V235Z"/><path d="M475 235V265Q475 282 490 282Q505 282 505 265V235Z"/></g>
+<rect x="45" y="285" width="630" height="80" rx="25" fill="#273c62" stroke="#8e9fe0" stroke-width="3"/>
+<text x="65" y="325" fill="#e5f0f3" font-size="17" font-weight="700">Postsynaptická bunka</text>
+<text x="65" y="347" fill="#c7d6e8" font-size="12">Receptory premieňajú chemický signál na odpoveď bunky</text>
+<g id="synapsePulse" fill="#fff1a8"><circle cx="210" cy="176" r="0"><animate attributeName="r" values="0;7;0" dur="1.5s" repeatCount="indefinite"/></circle></g>
+</svg></div>
+<div class="synapseStages" aria-label="Kroky prenosu signálu">
+<button type="button" data-synapse-step="0" class="active">1. Impulz príde</button><button type="button" data-synapse-step="1">2. Vstup Ca²⁺</button><button type="button" data-synapse-step="2">3. Uvoľnenie posla</button><button type="button" data-synapse-step="3">4. Väzba na receptor</button><button type="button" data-synapse-step="4">5. Odpoveď bunky</button><button type="button" data-synapse-step="5">6. Ukončenie signálu</button>
+</div>
+<div class="synapseInfo" aria-live="polite"><strong id="synapseTitle">1. Elektrický impulz dorazí</strong><p id="synapseText">Akčný potenciál sa dostane do presynaptického zakončenia. Zmena napätia otvorí napäťovo riadené vápnikové kanály.</p></div>
+<div class="synapseControls"><button type="button" id="synapsePrev">Predchádzajúci</button><button type="button" id="synapseNext">Ďalší krok</button><button type="button" id="synapsePlay" class="synapsePrimary">Prehrať postup</button><button type="button" id="synapseReset">Reset</button></div>
+<p class="synapseFoot">Dôležité: neurotransmiter nemusí postsynaptickú bunku vždy „zapnúť“. Podľa typu receptora a iónového kanála môže vyvolať excitačný alebo inhibičný účinok. Nie všetky synapsie sú chemické – existujú aj elektrické synapsie.</p>
+</section>
 <p class="hintline">Poznámka: kliknutie na model vyberá 3D diel. Mapa učenia slúži na systematické vysvetlenie; nie každý diel modelu má samostatný odborný popis.</p>
 
 <div id="experimentLab">
@@ -298,6 +328,23 @@ function stop(){if(timer){clearInterval(timer);timer=null;}render();}
 prev.addEventListener('click',()=>{stop();index=Math.max(0,index-1);render();});next.addEventListener('click',()=>{stop();index=Math.min(steps.length-1,index+1);render();});
 start.addEventListener('click',()=>{if(timer){stop();return;}if(index===steps.length-1)index=0;render();timer=setInterval(()=>{if(index<steps.length-1){index++;render();}else stop();},1700);render();});
 root.querySelector('#signalReset').addEventListener('click',()=>{stop();index=0;render();});render();
+})();
+</script>
+
+<script>
+(()=>{const root=document.querySelector('#synapseLab');if(!root)return;
+const steps=[
+['1. Elektrický impulz dorazí','Akčný potenciál sa dostane do presynaptického zakončenia. Zmena napätia otvorí napäťovo riadené vápnikové kanály.'],
+['2. Vstup vápnika (Ca²⁺)','Vápnikové ióny vstúpia do zakončenia. Zvýšená koncentrácia Ca²⁺ v jeho vnútri spustí proces spájania synaptických vezikúl s membránou.'],
+['3. Uvoľnenie neurotransmitera','Vezikuly splynú s presynaptickou membránou a neurotransmiter sa uvoľní do synaptickej štrbiny – proces sa nazýva exocytóza.'],
+['4. Väzba na receptory','Molekuly neurotransmitera difundujú cez štrbinu a naviažu sa na príslušné receptory postsynaptickej bunky. Každý receptor rozpoznáva určité signálne molekuly.'],
+['5. Odpoveď postsynaptickej bunky','Receptor môže priamo alebo nepriamo meniť činnosť iónových kanálov. Vzniká postsynaptický potenciál – excitačný alebo inhibičný. Jeden signál sám osebe nemusí vyvolať nový akčný potenciál.'],
+['6. Ukončenie signálu','Neurotransmiter sa odstráni spätným vychytávaním, enzymatickým rozkladom alebo difúziou. Vezikuly sa recyklujú a synapsia môže prenášať ďalšie signály.']
+];let index=0,timer=null;
+const title=root.querySelector('#synapseTitle'),text=root.querySelector('#synapseText'),prev=root.querySelector('#synapsePrev'),next=root.querySelector('#synapseNext'),play=root.querySelector('#synapsePlay'),ves=root.querySelector('#vesicleGroup'),dots=root.querySelector('#transmitterDots'),ca=root.querySelector('#calciumChannels'),rec=root.querySelector('#receptors');
+function render(){title.textContent=steps[index][0];text.textContent=steps[index][1];root.querySelectorAll('[data-synapse-step]').forEach((b,i)=>b.classList.toggle('active',i===index));prev.disabled=index===0;next.disabled=index===steps.length-1;play.textContent=timer?'Pozastaviť':'Prehrať postup';ves.style.opacity=index>=2?'.35':'1';dots.style.opacity=index>=2&&index<=4?'1':'.15';ca.style.opacity=index>=1? '1':'.35';rec.style.opacity=index>=3? '1':'.5';}
+function stop(){if(timer){clearInterval(timer);timer=null;}render();}
+root.querySelectorAll('[data-synapse-step]').forEach(b=>b.addEventListener('click',()=>{stop();index=Number(b.dataset.synapseStep);render();}));prev.addEventListener('click',()=>{stop();index=Math.max(0,index-1);render();});next.addEventListener('click',()=>{stop();index=Math.min(steps.length-1,index+1);render();});play.addEventListener('click',()=>{if(timer){stop();return;}if(index===steps.length-1)index=0;render();timer=setInterval(()=>{if(index<steps.length-1){index++;render();}else stop();},2100);render();});root.querySelector('#synapseReset').addEventListener('click',()=>{stop();index=0;render();});render();
 })();
 </script>
 </body></html>
