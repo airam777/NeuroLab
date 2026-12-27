@@ -138,6 +138,26 @@
 .bridgeFeedback,.bridgeNote{padding:13px;border-radius:12px;background:rgba(120,170,170,.1);line-height:1.55}
 .bridgeNote{font-size:.92em}
 @media(max-width:650px){.brainPsychBridge{padding:14px}.bridgeGrid{grid-template-columns:1fr}}
+
+/* Interaktívne nervové dráhy */
+.pathwayLab{margin:28px 0;padding:20px;border:1px solid rgba(126,190,190,.25);border-radius:20px;background:rgba(13,28,40,.55)}
+.pathwayLab h2{margin-top:0}.pathwayTabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pathwayTabs button,.pathwayDetail button,.pathwayControls button{min-height:44px;padding:10px 13px;border:1px solid rgba(126,190,190,.4);border-radius:11px;background:#193746;color:#eef8f7;font:inherit;cursor:pointer;touch-action:manipulation}
+.pathwayTabs button.active{background:#28665f;border-color:#72c6b6}
+.pathwayCard{padding:16px;border-radius:16px;background:rgba(255,255,255,.045)}
+.pathwayTop{display:flex;justify-content:space-between;gap:12px;color:#9be0d2;font-size:.88rem}
+.pathwayCard h3{margin:10px 0 6px}.pathwayCard>p{line-height:1.55}
+.pathwaySteps{display:flex;gap:7px;overflow-x:auto;padding:10px 0 14px;scrollbar-width:thin}
+.pathwaySteps button{flex:1 0 112px;min-height:58px;padding:8px;border:1px solid #45636d;border-radius:11px;background:#142b3a;color:#dcebed;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.pathwaySteps button.active{border-color:#75c9bd;background:#1b4549;box-shadow:inset 0 0 0 1px #75c9bd}
+.pathwaySteps button span{display:block;color:#9be0d2;font-size:.75rem;margin-bottom:3px}
+.pathwayDetail{padding:15px;border-radius:13px;background:#132638;border:1px solid #35536b}
+.pathwayDetail>strong{color:#9be0d2}.pathwayDetail p{line-height:1.6}
+.pathwayExample{padding:10px;border-left:3px solid #d8b66d;background:#29283a;border-radius:8px;line-height:1.5;margin:10px 0 13px}
+.pathwayControls{display:flex;gap:9px;justify-content:space-between;margin-top:12px}
+.pathwayControls button{flex:1}
+.pathwayNote{padding:13px;border-radius:12px;background:rgba(120,170,170,.1);line-height:1.55;font-size:.92em;margin-top:13px}
+@media(max-width:600px){.pathwayLab{padding:14px}.pathwayCard{padding:12px}.pathwayTabs button{flex:1 1 40%}.pathwayControls button{padding:9px 7px;font-size:.9rem}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -372,6 +392,32 @@
 </div>
 <div id="bridgeFeedback" class="bridgeFeedback" aria-live="polite">Vyber jednu tému. Model sa pokúsi zvýrazniť súvisiace anatomické oblasti.</div>
 <p class="bridgeNote"><strong>Ako to čítať:</strong> zvýraznenie v 3D modeli je orientačná anatomická pomôcka, nie presná mapa psychologickej funkcie. Jedna oblasť môže participovať na viacerých procesoch a jeden proces zvyčajne zahŕňa viacero oblastí.</p>
+</section>
+
+<section id="pathwayLab" class="pathwayLab">
+<h2>Laboratórium mozgových dráh a sietí</h2>
+<p class="intro">Mozog nepracuje ako súbor samostatných tlačidiel. Informácie putujú medzi oblasťami a vytvárajú dynamické siete. Vyber si jednu dráhu a prechádzaj jej kroky.</p>
+<div class="pathwayTabs" role="group" aria-label="Výber nervovej dráhy">
+<button type="button" class="active" data-path="memory">Pamäť</button>
+<button type="button" data-path="fear">Strach a bezpečie</button>
+<button type="button" data-path="reward">Odmena a učenie</button>
+<button type="button" data-path="attention">Pozornosť</button>
+<button type="button" data-path="motor">Pohyb</button>
+</div>
+<div class="pathwayCard">
+<div class="pathwayTop"><span id="pathwayCategory">Kognitívna sieť</span><strong id="pathwayCounter">Krok 1 / 4</strong></div>
+<h3 id="pathwayTitle">Ako vzniká spomienka</h3>
+<p id="pathwaySummary"></p>
+<div id="pathwaySteps" class="pathwaySteps"></div>
+<div class="pathwayDetail">
+<strong id="pathwayNode">Vstup informácie</strong>
+<p id="pathwayExplanation"></p>
+<div id="pathwayExample" class="pathwayExample"></div>
+<button type="button" id="pathwayFocus">Zvýrazniť súvisiace oblasti v 3D modeli</button>
+</div>
+<div class="pathwayControls"><button type="button" id="pathwayPrev">← Predchádzajúci krok</button><button type="button" id="pathwayNext">Ďalší krok →</button></div>
+</div>
+<p class="pathwayNote"><strong>Vedecké upozornenie:</strong> schémy sú zjednodušené učebné mapy, nie doslovné jednosmerné káble. Skutočné nervové siete majú spätné spojenia, paralelné dráhy a individuálne rozdiely. Niektoré hlboké oblasti nemusia byť v použitej 3D povrchovej atlasovej vizualizácii samostatne viditeľné.</p>
 </section>
 <div id="glossary" class="glossary">
 <h2>Slovník neurovedy a psychológie</h2>
@@ -809,6 +855,67 @@ feedback.textContent=notes[key]+(count?' V modeli sa zvýraznilo '+count+' zodpo
 feedback.textContent=notes[key]+' 3D modul sa ešte načítava alebo nie je dostupný; vysvetlenie môžeš používať aj samostatne.';
 }
 }));
+})();
+</script>
+
+<script>
+(()=> {
+const root=document.querySelector('#pathwayLab');if(!root)return;
+const $=id=>root.querySelector('#'+id);
+const pathways={
+memory:{category:'Pamäťová sieť',title:'Ako vzniká a vybavuje sa spomienka',summary:'Pri novej udalosti sa spájajú zmyslové informácie, kontext a význam. Hipokampus pomáha vytvoriť väzby, ktoré sa postupne stabilizujú v spolupráci s rozsiahlymi kortikálnymi sieťami.',steps:[
+['Vstup udalosti','Zrakové, sluchové a ďalšie zmyslové oblasti spracujú jednotlivé časti zážitku. Informácie sa kombinujú s tým, kam sa pozeráš a čomu venuješ pozornosť.','Príklad: stretneš nového človeka a vnímaš jeho tvár, hlas aj miesto stretnutia.','memory'],
+['Hipokampus a kontext','Hipokampus a priľahlé mediálne spánkové oblasti pomáhajú spájať prvky udalosti do epizodickej spomienky. Nie je to skladisko všetkých spomienok.','Zapamätáš si nielen tvár, ale aj to, kde a pri akej príležitosti si človeka stretol/a.','memory'],
+['Konsolidácia','Počas času, spánku a opakovaného vybavovania sa mení organizácia pamäťových stôp. Na dlhodobej reprezentácii sa podieľajú distribuované kortikálne siete.','Po niekoľkých dňoch si vieš vybaviť podstatné časti stretnutia, hoci detaily sa môžu meniť.','memory'],
+['Vybavenie a pracovná pamäť','Pri spomínaní sa znovu aktivujú časti naučenej siete. Prefrontálne oblasti pomáhajú vyhľadať, usporiadať a udržať informácie podľa aktuálneho cieľa.','Keď sa ťa niekto opýta na meno, skúšaš si vybaviť súvislosti a držíš si ich v mysli.','decision']
+]},
+fear:{category:'Emočná a obranná sieť',title:'Ako mozog vyhodnocuje hrozbu a bezpečie',summary:'Reakcia na hrozbu nevzniká v jedinom centre. Amygdala, zmyslové oblasti, hipokampus, hypotalamus, mozgový kmeň a prefrontálne siete spolu spracúvajú podnet, kontext a telesnú odpoveď.',steps:[
+['Zachytenie podnetu','Zmyslové oblasti spracujú signály. Informácia sa môže šíriť viacerými paralelnými cestami; rýchle hrubé vyhodnotenie môže predbehnúť detailnú identifikáciu.','V šere začuješ náhly zvuk a na okamih spozornieš.','attention'],
+['Amygdala a význam','Amygdala sa podieľa na učení a vyhodnocovaní emočne významných podnetov. Nie je jednoduchým „centrom strachu“ a reaguje aj na iné významné informácie.','Zvuk pripomína niečo, čo si si predtým spojil/a s nebezpečenstvom.','emotion'],
+['Telesná odpoveď','Hypotalamus a mozgový kmeň koordinujú autonómne a hormonálne zložky reakcie; mení sa napríklad tep, dýchanie a pripravenosť konať.','Všimneš si zrýchlený tep a napätie svalov.','stress'],
+['Kontext a regulácia','Hipokampus pomáha zasadiť podnet do kontextu a prefrontálne siete sa podieľajú na prehodnotení situácie a regulácii reakcie.','Rozsvietiš a zistíš, že zvuk spôsobila padajúca kniha. Telo sa postupne upokojí.','memory']
+]},
+reward:{category:'Motivačná a učebná sieť',title:'Ako sa učíme z odmeny a očakávania',summary:'Dopamínové okruhy sa podieľajú na učení z rozdielu medzi očakávaným a skutočným výsledkom, na motivácii a výbere konania. Dopamín nie je iba signál potešenia.',steps:[
+['Podnet a očakávanie','Mozog rozpozná podnet, ktorý predtým súvisel s výsledkom. Prefrontálne a pamäťové siete pomáhajú vytvoriť očakávanie.','Uvidíš upozornenie na správu a očakávaš zaujímavú novinku.','decision'],
+['Dopamínové neuróny','Niektoré dopamínové neuróny v strednom mozgu signalizujú rozdiel medzi očakávanou a získanou odmenou. Signál závisí od načasovania a kontextu.','Nečakaná dobrá správa môže vyvolať silnejší učebný signál než očakávaná.','reward'],
+['Striatum a výber konania','Striatálne okruhy spolupracujú s dopamínovými vstupmi a kortikálnymi oblasťami pri učení, motivácii a výbere správania.','Nabudúce môžeš rýchlejšie siahnuť po telefóne, keď uvidíš podobné upozornenie.','reward'],
+['Aktualizácia stratégie','Prefrontálne siete pomáhajú porovnať krátkodobý výsledok s dlhším cieľom a upraviť budúce správanie.','Rozhodneš sa vypnúť upozornenia, keď potrebuješ sústredenie.','decision']
+]},
+attention:{category:'Pozornostná sieť',title:'Ako sa vyberá, čomu venujeme pozornosť',summary:'Pozornosť prepája zmyslové spracovanie, ciele a orientáciu. Zapájajú sa čelné a temenné siete, talamus a ďalšie oblasti; nejde o jediný filter v mozgu.',steps:[
+['Zmyslový vstup','Zrakové alebo sluchové oblasti spracúvajú množstvo súbežných podnetov. Nie všetky získajú rovnakú prioritu.','V rušnej miestnosti počuješ veľa hlasov naraz.','attention'],
+['Výber priority','Temenné a čelné siete pomáhajú orientovať pozornosť podľa cieľa alebo výrazného podnetu.','Zameriaš sa na hlas človeka, s ktorým sa rozprávaš.','attention'],
+['Talamické okruhy','Talamus je súčasťou viacerých regulačných a zmyslových okruhov. Pomáha koordinovať tok informácií, nie je len pasívnou prepájacou stanicou.','Niektoré signály získajú v danom okamihu väčší prístup k ďalšiemu spracovaniu.','attention'],
+['Udržanie a presun','Čelné a temenné siete pomáhajú udržať pozornosť alebo ju presunúť, keď sa zmení úloha či situácia.','Keď niekto vysloví tvoje meno, presunieš pozornosť k nemu.','decision']
+]},
+motor:{category:'Motorická sieť',title:'Ako sa zámer mení na pohyb',summary:'Pohyb vzniká spoluprácou kortikálnych, bazálnych gangliových, talamických, mozgovokmeňových, miechových a mozočkových okruhov. Zjednodušená schéma neznamená jedinú pevnú postupnosť.',steps:[
+['Zámer a plán','Prefrontálne a premotorické oblasti pomáhajú určiť cieľ a pripraviť vhodnú činnosť.','Rozhodneš sa zdvihnúť pohár zo stola.','decision'],
+['Výber programu','Bazálne gangliá a talamus spolupracujú s kôrou pri výbere a spúšťaní vhodných pohybových programov.','Vyberie sa koordinovaný pohyb ruky namiesto inej možnej činnosti.','movement'],
+['Vykonanie pohybu','Motorická kôra, mozgový kmeň a miechové okruhy ovplyvňujú aktiváciu svalov cez motorické neuróny.','Ruka sa natiahne k poháru a prsty ho uchopia.','movement'],
+['Korekcia a učenie','Mozoček porovnáva očakávaný a skutočný priebeh pohybu a pomáha dolaďovať načasovanie a presnosť.','Upravíš silu úchopu, aby pohár nevypadol ani sa nerozbil.','movement']
+]}
+};
+let current='memory',step=0;
+function draw(){
+const p=pathways[current],item=p.steps[step];
+$('pathwayCategory').textContent=p.category;$('pathwayTitle').textContent=p.title;$('pathwaySummary').textContent=p.summary;
+$('pathwayCounter').textContent='Krok '+(step+1)+' / '+p.steps.length;
+$('pathwayNode').textContent=item[0];$('pathwayExplanation').textContent=item[1];$('pathwayExample').textContent='Príklad: '+item[2];
+const list=$('pathwaySteps');list.innerHTML='';
+p.steps.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className=i===step?'active':'';b.innerHTML='<span>KROK '+(i+1)+'</span>'+v[0];b.onclick=()=>{step=i;draw()};list.append(b);});
+$('pathwayPrev').disabled=step===0;$('pathwayNext').disabled=step===p.steps.length-1;
+$('pathwayPrev').style.opacity=step===0?'.45':'1';$('pathwayNext').style.opacity=step===p.steps.length-1?'.45':'1';
+}
+root.querySelectorAll('[data-path]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.path;step=0;root.querySelectorAll('[data-path]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
+$('pathwayPrev').onclick=()=>{if(step>0){step--;draw()}};
+$('pathwayNext').onclick=()=>{if(step<pathways[current].steps.length-1){step++;draw()}};
+$('pathwayFocus').onclick=()=>{
+const key=pathways[current].steps[step][3];
+const names={memory:'pamäťové a spánkové oblasti',emotion:'emočné okruhy',stress:'hypotalamus a mozgový kmeň',attention:'čelné a temenné siete pozornosti',decision:'prefrontálne rozhodovacie siete',reward:'dopamínové a striatálne okruhy',movement:'motorické okruhy'};
+const msg=names[key]||'súvisiace nervové siete';
+if(typeof window.neuroFocusByKey==='function'){const n=window.neuroFocusByKey(key);$('pathwayExplanation').textContent=pathways[current].steps[step][1]+' '+(n?'V 3D modeli sa zvýraznilo '+n+' pomenovaných objektov. ':'Model nemusí obsahovať všetky hlboké alebo funkčne definované oblasti. ')+'Zameraná téma: '+msg+'.';}
+else $('pathwayExplanation').textContent=pathways[current].steps[step][1]+' 3D model ešte nie je dostupný. Zameraná téma: '+msg+'.';
+};
+draw();
 })();
 </script>
 </body></html>
