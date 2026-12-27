@@ -30,61 +30,7 @@
 .expStimulus{font-size:30px;font-weight:800;text-align:center;letter-spacing:2px;padding:18px 8px;margin:8px 0;background:#0d192a;border-radius:10px}
 .expPrimary{width:100%;margin-top:8px;background:#1b4549;border-color:var(--mint)}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-const glossaryTerms=[
-['Neurón','Základná nervová bunka','Bunka, ktorá prijíma, spracúva a odovzdáva informácie pomocou elektrických a chemických signálov.','Predstav si ho ako živý uzol siete: prijíma správy od iných buniek a podľa okolností posiela ďalej vlastný signál.'],
-['Synapsia','Miesto komunikácie buniek','Špecializované spojenie, cez ktoré neurón komunikuje s iným neurónom alebo cieľovou bunkou. Mnohé synapsie používajú chemické prenášače.','Keď sa učíš nový pohyb, mení sa účinnosť vybraných spojení v nervových okruhoch.'],
-['Neurotransmiter','Chemický prenášač signálu','Látka, ktorú bunka uvoľní do synapsie a ktorá ovplyvní aktivitu prijímajúcej bunky. Účinok závisí od receptora a okruhu.','Dopamín nie je jednoducho „hormón šťastia“; podieľa sa napríklad na učení z odmien, motivácii a pohybe.'],
-['Receptor','Miesto rozpoznania signálu','Bielkovina, na ktorú sa môže naviazať určitá signálna molekula a zmeniť fungovanie bunky.','Rovnaký neurotransmiter môže mať rôzne účinky podľa toho, aké receptory sa nachádzajú na cieľovej bunke.'],
-['Neuroplasticita','Schopnosť nervového systému meniť sa','Schopnosť nervových spojení a okruhov meniť svoju štruktúru alebo funkciu vplyvom skúsenosti, učenia, vývoja či poškodenia.','Opakovaným tréningom sa niektoré nervové okruhy môžu stať účinnejšími. Zmena však závisí od mnohých faktorov.'],
-['Mozgová kôra (kortex)','Vonkajšia vrstva veľkého mozgu','Mozgová kôra je vrstva nervového tkaniva, ktorá sa podieľa na vnímaní, pohybe, jazyku, pamäti a myslení.','Pri čítaní spolupracujú zrakové, jazykové, pozornostné a pamäťové siete kôry.'],
-['Kognícia','Poznávanie a spracovanie informácií','Súhrn procesov, ako sú pozornosť, vnímanie, pamäť, jazyk, učenie, plánovanie a rozhodovanie.','Keď čítaš otázku, vybavuješ si vedomosti a vyberáš odpoveď, zapájaš viacero kognitívnych procesov.'],
-['Homeostáza','Udržiavanie vnútornej rovnováhy','Regulácia vnútorných podmienok organizmu, napríklad teploty, tekutín a energetickej rovnováhy.','Pri prehriatí telo spúšťa ochladzovacie mechanizmy; na regulácii sa podieľa aj hypotalamus.'],
-['Amygdala','Súčasť emočných a učebných okruhov','Skupina jadier v mediálnom spánkovom laloku, ktorá sa podieľa na spracovaní emočnej významnosti a na rôznych formách učenia.','Pomáha učiť sa, ktoré podnety sú dôležité. Nie je však jediným „centrom strachu“.'],
-['Hipokampus','Štruktúra dôležitá pre nové spomienky','Súčasť mediálneho spánkového laloka, ktorá je dôležitá pri vytváraní nových epizodických spomienok a priestorovej pamäti.','Pomáha spojiť, čo sa stalo, kde a v akom kontexte. Dlhodobé spomienky sú rozložené v rozsiahlejších sieťach.'],
-['Pracovná pamäť','Dočasné udržanie a práca s informáciami','Systém procesov, ktorý umožňuje krátkodobo udržať informácie a aktívne s nimi pracovať.','Keď si v hlave držíš číslo počas počítania alebo sleduješ viac krokov návodu, využívaš pracovnú pamäť.'],
-['Pozornosť','Výber informácií na spracovanie','Proces, ktorým mozog uprednostňuje niektoré podnety alebo úlohy pred inými.','V hlučnej miestnosti sa môžeš sústrediť na hlas človeka, s ktorým sa rozprávaš, hoci počuješ aj iné zvuky.'],
-['Konsolidácia pamäti','Postupné upevňovanie spomienok','Procesy, ktorými sa nová spomienka stabilizuje a mení v čase; významnú úlohu môžu mať hipokampus, kôra aj spánok.','Preto môže byť užitočné zopakovať učivo s odstupom a dopriať si kvalitný spánok.'],
-['Kognitívne skreslenie','Systematická odchýlka v úsudku','Predvídateľný spôsob, akým môže naša myseľ zjednodušovať spracovanie informácií a niekedy viesť k nepresnému záveru.','Pri konfirmačnom skreslení si ľahšie všimneš dôkazy podporujúce názor, ktorý už máš.'],
-['Limbický okruh','Prepojené oblasti zapojené do emócií a motivácie','Neformálne označenie viacerých vzájomne prepojených oblastí, ktoré sa podieľajú na emóciách, pamäti, motivácii a regulácii tela.','Nie je to jedna uzavretá „emocionálna časť“ mozgu; hranice a význam pojmu sa líšia podľa odborného kontextu.']
-];
-const glossaryList=document.querySelector('#glossaryList'),glossarySearch=document.querySelector('#glossarySearch');
-function renderGlossary(){
- const q=(glossarySearch.value||'').toLocaleLowerCase('sk').trim();
- const items=glossaryTerms.filter(t=>t.join(' ').toLocaleLowerCase('sk').includes(q));
- glossaryList.innerHTML=items.length?items.map((t,i)=>'<div class="glossItem"><button class="glossTerm" aria-expanded="false" data-gloss="'+glossaryTerms.indexOf(t)+'"><span>'+t[0]+'<small>'+t[1]+'</small></span><span>＋</span></button><div class="glossDetail" hidden><p>'+t[2]+'</p><p><strong>Príklad:</strong> '+t[3]+'</p></div></div>').join(''):'<p class="intro">Nenašiel sa žiadny pojem. Skús iné slovo.</p>';
-}
-glossarySearch.addEventListener('input',renderGlossary);
-glossaryList.addEventListener('click',e=>{const b=e.target.closest('[data-gloss]');if(!b)return;const detail=b.nextElementSibling,open=!detail.hidden;detail.hidden=open;b.setAttribute('aria-expanded',String(!open));b.lastElementChild.textContent=open?'＋':'−';});
-renderGlossary();
-
-
-const expIntro=document.querySelector('#expIntro'),expTask=document.querySelector('#expTask'),expFeedback=document.querySelector('#expFeedback');
-let expMode='stroop',stroopItems=[],stroopIndex=0,stroopScore=0,memorySequence='',memoryVisible=false,attentionTarget='E',attentionScore=0,attentionDone=false;
-const colorSet=[{name:'červená',hex:'#ff625f'},{name:'modrá',hex:'#5ca8ff'},{name:'zelená',hex:'#68d391'},{name:'žltá',hex:'#f5d35e'}];
-function chooseExp(mode){
- expMode=mode;document.querySelectorAll('.expTab').forEach(b=>b.classList.toggle('active',b.dataset.exp===mode));expFeedback.textContent='';
- if(mode==='stroop'){expIntro.textContent='Stroopov jav: pomenovanie farby atramentu môže byť náročnejšie, keď slovo označuje inú farbu. Skús ignorovať význam slova a vyber iba farbu písma.';expTask.innerHTML='<button class="expPrimary" id="startExp">Spustiť 5 pokusov</button>';return;}
- if(mode==='memory'){expIntro.textContent='Pracovná pamäť dočasne udržiava informácie, s ktorými práve pracujeme. Zapamätaj si číselnú sekvenciu a potom ju zadaj.';expTask.innerHTML='<button class="expPrimary" id="startExp">Ukázať sekvenciu</button>';return;}
- expIntro.textContent='Selektívna pozornosť pomáha vyberať relevantné podnety spomedzi rušivých. Spočítaj všetky písmená E v rade znakov.';expTask.innerHTML='<button class="expPrimary" id="startExp">Zobraziť úlohu</button>';
-}
-function startStroop(){stroopItems=[];stroopIndex=0;stroopScore=0;for(let i=0;i<5;i++){let word=colorSet[Math.floor(Math.random()*4)],ink=colorSet[Math.floor(Math.random()*4)];stroopItems.push({word,ink});}showStroop();}
-function showStroop(){if(stroopIndex>=5){expTask.innerHTML='<p>Dokončené: '+stroopScore+' z 5 správnych odpovedí.</p><button class="expPrimary" id="restartExp">Skúsiť znova</button>';expFeedback.textContent='Všímaj si, či ťa význam slova zvádzal k odpovedi. Päť pokusov je iba krátka ukážka, nie meranie schopností.';return;}const x=stroopItems[stroopIndex];expTask.innerHTML='<div class="expStimulus" style="color:'+x.ink.hex+'">'+x.word.name.toUpperCase()+'</div><p style="font-size:12px">Vyber farbu písma · pokus '+(stroopIndex+1)+'/5</p><div class="expChoices">'+colorSet.map((z)=>'<button data-color="'+z.name+'">'+z.name+'</button>').join('')+'</div>'; }
-function startMemory(){memorySequence=Array.from({length:5},()=>Math.floor(Math.random()*10)).join('');memoryVisible=true;expTask.innerHTML='<div class="expStimulus" id="memoryStimulus">'+memorySequence+'</div><p style="font-size:12px">Zapamätaj si čísla. Keď budeš pripravený/á, skry ich.</p><button class="expPrimary" id="hideMemory">Skryť sekvenciu</button>';expFeedback.textContent='Nerob si snímku obrazovky; skús si sekvenciu vybaviť z pamäti.';}
-function hideMemory(){memoryVisible=false;expTask.innerHTML='<label for="memoryAnswer" style="font-size:12px">Zadaj čísla v rovnakom poradí</label><input id="memoryAnswer" inputmode="numeric" maxlength="5" style="width:100%;padding:12px;margin-top:8px;background:#0d192a;color:white;border:1px solid #30445f;border-radius:9px"><button class="expPrimary" id="checkMemory">Vyhodnotiť</button>';}
-function startAttention(){attentionTarget='E';attentionDone=false;attentionScore=0;const chars='ABCEDEFGHEJKE';let seq=Array.from({length:48},()=>chars[Math.floor(Math.random()*chars.length)]);attentionScore=seq.filter(x=>x===attentionTarget).length;expTask.innerHTML='<div class="expStimulus" style="font-size:22px;letter-spacing:5px;line-height:1.8">'+seq.join(' ')+'</div><p style="font-size:12px">Koľko písmen E si napočítal/a?</p><div class="expChoices">'+[0,1,2,3,4,5,6,7,8,9,10,11,12].map(n=>'<button data-count="'+n+'">'+n+'</button>').join('')+'</div>';expFeedback.textContent='Sústreď sa iba na písmeno E. Ostatné znaky ignoruj.';}
-document.querySelector('#experimentLab').addEventListener('click',e=>{
- const tab=e.target.closest('[data-exp]');if(tab){chooseExp(tab.dataset.exp);return;}
- if(e.target.id==='startExp'){if(expMode==='stroop')startStroop();else if(expMode==='memory')startMemory();else startAttention();return;}
- if(e.target.id==='restartExp'){startStroop();return;}
- const color=e.target.closest('[data-color]');if(color&&expMode==='stroop'){if(color.dataset.color===stroopItems[stroopIndex].ink.name)stroopScore++;stroopIndex++;showStroop();return;}
- if(e.target.id==='hideMemory'){hideMemory();return;}
- if(e.target.id==='checkMemory'){const answer=document.querySelector('#memoryAnswer').value;const ok=answer===memorySequence;expFeedback.textContent=(ok?'Presne tak! ':'Správna sekvencia bola '+memorySequence+'. ')+'Skús si všimnúť, či ti pomohlo opakovanie, zoskupovanie alebo vizuálna predstava.';return;}
- const count=e.target.closest('[data-count]');if(count&&expMode==='attention'){const n=Number(count.dataset.count);expFeedback.textContent=n===attentionScore?'Správne. Počet písmen E bol '+attentionScore+'.':'Správny počet bol '+attentionScore+'. Skús znovu a postupuj po menších skupinách.';return;}
-});
-chooseExp('stroop');
-
-</script></head>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
 <div id="tools"><button id="natural" class="active">Realistický preparát</button><button id="atlas">Medicínsky atlas</button><button id="reset">Reset pohľadu</button></div>
 <div id="stage"><div id="loading">Pripájam anatomický 3D model…<small>Načítavam model z NIH. Ak sa do 25 sekúnd nezobrazí, ukážem konkrétnu chybu namiesto nekonečného čakania.</small></div><div id="status">Spúšťam 3D vykresľovanie</div><div id="hint">Otáčanie: potiahni prstom<br>Priblíženie: dva prsty</div></div>
@@ -202,4 +148,58 @@ document.querySelector('#natural').onclick=()=>{atlas=false;document.querySelect
 document.querySelector('#atlas').onclick=()=>{atlas=true;document.querySelector('#atlas').classList.add('active');document.querySelector('#natural').classList.remove('active');paint();status.textContent='Medicínsky atlas'};
 document.querySelector('#reset').onclick=()=>{camera.position.set(0,.5,4);controls.target.set(0,0,0);cameraGoal=null;targetGoal=null;camera.position.set(0,.5,4);controls.update();focus(null,'Celý mozog');document.querySelector('#desc').textContent='Otáčaj modelom, približuj ho a vyberaj anatomické časti.'};
 document.querySelectorAll('.part').forEach(btn=>btn.onclick=()=>{let k=btn.dataset.key;document.querySelector('#selected').textContent=btn.textContent;document.querySelector('#desc').textContent=info[k];let matches=meshes.filter(m=>{let n=(m.name||'').toLowerCase();return n.includes(k)||(k==='brainstem'&&/(pons|medulla|midbrain|brain.?stem)/.test(n))||(k==='cerebellum'&&n.includes('cerebell'))||(k==='frontal'&&n.includes('frontal'))||(k==='parietal'&&n.includes('parietal'))||(k==='temporal'&&n.includes('temporal'))||(k==='occipital'&&n.includes('occipital'))||(k==='ventricles'&&n.includes('ventricle'))||(k==='hippocampus'&&n.includes('hippocamp'))||(k==='amygdala'&&n.includes('amygdala'))||(k==='thalamus'&&n.includes('thalam'));});if(matches.length){focus(matches[0],btn.textContent,matches);status.textContent='Vybraná oblasť · '+matches.length+' dielov';}else{focus(null,btn.textContent);status.textContent='Vysvetlenie oblasti · samostatný diel sa nenašiel';}});
-</script></body></html>
+</script><script>
+const glossaryTerms=[
+['Neurón','Základná nervová bunka','Bunka, ktorá prijíma, spracúva a odovzdáva informácie pomocou elektrických a chemických signálov.','Predstav si ho ako živý uzol siete: prijíma správy od iných buniek a podľa okolností posiela ďalej vlastný signál.'],
+['Synapsia','Miesto komunikácie buniek','Špecializované spojenie, cez ktoré neurón komunikuje s iným neurónom alebo cieľovou bunkou. Mnohé synapsie používajú chemické prenášače.','Keď sa učíš nový pohyb, mení sa účinnosť vybraných spojení v nervových okruhoch.'],
+['Neurotransmiter','Chemický prenášač signálu','Látka, ktorú bunka uvoľní do synapsie a ktorá ovplyvní aktivitu prijímajúcej bunky. Účinok závisí od receptora a okruhu.','Dopamín nie je jednoducho „hormón šťastia“; podieľa sa napríklad na učení z odmien, motivácii a pohybe.'],
+['Receptor','Miesto rozpoznania signálu','Bielkovina, na ktorú sa môže naviazať určitá signálna molekula a zmeniť fungovanie bunky.','Rovnaký neurotransmiter môže mať rôzne účinky podľa toho, aké receptory sa nachádzajú na cieľovej bunke.'],
+['Neuroplasticita','Schopnosť nervového systému meniť sa','Schopnosť nervových spojení a okruhov meniť svoju štruktúru alebo funkciu vplyvom skúsenosti, učenia, vývoja či poškodenia.','Opakovaným tréningom sa niektoré nervové okruhy môžu stať účinnejšími. Zmena však závisí od mnohých faktorov.'],
+['Mozgová kôra (kortex)','Vonkajšia vrstva veľkého mozgu','Mozgová kôra je vrstva nervového tkaniva, ktorá sa podieľa na vnímaní, pohybe, jazyku, pamäti a myslení.','Pri čítaní spolupracujú zrakové, jazykové, pozornostné a pamäťové siete kôry.'],
+['Kognícia','Poznávanie a spracovanie informácií','Súhrn procesov, ako sú pozornosť, vnímanie, pamäť, jazyk, učenie, plánovanie a rozhodovanie.','Keď čítaš otázku, vybavuješ si vedomosti a vyberáš odpoveď, zapájaš viacero kognitívnych procesov.'],
+['Homeostáza','Udržiavanie vnútornej rovnováhy','Regulácia vnútorných podmienok organizmu, napríklad teploty, tekutín a energetickej rovnováhy.','Pri prehriatí telo spúšťa ochladzovacie mechanizmy; na regulácii sa podieľa aj hypotalamus.'],
+['Amygdala','Súčasť emočných a učebných okruhov','Skupina jadier v mediálnom spánkovom laloku, ktorá sa podieľa na spracovaní emočnej významnosti a na rôznych formách učenia.','Pomáha učiť sa, ktoré podnety sú dôležité. Nie je však jediným „centrom strachu“.'],
+['Hipokampus','Štruktúra dôležitá pre nové spomienky','Súčasť mediálneho spánkového laloka, ktorá je dôležitá pri vytváraní nových epizodických spomienok a priestorovej pamäti.','Pomáha spojiť, čo sa stalo, kde a v akom kontexte. Dlhodobé spomienky sú rozložené v rozsiahlejších sieťach.'],
+['Pracovná pamäť','Dočasné udržanie a práca s informáciami','Systém procesov, ktorý umožňuje krátkodobo udržať informácie a aktívne s nimi pracovať.','Keď si v hlave držíš číslo počas počítania alebo sleduješ viac krokov návodu, využívaš pracovnú pamäť.'],
+['Pozornosť','Výber informácií na spracovanie','Proces, ktorým mozog uprednostňuje niektoré podnety alebo úlohy pred inými.','V hlučnej miestnosti sa môžeš sústrediť na hlas človeka, s ktorým sa rozprávaš, hoci počuješ aj iné zvuky.'],
+['Konsolidácia pamäti','Postupné upevňovanie spomienok','Procesy, ktorými sa nová spomienka stabilizuje a mení v čase; významnú úlohu môžu mať hipokampus, kôra aj spánok.','Preto môže byť užitočné zopakovať učivo s odstupom a dopriať si kvalitný spánok.'],
+['Kognitívne skreslenie','Systematická odchýlka v úsudku','Predvídateľný spôsob, akým môže naša myseľ zjednodušovať spracovanie informácií a niekedy viesť k nepresnému záveru.','Pri konfirmačnom skreslení si ľahšie všimneš dôkazy podporujúce názor, ktorý už máš.'],
+['Limbický okruh','Prepojené oblasti zapojené do emócií a motivácie','Neformálne označenie viacerých vzájomne prepojených oblastí, ktoré sa podieľajú na emóciách, pamäti, motivácii a regulácii tela.','Nie je to jedna uzavretá „emocionálna časť“ mozgu; hranice a význam pojmu sa líšia podľa odborného kontextu.']
+];
+const glossaryList=document.querySelector('#glossaryList'),glossarySearch=document.querySelector('#glossarySearch');
+function renderGlossary(){
+ const q=(glossarySearch.value||'').toLocaleLowerCase('sk').trim();
+ const items=glossaryTerms.filter(t=>t.join(' ').toLocaleLowerCase('sk').includes(q));
+ glossaryList.innerHTML=items.length?items.map((t,i)=>'<div class="glossItem"><button class="glossTerm" aria-expanded="false" data-gloss="'+glossaryTerms.indexOf(t)+'"><span>'+t[0]+'<small>'+t[1]+'</small></span><span>＋</span></button><div class="glossDetail" hidden><p>'+t[2]+'</p><p><strong>Príklad:</strong> '+t[3]+'</p></div></div>').join(''):'<p class="intro">Nenašiel sa žiadny pojem. Skús iné slovo.</p>';
+}
+glossarySearch.addEventListener('input',renderGlossary);
+glossaryList.addEventListener('click',e=>{const b=e.target.closest('[data-gloss]');if(!b)return;const detail=b.nextElementSibling,open=!detail.hidden;detail.hidden=open;b.setAttribute('aria-expanded',String(!open));b.lastElementChild.textContent=open?'＋':'−';});
+renderGlossary();
+
+
+const expIntro=document.querySelector('#expIntro'),expTask=document.querySelector('#expTask'),expFeedback=document.querySelector('#expFeedback');
+let expMode='stroop',stroopItems=[],stroopIndex=0,stroopScore=0,memorySequence='',memoryVisible=false,attentionTarget='E',attentionScore=0,attentionDone=false;
+const colorSet=[{name:'červená',hex:'#ff625f'},{name:'modrá',hex:'#5ca8ff'},{name:'zelená',hex:'#68d391'},{name:'žltá',hex:'#f5d35e'}];
+function chooseExp(mode){
+ expMode=mode;document.querySelectorAll('.expTab').forEach(b=>b.classList.toggle('active',b.dataset.exp===mode));expFeedback.textContent='';
+ if(mode==='stroop'){expIntro.textContent='Stroopov jav: pomenovanie farby atramentu môže byť náročnejšie, keď slovo označuje inú farbu. Skús ignorovať význam slova a vyber iba farbu písma.';expTask.innerHTML='<button class="expPrimary" id="startExp">Spustiť 5 pokusov</button>';return;}
+ if(mode==='memory'){expIntro.textContent='Pracovná pamäť dočasne udržiava informácie, s ktorými práve pracujeme. Zapamätaj si číselnú sekvenciu a potom ju zadaj.';expTask.innerHTML='<button class="expPrimary" id="startExp">Ukázať sekvenciu</button>';return;}
+ expIntro.textContent='Selektívna pozornosť pomáha vyberať relevantné podnety spomedzi rušivých. Spočítaj všetky písmená E v rade znakov.';expTask.innerHTML='<button class="expPrimary" id="startExp">Zobraziť úlohu</button>';
+}
+function startStroop(){stroopItems=[];stroopIndex=0;stroopScore=0;for(let i=0;i<5;i++){let word=colorSet[Math.floor(Math.random()*4)],ink=colorSet[Math.floor(Math.random()*4)];stroopItems.push({word,ink});}showStroop();}
+function showStroop(){if(stroopIndex>=5){expTask.innerHTML='<p>Dokončené: '+stroopScore+' z 5 správnych odpovedí.</p><button class="expPrimary" id="restartExp">Skúsiť znova</button>';expFeedback.textContent='Všímaj si, či ťa význam slova zvádzal k odpovedi. Päť pokusov je iba krátka ukážka, nie meranie schopností.';return;}const x=stroopItems[stroopIndex];expTask.innerHTML='<div class="expStimulus" style="color:'+x.ink.hex+'">'+x.word.name.toUpperCase()+'</div><p style="font-size:12px">Vyber farbu písma · pokus '+(stroopIndex+1)+'/5</p><div class="expChoices">'+colorSet.map((z)=>'<button data-color="'+z.name+'">'+z.name+'</button>').join('')+'</div>'; }
+function startMemory(){memorySequence=Array.from({length:5},()=>Math.floor(Math.random()*10)).join('');memoryVisible=true;expTask.innerHTML='<div class="expStimulus" id="memoryStimulus">'+memorySequence+'</div><p style="font-size:12px">Zapamätaj si čísla. Keď budeš pripravený/á, skry ich.</p><button class="expPrimary" id="hideMemory">Skryť sekvenciu</button>';expFeedback.textContent='Nerob si snímku obrazovky; skús si sekvenciu vybaviť z pamäti.';}
+function hideMemory(){memoryVisible=false;expTask.innerHTML='<label for="memoryAnswer" style="font-size:12px">Zadaj čísla v rovnakom poradí</label><input id="memoryAnswer" inputmode="numeric" maxlength="5" style="width:100%;padding:12px;margin-top:8px;background:#0d192a;color:white;border:1px solid #30445f;border-radius:9px"><button class="expPrimary" id="checkMemory">Vyhodnotiť</button>';}
+function startAttention(){attentionTarget='E';attentionDone=false;attentionScore=0;const chars='ABCEDEFGHEJKE';let seq=Array.from({length:48},()=>chars[Math.floor(Math.random()*chars.length)]);attentionScore=seq.filter(x=>x===attentionTarget).length;expTask.innerHTML='<div class="expStimulus" style="font-size:22px;letter-spacing:5px;line-height:1.8">'+seq.join(' ')+'</div><p style="font-size:12px">Koľko písmen E si napočítal/a?</p><div class="expChoices">'+[0,1,2,3,4,5,6,7,8,9,10,11,12].map(n=>'<button data-count="'+n+'">'+n+'</button>').join('')+'</div>';expFeedback.textContent='Sústreď sa iba na písmeno E. Ostatné znaky ignoruj.';}
+document.querySelector('#experimentLab').addEventListener('click',e=>{
+ const tab=e.target.closest('[data-exp]');if(tab){chooseExp(tab.dataset.exp);return;}
+ if(e.target.id==='startExp'){if(expMode==='stroop')startStroop();else if(expMode==='memory')startMemory();else startAttention();return;}
+ if(e.target.id==='restartExp'){startStroop();return;}
+ const color=e.target.closest('[data-color]');if(color&&expMode==='stroop'){if(color.dataset.color===stroopItems[stroopIndex].ink.name)stroopScore++;stroopIndex++;showStroop();return;}
+ if(e.target.id==='hideMemory'){hideMemory();return;}
+ if(e.target.id==='checkMemory'){const answer=document.querySelector('#memoryAnswer').value;const ok=answer===memorySequence;expFeedback.textContent=(ok?'Presne tak! ':'Správna sekvencia bola '+memorySequence+'. ')+'Skús si všimnúť, či ti pomohlo opakovanie, zoskupovanie alebo vizuálna predstava.';return;}
+ const count=e.target.closest('[data-count]');if(count&&expMode==='attention'){const n=Number(count.dataset.count);expFeedback.textContent=n===attentionScore?'Správne. Počet písmen E bol '+attentionScore+'.':'Správny počet bol '+attentionScore+'. Skús znovu a postupuj po menších skupinách.';return;}
+});
+chooseExp('stroop');
+</script>
+</body></html>
