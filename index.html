@@ -66,6 +66,26 @@
 .nervousCompare strong{color:#9be0d2;font-size:13px}.nervousCompare p{font-size:12px;line-height:1.55;color:#d4dfeb;margin:6px 0 0}
 .nervousFoot{font-size:12px;line-height:1.55;color:#c7d6e8;margin:12px 0 0}
 @media(max-width:520px){.nervousLab{padding:12px}.nervousMap,.nervousCompare{grid-template-columns:1fr}.nervousFlow{grid-template-columns:1fr}.nervousFlow span{transform:rotate(90deg)}}
+
+/* Psychologické laboratórium */
+.psychologyLab{padding:16px 13px 26px;background:#101d30;border-top:1px solid var(--line)}
+.psychologyLab h2{font-size:18px;margin:0 0 5px}
+.psychologyLab .intro{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 12px}
+.psyTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.psyTabs button{min-height:44px;padding:8px 5px;font-size:11px}
+.psyCard{margin-top:11px;padding:14px;border:1px solid #35536b;border-radius:14px;background:#132638}
+.psyCard h3{margin:0 0 7px;font-size:17px;color:#a6e8df}
+.psyCard p{font-size:12px;line-height:1.6;color:#d4dfeb;margin:6px 0}
+.psyMeta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.psyMeta>div{padding:10px;border-radius:10px;background:#192e43;border:1px solid #304a62}
+.psyMeta strong{font-size:11px;color:#9be0d2}.psyMeta p{margin:5px 0 0}
+.psyTry{margin-top:11px;padding:12px;border-radius:11px;background:#172e40;border:1px solid #426176}
+.psyTry strong{font-size:12px;color:#f1d59a}
+.psyTry p{font-size:12px;line-height:1.55;color:#dce7f3}
+.psyTry button{min-height:42px;margin:4px 5px 0 0}
+#psyFeedback{min-height:24px;color:#a6e8df;font-size:12px;line-height:1.5;margin-top:8px}
+.psyNote{font-size:11px;line-height:1.55;color:#9eb0c8;margin:11px 0 0}
+@media(max-width:520px){.psyTabs{grid-template-columns:repeat(2,minmax(0,1fr))}.psyMeta{grid-template-columns:1fr}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -177,7 +197,35 @@
 </div>
 <div class="transmitterNote"><strong>Zapamätaj si:</strong> účinok neurotransmitera závisí od receptorov, miesta pôsobenia, nervového okruhu a časového priebehu signálu. Jedna molekula môže mať v rôznych oblastiach odlišné účinky.</div>
 </section>
-<p class="hintline">Poznámka: kliknutie na model vyberá 3D diel. Mapa učenia slúži na systematické vysvetlenie; nie každý diel modelu má samostatný odborný popis.</p>
+
+<section id="psychologyLab" class="psychologyLab">
+<h2>Psychologické laboratórium</h2>
+<p class="intro">Teraz sa presunieme od nervových buniek k tomu, ako človek vníma, pamätá si, cíti, motivuje sa a rozhoduje. Vyber tému a vyskúšaj krátku ukážku.</p>
+<div class="psyTabs" role="group" aria-label="Psychologické témy">
+<button type="button" data-psy="memory" class="active">Pamäť a zabúdanie</button>
+<button type="button" data-psy="attention">Pozornosť</button>
+<button type="button" data-psy="perception">Vnímanie</button>
+<button type="button" data-psy="emotion">Emócie</button>
+<button type="button" data-psy="motivation">Motivácia</button>
+<button type="button" data-psy="decision">Rozhodovanie</button>
+</div>
+<article class="psyCard" aria-live="polite">
+<h3 id="psyTitle">Pamäť a zabúdanie</h3>
+<p id="psySummary">Pamäť nie je jedna schránka. Informácie sa kódujú, uchovávajú a neskôr vybavujú; pri každom kroku môže dôjsť k zmene alebo strate detailov.</p>
+<div class="psyMeta">
+<div><strong>Ako si to predstaviť</strong><p id="psyExplain"></p></div>
+<div><strong>Príklad zo života</strong><p id="psyExample"></p></div>
+</div>
+<div class="psyTry">
+<strong>Mini laboratórna úloha</strong>
+<p id="psyTask">Prečítaj si slová v poradí a potom skús bez pozerania uviesť čo najviac z nich.</p>
+<div id="psyControls"></div>
+<div id="psyFeedback" aria-live="polite"></div>
+</div>
+</article>
+<p class="psyNote"><strong>Vedecká poznámka:</strong> tieto ukážky slúžia na učenie a sebapozorovanie, nie na diagnostiku schopností, osobnosti ani duševného zdravia. Výsledok ovplyvňuje kontext, únava, skúsenosť a mnoho ďalších faktorov.</p>
+</section>
+\n<p class="hintline">Poznámka: kliknutie na model vyberá 3D diel. Mapa učenia slúži na systematické vysvetlenie; nie každý diel modelu má samostatný odborný popis.</p>
 
 <div id="experimentLab">
 <h2>Experimentárium · Vyskúšaj si myseľ</h2>
@@ -443,6 +491,52 @@ enteric:['Enterický nervový systém','Sieť neurónov v stene tráviacej súst
 function select(key){const a=info[key];if(!a)return;root.querySelector('#nervousTitle').textContent=a[0];root.querySelector('#nervousDesc').textContent=a[1];root.querySelector('#nervousExample').textContent=a[2];root.querySelectorAll('[data-nervous]').forEach(b=>b.classList.toggle('active',b.dataset.nervous===key));root.querySelector('#nervousFrom').textContent=a[3];root.querySelector('#nervousTo').textContent=a[4];}
 root.querySelectorAll('[data-nervous]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.nervous)));
 root.querySelectorAll('[data-flow]').forEach(b=>b.addEventListener('click',()=>{const aff=b.dataset.flow==='afferent';root.querySelectorAll('[data-flow]').forEach(x=>x.classList.toggle('active',x===b));root.querySelector('#nervousFrom').textContent=aff?'Receptory v tele':'CNS · mozog a miecha';root.querySelector('#nervousTo').textContent=aff?'CNS · mozog a miecha':'Svaly a orgány';root.querySelector('#nervousTitle').textContent=aff?'Aferentná (senzorická) dráha':'Eferentná (výstupná) dráha';root.querySelector('#nervousDesc').textContent=aff?'Vedie informácie z receptorov smerom do centrálnej nervovej sústavy. Môže ísť napríklad o dotyk, bolesť, teplotu alebo informáciu o polohe tela.':'Vedie povely z centrálnej nervovej sústavy k výkonným orgánom. Somatické eferentné dráhy ovládajú kostrové svaly; autonómne dráhy regulujú hladké svaly, srdce a žľazy.';root.querySelector('#nervousExample').textContent=aff?'Príklad: receptory v koži zachytia teplo a senzorické neuróny prenesú informáciu do CNS.':'Príklad: CNS vyšle motorický signál, ktorý aktivuje svaly ruky, alebo autonómny signál upraví činnosť vnútorného orgánu.';}));
+})();
+</script>
+
+<script>
+(()=> {
+const root=document.querySelector('#psychologyLab'); if(!root)return;
+const topics={
+memory:{title:'Pamäť a zabúdanie',summary:'Pamäť nie je jedna schránka. Informácie sa kódujú, uchovávajú a neskôr vybavujú; pri každom kroku môže dôjsť k zmene alebo strate detailov.',explain:'Pracovná pamäť dočasne drží a spracúva malé množstvo informácií. Dlhodobá pamäť zahŕňa rozličné systémy – napríklad vedomé spomienky aj naučené zručnosti.',example:'Pri učení mena človeka si ho najprv všimneš, spojíš s tvárou a neskôr si ho skúsiš vybaviť.',task:'Zapamätaj si túto krátku postupnosť. Potom ju skús zopakovať v rovnakom poradí.',words:['JABLKO','MOST','SVIEČKA','KĽÚČ','OBLAK'],kind:'memory'},
+attention:{title:'Pozornosť',summary:'Pozornosť vyberá, ktoré informácie dostanú prednostné spracovanie. Nie je neobmedzená a jej rozdelenie má svoje náklady.',explain:'Selektívna pozornosť zvýrazňuje vybrané podnety, zatiaľ čo iné môžu uniknúť. Rozdelená pozornosť medzi úlohami často znižuje presnosť alebo rýchlosť.',example:'V hlučnej miestnosti dokážeš sledovať rozhovor s jedným človekom, no môžeš prehliadnuť, že niekto zamával.',task:'V nasledujúcom riadku spočítaj písmeno A. Skús ignorovať ostatné znaky.',kind:'attention'},
+perception:{title:'Vnímanie',summary:'Vnímanie nie je pasívna kamera. Mozog organizuje zmyslové informácie a interpretuje ich aj pomocou skúseností a očakávaní.',explain:'Spracovanie zdola nahor využíva prichádzajúce zmyslové údaje; spracovanie zhora nadol využíva kontext, znalosti a očakávania. Obe sa navzájom dopĺňajú.',example:'Nejasný nápis môžeš prečítať správne až vtedy, keď poznáš tému alebo okolité slová.',task:'Prečítaj reťazec: „I3O“ – čo v ňom vidíš? Kontext môže zmeniť interpretáciu.',kind:'perception'},
+emotion:{title:'Emócie',summary:'Emócie spájajú telesné zmeny, hodnotenie situácie, subjektívny pocit a tendenciu konať. Pomáhajú nám reagovať na významné udalosti.',explain:'Emócia nie je iba pocit ani iba telesná reakcia. Dôležité je, ako človek situáciu vyhodnotí, aké telesné zmeny nastanú a aký význam im pripíše.',example:'Rýchly pulz pred vystúpením môžeš interpretovať ako strach, ale aj ako pripravenosť a vzrušenie.',task:'Predstav si, že ti niekto neodpovedal na správu. Napíš dve odlišné možné vysvetlenia tej istej situácie.',kind:'emotion'},
+motivation:{title:'Motivácia',summary:'Motivácia ovplyvňuje, ktorým cieľom venujeme energiu, ako dlho vytrváme a ako si vyberáme medzi možnosťami.',explain:'Vnútorná motivácia vychádza zo záujmu alebo uspokojenia z činnosti. Vonkajšia súvisí s následkami, odmenami či tlakom prostredia. V praxi sa môžu prelínať.',example:'Učíš sa tému preto, že ťa zaujíma, ale zároveň chceš zvládnuť skúšku.',task:'Vyber si malý cieľ, ktorý vieš začať do dvoch minút. Rozdeľ ho na prvý konkrétny krok.',kind:'motivation'},
+decision:{title:'Rozhodovanie a skreslenia',summary:'Rozhodnutia vznikajú kombináciou informácií, cieľov, emócií, návykov a obmedzenej pozornosti. Niekedy používame rýchle mentálne skratky.',explain:'Heuristiky šetria čas, ale v určitých situáciách vedú k systematickým chybám. Potvrdzovacie skreslenie napríklad zvýhodňuje informácie podporujúce už prijatý názor.',example:'Ak si myslíš, že určitá značka je najlepšia, ľahšie si všimneš pozitívne recenzie a prehliadneš protichodné.',task:'Pred rozhodnutím si skús položiť otázku: „Aký dôkaz by ma presvedčil, že sa môžem mýliť?“',kind:'decision'}
+};
+const $=id=>root.querySelector('#'+id);
+function render(key){
+const t=topics[key];if(!t)return;
+$('psyTitle').textContent=t.title;$('psySummary').textContent=t.summary;$('psyExplain').textContent=t.explain;$('psyExample').textContent=t.example;$('psyTask').textContent=t.task;$('psyFeedback').textContent='';
+root.querySelectorAll('[data-psy]').forEach(b=>b.classList.toggle('active',b.dataset.psy===key));
+const c=$('psyControls');c.innerHTML='';
+if(t.kind==='memory'){
+const show=document.createElement('button');show.textContent='Zobraziť slová';show.type='button';
+const hide=document.createElement('button');hide.textContent='Skryť slová';hide.type='button';
+const words=document.createElement('p');words.id='psyWordList';words.textContent=t.words.join(' · ');words.style.fontWeight='700';words.style.letterSpacing='.5px';
+const input=document.createElement('input');input.type='text';input.placeholder='Napíš slová, ktoré si pamätáš';input.setAttribute('aria-label','Zapamätané slová');input.style.cssText='width:100%;margin-top:8px;padding:11px;border-radius:9px;background:#0d1728;color:#fff;border:1px solid #426176';
+const check=document.createElement('button');check.type='button';check.textContent='Vyhodnotiť odpoveď';
+show.onclick=()=>{words.hidden=false;$('psyFeedback').textContent='Pozri si postupnosť približne 10 sekúnd.';};
+hide.onclick=()=>{words.hidden=true;$('psyFeedback').textContent='Teraz skús vybaviť slová bez pozerania.';};
+check.onclick=()=>{const entered=input.value.toLocaleLowerCase('sk').split(/[\s,;]+/).filter(Boolean);const hits=t.words.filter(w=>entered.includes(w.toLocaleLowerCase('sk'))).length;$('psyFeedback').textContent='Správne vybavené položky: '+hits+' z '+t.words.length+'. Poradie je súčasťou úlohy; nejde o test pamäťovej schopnosti.';};
+c.append(show,hide,words,input,check);
+}else if(t.kind==='attention'){
+const line=document.createElement('p');line.textContent='B A R A K T A M A S A P O L A R A';line.style.cssText='font-size:19px;letter-spacing:3px;font-weight:700;color:#f1d59a;text-align:center';
+const input=document.createElement('input');input.type='number';input.min='0';input.max='20';input.placeholder='Koľko písmen A?';input.setAttribute('aria-label','Počet písmen A');input.style.cssText='width:100%;padding:11px;border-radius:9px;background:#0d1728;color:#fff;border:1px solid #426176';
+const check=document.createElement('button');check.type='button';check.textContent='Skontrolovať';
+check.onclick=()=>{$('psyFeedback').textContent=Number(input.value)===7?'Správne – v tomto riadku je 7 písmen A.':'Skús to ešte raz a postupuj zľava doprava. Správny počet je 7.';};
+c.append(line,input,check);
+}else if(t.kind==='perception'){
+const b=document.createElement('button');b.type='button';b.textContent='Ukáž možné čítania';
+b.onclick=()=>{$('psyFeedback').textContent='Reťazec možno čítať ako I–3–O (písmeno, číslica, písmeno) alebo ako I–B–O, ak si prostrednú značku domyslíš ako písmeno B. Kontext a očakávania ovplyvňujú interpretáciu.';};c.append(b);
+}else{
+const a=document.createElement('button');a.type='button';a.textContent='Zobraziť podnet na zamyslenie';
+a.onclick=()=>{$('psyFeedback').textContent=t.kind==='emotion'?'Skús oddeliť fakt („správa zatiaľ neprišla“) od interpretácie („určite sa hnevá“). Existuje viac možných vysvetlení.':t.kind==='motivation'?'Prvý krok urob taký malý, aby si ho vedel/vedela začať bez veľkého plánovania. Konkrétny začiatok často znižuje bariéru.':'Hľadaj aj informácie, ktoré by mohli tvoje prvé presvedčenie vyvrátiť. To pomáha znížiť jednostranné vyhodnocovanie.';};c.append(a);
+}
+}
+root.querySelectorAll('[data-psy]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.psy)));
+render('memory');
 })();
 </script>
 </body></html>
