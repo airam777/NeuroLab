@@ -103,6 +103,30 @@
 #socialFeedback{min-height:24px;color:#a6e8df;font-size:12px;line-height:1.55;margin-top:8px}
 .socialCaution{font-size:11px;line-height:1.55;color:#9eb0c8;margin:11px 0 0}
 @media(max-width:520px){.socialTabs{grid-template-columns:1fr 1fr}}
+
+/* Experimentárium II */
+.advancedExp{margin:28px 0;padding:20px;border:1px solid rgba(126,190,190,.25);border-radius:20px;background:rgba(13,28,40,.55)}
+.advancedExp h2{margin-top:0}.advExpTabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.advExpTabs button,.expPrimary,.advExpCard button{border:1px solid rgba(126,190,190,.4);border-radius:12px;padding:11px 14px;background:#193746;color:#eef8f7;font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px}
+.advExpTabs button.active{background:#28665f;border-color:#72c6b6}
+.advExpCard{padding:16px;border-radius:16px;background:rgba(255,255,255,.045)}
+.advExpCard h3{margin-top:0}.advExpStage{display:grid;gap:12px;margin-top:14px}
+.reactionPad{display:grid;place-items:center;min-height:130px;border-radius:16px;background:#263743;color:#fff;font-weight:700;text-align:center;padding:18px;touch-action:manipulation;user-select:none;outline:none}
+.reactionPad.waiting{background:#9b7333}.reactionPad.ready{background:#16805f}.reactionPad.early{background:#8c3d46}
+.advExpResult,.advExpCaution{padding:12px;border-radius:12px;background:rgba(120,170,170,.1);line-height:1.55}
+.advExpCaution{font-size:.92em;margin-top:14px}
+.memorySequence{font-size:clamp(1.7rem,7vw,2.5rem);font-weight:800;letter-spacing:.18em;text-align:center;padding:22px 8px;border-radius:14px;background:rgba(120,170,170,.12);margin:12px 0}
+.advExpCard input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #6b9296;background:#10232d;color:#fff;font:inherit;font-size:1.05rem}
+.illusionWrap{padding:14px;background:#f3eee4;color:#17232a;border-radius:14px;margin:12px 0}
+.illusionRow{display:flex;align-items:center;justify-content:space-around;gap:12px;min-height:150px;flex-wrap:wrap}
+.illusionTarget{width:34px;height:34px;border-radius:50%;background:#286d91;position:relative;z-index:1;flex:none}
+.illusionGroup{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;width:45%;min-width:120px}
+.illusionGroup .smallDot,.illusionGroup .largeDot{border-radius:50%;background:#c28a36;display:block}
+.illusionGroup .smallDot{width:13px;height:13px}.illusionGroup .largeDot{width:28px;height:28px}
+.illusionQuestion{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.illusionQuestion button{background:#fff;color:#17232a;border-color:#a9a39a}
+.advFeedback{margin-top:12px;line-height:1.55}
+@media(max-width:600px){.advancedExp{padding:14px}.advExpTabs button{flex:1 1 42%}.advExpCard{padding:12px}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -282,6 +306,28 @@
 <div id="expTask"></div>
 <div id="expFeedback" aria-live="polite"></div>
 </div>
+
+<section id="advancedExperimentarium" class="advancedExp">
+<h2>Experimentárium II · Malé vedecké pokusy</h2>
+<p class="intro">Štyri krátke experimenty, v ktorých si môžeš jav priamo vyskúšať. Výsledky sa ukladajú iba počas otvorenia tejto stránky a slúžia na učenie, nie na hodnotenie tvojej schopnosti či osobnosti.</p>
+<div class="advExpTabs" role="group" aria-label="Výber experimentu">
+<button type="button" class="active" data-advexp="reaction">Reakčný čas</button>
+<button type="button" data-advexp="memory">Pamäťová skúška</button>
+<button type="button" data-advexp="illusion">Optická ilúzia</button>
+<button type="button" data-advexp="social">Skupinový tlak</button>
+</div>
+<article class="advExpCard" aria-live="polite">
+<h3 id="advExpTitle">Reakčný čas</h3>
+<p id="advExpDesc">Počkaj, kým sa plocha zmení na zelenú, a potom čo najrýchlejšie ťukni.</p>
+<div id="advExpStage" class="advExpStage">
+<button type="button" id="reactionStart" class="expPrimary">Začať pokus</button>
+<div id="reactionPad" class="reactionPad" role="button" tabindex="0" aria-label="Reakčná plocha">Ťukni sem, keď plocha zezelenie</div>
+<div id="reactionResult" class="advExpResult" aria-live="polite">Absolvuj 5 pokusov. Predčasné ťuknutie sa započíta ako chybný štart.</div>
+</div>
+<div id="advExpExtra"></div>
+</article>
+<p class="advExpCaution"><strong>Dôležité:</strong> reakčný čas ovplyvňuje dotyková latencia, obnovovacia frekvencia displeja, prehliadač, únava, pozornosť aj okolité podmienky. Čísla z rôznych zariadení preto nemožno priamo porovnávať.</p>
+</section>
 </div>
 <div id="glossary" class="glossary">
 <h2>Slovník neurovedy a psychológie</h2>
@@ -603,6 +649,77 @@ t.options.forEach(([letter,label])=>{const b=document.createElement('button');b.
 }
 root.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.social)));
 render('classical');
+})();
+</script>
+
+<script>
+(()=> {
+const root=document.querySelector('#advancedExperimentarium');if(!root)return;
+const $=id=>root.querySelector('#'+id);
+const title=$('advExpTitle'),desc=$('advExpDesc'),stage=$('advExpStage'),extra=$('advExpExtra');
+let reaction={round:0,times:[],falseStarts:0,started:false,ready:false,timer:null,stamp:0};
+let memory={sequence:[],level:5};
+let active='reaction';
+function resetReaction(){
+clearTimeout(reaction.timer);reaction={round:0,times:[],falseStarts:0,started:false,ready:false,timer:null,stamp:0};
+$('reactionPad').className='reactionPad';$('reactionPad').textContent='Ťukni sem, keď plocha zezelenie';
+$('reactionResult').textContent='Absolvuj 5 pokusov. Predčasné ťuknutie sa započíta ako chybný štart.';
+}
+function renderReaction(){
+title.textContent='Reakčný čas';desc.textContent='Počkaj, kým sa plocha zmení na zelenú, a potom čo najrýchlejšie ťukni. Urobíš päť pokusov.';
+stage.innerHTML='<button type="button" id="reactionStart" class="expPrimary">Začať pokus</button><div id="reactionPad" class="reactionPad" role="button" tabindex="0" aria-label="Reakčná plocha">Ťukni sem, keď plocha zezelenie</div><div id="reactionResult" class="advExpResult" aria-live="polite">Absolvuj 5 pokusov. Predčasné ťuknutie sa započíta ako chybný štart.</div>';
+extra.innerHTML='';
+resetReaction();
+}
+function beginReaction(){
+if(reaction.started)return;
+reaction.started=true;reaction.ready=false;
+const pad=$('reactionPad');pad.className='reactionPad waiting';pad.textContent='Čakaj…';
+$('reactionResult').textContent='Neklikaj, kým sa plocha nezmení na zelenú.';
+reaction.timer=setTimeout(()=>{if(!reaction.started)return;reaction.ready=true;reaction.stamp=performance.now();pad.className='reactionPad ready';pad.textContent='TERAZ! ŤUKNI!';},900+Math.random()*2600);
+}
+function reactionTap(){
+if(active!=='reaction')return;
+if(!reaction.started){$('reactionResult').textContent='Najprv stlač „Začať pokus“. ';return;}
+if(!reaction.ready){clearTimeout(reaction.timer);reaction.falseStarts++;reaction.started=false;const p=$('reactionPad');p.className='reactionPad early';p.textContent='Priskoro!';$('reactionResult').textContent='Predčasný štart. Počkaj a skús to znova. Počet chybných štartov: '+reaction.falseStarts;return;}
+const ms=Math.round(performance.now()-reaction.stamp);reaction.times.push(ms);reaction.started=false;reaction.ready=false;
+const p=$('reactionPad');p.className='reactionPad';p.textContent='Pokus dokončený';
+if(reaction.times.length<5){$('reactionResult').textContent='Tvoj čas: '+ms+' ms. Pokus '+reaction.times.length+'/5. Pokračuj ďalším kolom.';const b=document.createElement('button');b.className='expPrimary';b.textContent='Ďalší pokus';b.onclick=beginReaction;$('reactionResult').after(b);}
+else{const avg=Math.round(reaction.times.reduce((a,b)=>a+b,0)/5);$('reactionResult').textContent='Hotovo! Priemer: '+avg+' ms. Jednotlivé časy: '+reaction.times.join(' · ')+' ms. Chybné štarty: '+reaction.falseStarts+'.';const b=document.createElement('button');b.textContent='Zopakovať meranie';b.onclick=()=>{resetReaction();};$('reactionResult').after(b);}
+}
+function renderMemory(){
+title.textContent='Pamäťová skúška';desc.textContent='Zapamätaj si postupnosť čísiel. Po krátkej chvíli zmizne a ty ju prepíšeš v rovnakom poradí.';
+stage.innerHTML='<label for="memoryLevel">Dĺžka postupnosti</label><select id="memoryLevel"><option value="3">3 čísla – ľahká</option><option value="5" selected>5 čísiel – stredná</option><option value="7">7 čísiel – náročnejšia</option></select><button type="button" class="expPrimary" id="memoryStart">Ukázať postupnosť</button><div id="memoryDisplay" class="memorySequence">?</div><div id="memoryAnswerArea"></div><div id="memoryFeedback" class="advExpResult" aria-live="polite">Skús si zapamätať poradie, nie iba jednotlivé čísla.</div>';
+extra.innerHTML='<p class="advFeedback">Tip: môžeš si čísla v duchu zoskupiť do menších celkov. Je to jedna z bežných pamäťových stratégií.</p>';
+$('memoryStart').onclick=()=>{
+const n=Number($('memoryLevel').value);memory.sequence=Array.from({length:n},()=>Math.floor(Math.random()*9)+1);
+$('memoryDisplay').textContent=memory.sequence.join('  ');$('memoryAnswerArea').innerHTML='';$('memoryFeedback').textContent='Zapamätaj si postupnosť…';
+setTimeout(()=>{if(active!=='memory')return;$('memoryDisplay').textContent='•••••';$('memoryAnswerArea').innerHTML='<label for="memoryInput">Zadaj čísla v správnom poradí</label><input id="memoryInput" inputmode="numeric" autocomplete="off" placeholder="Napr. 38152"><button type="button" class="expPrimary" id="memoryCheck">Vyhodnotiť</button>';
+$('memoryCheck').onclick=()=>{const answer=$('memoryInput').value.replace(/\D/g,'');const expected=memory.sequence.join('');let exact=answer===expected;let correct=0;for(let i=0;i<Math.min(answer.length,expected.length);i++)if(answer[i]===expected[i])correct++;$('memoryFeedback').textContent=(exact?'Výborne, celá postupnosť sedí! ':'Počet číslic na správnej pozícii: '+correct+'/'+expected.length+'. ')+'Správna postupnosť: '+expected+'.';};
+},2200);
+};
+}
+function renderIllusion(){
+title.textContent='Optická ilúzia · Ebbinghausov jav';desc.textContent='Dve modré stredové kružnice majú rovnaký priemer. Okolité kruhy môžu ovplyvniť, ako veľké sa ti zdajú.';
+stage.innerHTML='<div class="illusionWrap"><div class="illusionRow"><div class="illusionGroup"><span class="smallDot"></span><span class="smallDot"></span><span class="smallDot"></span><span class="smallDot"></span><span class="smallDot"></span><span class="smallDot"></span><span class="illusionTarget"></span></div><div class="illusionGroup"><span class="largeDot"></span><span class="largeDot"></span><span class="largeDot"></span><span class="largeDot"></span><span class="largeDot"></span><span class="largeDot"></span><span class="illusionTarget"></span></div></div><p style="text-align:center">Ktorý stredový kruh sa ti zdá väčší?</p><div class="illusionQuestion"><button type="button" data-illusion="left">Ľavý</button><button type="button" data-illusion="same">Rovnaké</button><button type="button" data-illusion="right">Pravý</button></div><div id="illusionFeedback" class="advFeedback" aria-live="polite"></div></div><button type="button" class="expPrimary" id="illusionReveal">Odhaľ vysvetlenie</button>';
+extra.innerHTML='<p class="advFeedback">Pozoruj, ako sa mení tvoj odhad, keď sa sústredíš na samotné stredy a ignoruješ okolie.</p>';
+root.querySelectorAll('[data-illusion]').forEach(b=>b.onclick=()=>{$('illusionFeedback').textContent=b.dataset.illusion==='same'?'Správne: stredové kruhy majú rovnakú veľkosť.':'Takýto dojem je práve podstatou ilúzie. Stredové kruhy sú v skutočnosti rovnako veľké.';});
+$('illusionReveal').onclick=()=>{$('illusionFeedback').textContent='Oba modré kruhy majú presne rovnaký priemer 34 px. Okolité malé alebo veľké kruhy menia relatívny kontext a tým aj subjektívny odhad veľkosti.';};
+}
+function renderSocial(){
+title.textContent='Sociálny experiment · tlak skupiny';desc.textContent='Predstav si modelovú situáciu. Vyber odpoveď a potom si prečítaj, aké psychologické procesy môžu pôsobiť.';
+stage.innerHTML='<div class="advExpResult"><strong>Situácia:</strong> V malej skupine všetci tvrdia, že odpoveď na jednoduchú otázku je A. Ty si si takmer istý/istá, že správna je B. Ostatní na teba čakajú.</div><div class="advExpStage" id="socialChoice"><button type="button" data-choice="a">Prikloním sa k A, aby som nevyčnieval/a.</button><button type="button" data-choice="b">Poviem B, pretože tomu verím.</button><button type="button" data-choice="c">Požiadam o chvíľu na overenie.</button></div><div id="socialFeedback" class="advExpResult" aria-live="polite">Neexistuje univerzálne správna osobnostná odpoveď. Zaujíma nás dôvod, nie nálepka.</div>';
+extra.innerHTML='<p class="advFeedback">Skús rozlíšiť normatívny vplyv (chcem byť prijatý/á) a informačný vplyv (myslím si, že skupina vie viac).</p>';
+root.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{$('socialFeedback').textContent=b.dataset.choice==='a'?'Môže ísť o normatívny vplyv – snahu vyhnúť sa nesúhlasu alebo odmietnutiu. Neznamená to automaticky slabosť.':b.dataset.choice==='b'?'Zachovávaš vlastný úsudok. V reálnom živote však môže byť dôležité aj to, či máš dosť informácií a či sa cítiš bezpečne nesúhlasiť.':'Overovanie môže znížiť neistotu a oddeliť vlastný úsudok od tlaku skupiny. Niekedy ide o rozumnú stratégiu, nie vyhýbanie sa odpovedi.';});
+}
+function show(key){
+active=key;root.querySelectorAll('[data-advexp]').forEach(b=>b.classList.toggle('active',b.dataset.advexp===key));
+if(key==='reaction')renderReaction();if(key==='memory')renderMemory();if(key==='illusion')renderIllusion();if(key==='social')renderSocial();
+}
+root.querySelectorAll('[data-advexp]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.advexp)));
+stage.addEventListener('click',e=>{if(e.target.closest('#reactionStart'))beginReaction();else if(e.target.closest('#reactionPad'))reactionTap();});
+stage.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='reactionPad'){e.preventDefault();reactionTap();}});
+show('reaction');
 })();
 </script>
 </body></html>
