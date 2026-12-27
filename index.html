@@ -86,6 +86,23 @@
 #psyFeedback{min-height:24px;color:#a6e8df;font-size:12px;line-height:1.5;margin-top:8px}
 .psyNote{font-size:11px;line-height:1.55;color:#9eb0c8;margin:11px 0 0}
 @media(max-width:520px){.psyTabs{grid-template-columns:repeat(2,minmax(0,1fr))}.psyMeta{grid-template-columns:1fr}}
+
+/* Laboratórium učenia a sociálnej psychológie */
+.learningSocialLab{padding:16px 13px 26px;background:#0d192b;border-top:1px solid var(--line)}
+.learningSocialLab h2{font-size:18px;margin:0 0 5px}
+.learningSocialLab .intro{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 12px}
+.socialTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.socialTabs button{min-height:44px;font-size:11px;padding:8px 6px}
+.socialCard{margin-top:11px;padding:14px;border:1px solid #35536b;border-radius:14px;background:#132638}
+.socialCard h3{margin:0 0 7px;font-size:17px;color:#a6e8df}
+.socialCard p{font-size:12px;line-height:1.6;color:#d4dfeb;margin:6px 0}
+.socialBox{margin-top:10px;padding:12px;border-radius:11px;background:#172e40;border:1px solid #426176}
+.socialBox strong{font-size:12px;color:#f1d59a}
+.socialBox button{min-height:42px;margin:6px 5px 0 0}
+.socialBox select,.socialBox input{width:100%;margin-top:8px;padding:11px;border-radius:9px;background:#0d1728;color:#fff;border:1px solid #426176}
+#socialFeedback{min-height:24px;color:#a6e8df;font-size:12px;line-height:1.55;margin-top:8px}
+.socialCaution{font-size:11px;line-height:1.55;color:#9eb0c8;margin:11px 0 0}
+@media(max-width:520px){.socialTabs{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -224,6 +241,31 @@
 </div>
 </article>
 <p class="psyNote"><strong>Vedecká poznámka:</strong> tieto ukážky slúžia na učenie a sebapozorovanie, nie na diagnostiku schopností, osobnosti ani duševného zdravia. Výsledok ovplyvňuje kontext, únava, skúsenosť a mnoho ďalších faktorov.</p>
+</section>
+\n
+<section id="learningSocialLab" class="learningSocialLab">
+<h2>Laboratórium učenia a sociálnej psychológie</h2>
+<p class="intro">Ako sa učíme zo skúseností? Ako nás ovplyvňuje skupina, formulácia požiadavky či správanie druhých? Vyber jav a prejdi si krátku interaktívnu situáciu.</p>
+<div class="socialTabs" role="group" aria-label="Výber psychologického javu">
+<button type="button" data-social="classical" class="active">Klasické podmieňovanie</button>
+<button type="button" data-social="operant">Operantné učenie</button>
+<button type="button" data-social="conformity">Konformita</button>
+<button type="button" data-social="requests">Vplyv požiadaviek</button>
+<button type="button" data-social="nonverbal">Neverbálna komunikácia</button>
+<button type="button" data-social="bias">Kognitívne skreslenia</button>
+</div>
+<article class="socialCard" aria-live="polite">
+<h3 id="socialTitle">Klasické podmieňovanie</h3>
+<p id="socialSummary"></p>
+<div class="socialBox">
+<strong id="socialTaskTitle">Vyskúšaj si situáciu</strong>
+<p id="socialTask"></p>
+<div id="socialControls"></div>
+<div id="socialFeedback" aria-live="polite"></div>
+</div>
+<p id="socialExample"></p>
+</article>
+<p class="socialCaution"><strong>Etická a vedecká poznámka:</strong> ide o vzdelávacie modelové situácie, nie o test osobnosti ani dôkaz, že vieme z jedného gesta spoľahlivo odhaliť myšlienky človeka. Sociálne javy závisia od kontextu, kultúry, vzťahov a individuálnych rozdielov.</p>
 </section>
 \n<p class="hintline">Poznámka: kliknutie na model vyberá 3D diel. Mapa učenia slúži na systematické vysvetlenie; nie každý diel modelu má samostatný odborný popis.</p>
 
@@ -537,6 +579,30 @@ a.onclick=()=>{$('psyFeedback').textContent=t.kind==='emotion'?'Skús oddeliť f
 }
 root.querySelectorAll('[data-psy]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.psy)));
 render('memory');
+})();
+</script>
+
+<script>
+(()=> {
+const root=document.querySelector('#learningSocialLab');if(!root)return;
+const topics={
+classical:{title:'Klasické podmieňovanie',summary:'Učenie vzniká, keď sa pôvodne neutrálny podnet opakovane spája s podnetom, ktorý prirodzene vyvoláva určitú reakciu. Neskôr môže neutrálny podnet sám vyvolať naučenú odpoveď.',taskTitle:'Rozpoznaj fázy učenia',task:'Predstav si, že zvuk konkrétneho tónu sa opakovane ozve tesne pred nepríjemným, ale neškodným hlasným zvukom. Čo sa môže stať po viacerých spojeniach?',options:[['A','Tón sa môže stať podmieneným podnetom a vyvolať naučenú reakciu.'],['B','Tón automaticky zmení vrodený reflex na vedomé rozhodnutie.'],['C','Vznikne iba operantné učenie založené na odmene.']],correct:'A',why:'Správne. Pôvodne neutrálny tón sa spája s nepodmieneným podnetom. Po naučení môže sám vyvolať podmienenú reakciu.',example:'Príklad: človek môže po opakovanom spojení určitej melódie s nepríjemnou udalosťou pocítiť napätie už pri jej začutí.'},
+operant:{title:'Operantné učenie',summary:'Správanie sa mení podľa následkov. Posilnenie zvyšuje pravdepodobnosť správania; trest ju znižuje. Pozitívne znamená pridanie podnetu, negatívne jeho odobratie – nie „dobré“ a „zlé“.',taskTitle:'Rozlíš následok',task:'Po dokončení úlohy si človek môže dať prestávku od nepríjemnej povinnosti. Ak to zvýši pravdepodobnosť, že úlohu nabudúce dokončí, o aký proces ide?',options:[['A','Pozitívny trest'],['B','Negatívne posilnenie'],['C','Klasické podmieňovanie']],correct:'B',why:'Negatívne posilnenie znamená, že odstránenie nepríjemného podnetu zvyšuje pravdepodobnosť správania. Nie je to trest.',example:'Príklad: zapneš si bezpečnostný pás a nepríjemné pípanie prestane. Tým sa môže posilniť návyk zapínať si pás.'},
+conformity:{title:'Konformita a tlak skupiny',summary:'Konformita je prispôsobenie úsudku alebo správania skupinovým normám. Môže vychádzať z túžby patriť do skupiny alebo z presvedčenia, že ostatní majú správnejšie informácie.',taskTitle:'Modelová situácia',task:'Štyria ľudia v skupine označia zjavne nesprávnu odpoveď. Ty si nie si istý/istá. Čo môže zvýšiť tlak prispôsobiť sa?',options:[['A','Jednoznačná súkromná odpoveď bez publika'],['B','Jednomyseľnosť skupiny a neistota v úlohe'],['C','Možnosť pokojne si overiť informácie'],],correct:'B',why:'Jednomyseľnosť skupiny a neistota môžu zvýšiť normatívny aj informačný tlak. Neznamená to, že každý človek vždy ustúpi.',example:'Aschove experimenty ukázali, že úsudok jednotlivca môže ovplyvniť aj jednomyseľná skupina, hoci správna odpoveď je pomerne zjavná.'},
+requests:{title:'Vplyv formulácie požiadaviek',summary:'Foot-in-the-door: po malej požiadavke môže človek ľahšie súhlasiť s väčšou. Door-in-the-face: po prehnanej požiadavke môže nasledovať menšia, ktorá pôsobí prijateľnejšie. Účinok nie je zaručený.',taskTitle:'Porovnaj dve postupnosti',task:'Vyber, ktorá postupnosť najlepšie vystihuje techniku „noha vo dverách“.',options:[['A','Najprv malá prosba o krátku pomoc, neskôr väčšia prosba o dlhšiu spoluprácu.'],['B','Najprv veľmi veľká prosba, po odmietnutí menšia prosba.'],['C','Dve nesúvisiace prosby bez časovej nadväznosti.']],correct:'A',why:'Áno. Foot-in-the-door začína malým záväzkom a neskôr nasleduje väčšia požiadavka. Možnosť B opisuje door-in-the-face.',example:'Etické použitie znamená jasne uviesť, o čo žiadame, a rešpektovať slobodné „nie“ – nie obchádzať súhlas.'},
+nonverbal:{title:'Neverbálna komunikácia',summary:'Gestá, mimika, držanie tela, vzdialenosť, hlas a načasovanie dopĺňajú slová. Jedno gesto však nemá univerzálny význam a samo osebe neodhaľuje klamstvo ani úmysel.',taskTitle:'Vyhni sa rýchlemu záveru',task:'Človek počas rozhovoru odvráti pohľad. Ktorý záver je vedecky najopatrnejší?',options:[['A','Určite klame.'],['B','Je automaticky nezainteresovaný.'],['C','Samotný pohľad nestačí; treba zohľadniť kontext a ďalšie signály.']],correct:'C',why:'Presne tak. Pohľad ovplyvňujú kultúra, stres, pozornosť, neurodiverzita, situácia aj individuálne zvyky. Z jedného signálu nemožno spoľahlivo určiť klamstvo.',example:'Užitočnejšie je všímať si zmenu oproti bežnému správaniu človeka a pýtať sa otvorene, nie robiť diagnózu z gesta.'},
+bias:{title:'Kognitívne skreslenia',summary:'Skreslenia sú systematické tendencie v úsudku. Mentálne skratky často šetria čas, ale môžu viesť k nepresným záverom.',taskTitle:'Odhaľ potvrdzovacie skreslenie',task:'Človek verí, že určitý tréning funguje. Vyhľadáva iba príbehy ľudí, ktorým pomohol, a ignoruje neúspechy. O aký jav ide?',options:[['A','Potvrdzovacie skreslenie'],['B','Efekt placebo ako jediná možná príčina'],['C','Náhodné vzorkovanie']],correct:'A',why:'Potvrdzovacie skreslenie zvýhodňuje vyhľadávanie a interpretáciu informácií, ktoré podporujú existujúce presvedčenie.',example:'Protiopatrenie: vopred si stanov, aké dôkazy by tvoje presvedčenie oslabili, a cielene hľadaj aj protichodné údaje.'}
+};
+const $=id=>root.querySelector('#'+id);
+function render(key){
+const t=topics[key];if(!t)return;
+$('socialTitle').textContent=t.title;$('socialSummary').textContent=t.summary;$('socialTaskTitle').textContent=t.taskTitle;$('socialTask').textContent=t.task;$('socialExample').textContent='Príklad a súvislosti: '+t.example;$('socialFeedback').textContent='';
+root.querySelectorAll('[data-social]').forEach(b=>b.classList.toggle('active',b.dataset.social===key));
+const c=$('socialControls');c.innerHTML='';
+t.options.forEach(([letter,label])=>{const b=document.createElement('button');b.type='button';b.textContent=letter+' · '+label;b.addEventListener('click',()=>{$('socialFeedback').textContent=letter===t.correct?t.why:'Nie celkom. '+t.why;});c.append(b);});
+}
+root.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.social)));
+render('classical');
 })();
 </script>
 </body></html>
