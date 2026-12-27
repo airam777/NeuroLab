@@ -7,8 +7,45 @@
 #app{height:100dvh;overflow-y:auto;overflow-x:hidden}#stage{flex:none;height:40vh;min-height:245px}#panel{max-height:none;overflow:visible}#learning{padding:14px 13px 28px;background:#0d1728;border-top:1px solid var(--line)}#learning h2{font-size:18px;margin:0 0 5px}#learning .intro{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 12px}.treeGroup{border:1px solid var(--line);border-radius:12px;margin:7px 0;overflow:hidden;background:#111d30}.treeHead{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;border-radius:0;padding:12px;font-weight:650;background:#17263d}.treeChildren{display:flex;flex-wrap:wrap;gap:6px;padding:9px}.treeNode{font-size:11px;padding:8px 10px}.treeNode.active{background:#1b4549;border-color:var(--mint)}#studyCard{display:none;margin-top:12px;border:1px solid #35536b;border-radius:14px;padding:14px;background:#132238}#studyCard h3{font-size:17px;margin:0 0 5px}#studyCard .tag{font-size:10px;color:var(--mint);text-transform:uppercase;letter-spacing:.8px}#studyCard p{font-size:12px;line-height:1.55;color:#c7d6e8;margin:5px 0 11px}#studyCard h4{font-size:12px;color:#8fe0d8;margin:12px 0 2px}#studyCard .example{border-left:2px solid var(--mint);padding-left:9px}#learning .hintline{font-size:10px;color:#8296b1;margin-top:9px}@media(min-width:800px){#app{max-width:1200px;margin:auto}#stage{height:48vh}#panel{max-height:none}}
 
 #mapSearch{width:100%;background:#101d30;color:var(--txt);border:1px solid #30445f;border-radius:10px;padding:11px;font-size:13px;margin:4px 0 10px}#studyCard .subtopics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:7px;margin:12px 0}#studyCard .subtopic{background:#1a2b43;text-align:left;white-space:normal;line-height:1.35}#studyCard .subtopic small{display:block;color:#9eb0c8;margin-top:3px}#studyCard .subtopic.selected{border-color:var(--mint);background:#1b4549}#studyCard .deepDetail{padding:10px;border:1px solid #30445f;border-radius:10px;margin-top:9px;background:#0e1a2c}#studyCard .deepDetail h4{margin-top:0}#studyCard .connections{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}#studyCard .connections button{font-size:11px}#studyCard .quiz{border:1px solid #35536b;border-radius:11px;padding:11px;margin-top:12px;background:#0e1a2c}#studyCard .quiz button{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal}#studyCard .quiz button.correct{border-color:#70d6cf;background:#1b4549}#studyCard .quiz button.wrong{border-color:#d98b86;background:#482b35}#studyCard .feedback{font-size:12px;line-height:1.5;color:#c7d6e8;margin-top:8px}
+
+#glossary{padding:16px 0 8px;margin-top:18px;border-top:1px solid var(--line)}
+#glossary h2{font-size:18px;margin:0 0 5px}
+#glossarySearch{width:100%;background:#101d30;color:var(--txt);border:1px solid #30445f;border-radius:10px;padding:11px;font-size:13px;margin:4px 0 10px}
+.glossItem{border:1px solid var(--line);border-radius:10px;margin:7px 0;background:#111d30;overflow:hidden}
+.glossTerm{width:100%;display:flex;justify-content:space-between;text-align:left;gap:12px;align-items:center;font-weight:650}
+.glossTerm small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.glossDetail{padding:0 12px 12px;color:#c7d6e8;font-size:12px;line-height:1.55}
+.glossDetail p{margin:6px 0}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+const glossaryTerms=[
+['Neurón','Základná nervová bunka','Bunka, ktorá prijíma, spracúva a odovzdáva informácie pomocou elektrických a chemických signálov.','Predstav si ho ako živý uzol siete: prijíma správy od iných buniek a podľa okolností posiela ďalej vlastný signál.'],
+['Synapsia','Miesto komunikácie buniek','Špecializované spojenie, cez ktoré neurón komunikuje s iným neurónom alebo cieľovou bunkou. Mnohé synapsie používajú chemické prenášače.','Keď sa učíš nový pohyb, mení sa účinnosť vybraných spojení v nervových okruhoch.'],
+['Neurotransmiter','Chemický prenášač signálu','Látka, ktorú bunka uvoľní do synapsie a ktorá ovplyvní aktivitu prijímajúcej bunky. Účinok závisí od receptora a okruhu.','Dopamín nie je jednoducho „hormón šťastia“; podieľa sa napríklad na učení z odmien, motivácii a pohybe.'],
+['Receptor','Miesto rozpoznania signálu','Bielkovina, na ktorú sa môže naviazať určitá signálna molekula a zmeniť fungovanie bunky.','Rovnaký neurotransmiter môže mať rôzne účinky podľa toho, aké receptory sa nachádzajú na cieľovej bunke.'],
+['Neuroplasticita','Schopnosť nervového systému meniť sa','Schopnosť nervových spojení a okruhov meniť svoju štruktúru alebo funkciu vplyvom skúsenosti, učenia, vývoja či poškodenia.','Opakovaným tréningom sa niektoré nervové okruhy môžu stať účinnejšími. Zmena však závisí od mnohých faktorov.'],
+['Kort ex / mozgová kôra','Vonkajšia vrstva veľkého mozgu','Mozgová kôra je vrstva nervového tkaniva, ktorá sa podieľa na vnímaní, pohybe, jazyku, pamäti a myslení.','Pri čítaní spolupracujú zrakové, jazykové, pozornostné a pamäťové siete kôry.'],
+['Kognícia','Poznávanie a spracovanie informácií','Súhrn procesov, ako sú pozornosť, vnímanie, pamäť, jazyk, učenie, plánovanie a rozhodovanie.','Keď čítaš otázku, vybavuješ si vedomosti a vyberáš odpoveď, zapájaš viacero kognitívnych procesov.'],
+['Homeostáza','Udržiavanie vnútornej rovnováhy','Regulácia vnútorných podmienok organizmu, napríklad teploty, tekutín a energetickej rovnováhy.','Pri prehriatí telo spúšťa ochladzovacie mechanizmy; na regulácii sa podieľa aj hypotalamus.'],
+['Amygdala','Súčasť emočných a učebných okruhov','Skupina jadier v mediálnom spánkovom laloku, ktorá sa podieľa na spracovaní emočnej významnosti a na rôznych formách učenia.','Pomáha učiť sa, ktoré podnety sú dôležité. Nie je však jediným „centrom strachu“.'],
+['Hipokampus','Štruktúra dôležitá pre nové spomienky','Súčasť mediálneho spánkového laloka, ktorá je dôležitá pri vytváraní nových epizodických spomienok a priestorovej pamäti.','Pomáha spojiť, čo sa stalo, kde a v akom kontexte. Dlhodobé spomienky sú rozložené v rozsiahlejších sieťach.'],
+['Pracovná pamäť','Dočasné udržanie a práca s informáciami','Systém procesov, ktorý umožňuje krátkodobo udržať informácie a aktívne s nimi pracovať.','Keď si v hlave držíš číslo počas počítania alebo sleduješ viac krokov návodu, využívaš pracovnú pamäť.'],
+['Pozornosť','Výber informácií na spracovanie','Proces, ktorým mozog uprednostňuje niektoré podnety alebo úlohy pred inými.','V hlučnej miestnosti sa môžeš sústrediť na hlas človeka, s ktorým sa rozprávaš, hoci počuješ aj iné zvuky.'],
+['Konsolidácia pamäti','Postupné upevňovanie spomienok','Procesy, ktorými sa nová spomienka stabilizuje a mení v čase; významnú úlohu môžu mať hipokampus, kôra aj spánok.','Preto môže byť užitočné zopakovať učivo s odstupom a dopriať si kvalitný spánok.'],
+['Kognitívne skreslenie','Systematická odchýlka v úsudku','Predvídateľný spôsob, akým môže naša myseľ zjednodušovať spracovanie informácií a niekedy viesť k nepresnému záveru.','Pri konfirmačnom skreslení si ľahšie všimneš dôkazy podporujúce názor, ktorý už máš.'],
+['Limbický okruh','Prepojené oblasti zapojené do emócií a motivácie','Neformálne označenie viacerých vzájomne prepojených oblastí, ktoré sa podieľajú na emóciách, pamäti, motivácii a regulácii tela.','Nie je to jedna uzavretá „emocionálna časť“ mozgu; hranice a význam pojmu sa líšia podľa odborného kontextu.']
+];
+const glossaryList=document.querySelector('#glossaryList'),glossarySearch=document.querySelector('#glossarySearch');
+function renderGlossary(){
+ const q=(glossarySearch.value||'').toLocaleLowerCase('sk').trim();
+ const items=glossaryTerms.filter(t=>t.join(' ').toLocaleLowerCase('sk').includes(q));
+ glossaryList.innerHTML=items.length?items.map((t,i)=>'<div class="glossItem"><button class="glossTerm" aria-expanded="false" data-gloss="'+glossaryTerms.indexOf(t)+'"><span>'+t[0]+'<small>'+t[1]+'</small></span><span>＋</span></button><div class="glossDetail" hidden><p>'+t[2]+'</p><p><strong>Príklad:</strong> '+t[3]+'</p></div></div>').join(''):'<p class="intro">Nenašiel sa žiadny pojem. Skús iné slovo.</p>';
+}
+glossarySearch.addEventListener('input',renderGlossary);
+glossaryList.addEventListener('click',e=>{const b=e.target.closest('[data-gloss]');if(!b)return;const detail=b.nextElementSibling,open=!detail.hidden;detail.hidden=open;b.setAttribute('aria-expanded',String(!open));b.lastElementChild.textContent=open?'＋':'−';});
+renderGlossary();
+
+</script></head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
 <div id="tools"><button id="natural" class="active">Realistický preparát</button><button id="atlas">Medicínsky atlas</button><button id="reset">Reset pohľadu</button></div>
 <div id="stage"><div id="loading">Pripájam anatomický 3D model…<small>Načítavam model z NIH. Ak sa do 25 sekúnd nezobrazí, ukážem konkrétnu chybu namiesto nekonečného čakania.</small></div><div id="status">Spúšťam 3D vykresľovanie</div><div id="hint">Otáčanie: potiahni prstom<br>Priblíženie: dva prsty</div></div>
@@ -20,7 +57,14 @@
 <div class="treeGroup"><button class="treeHead" data-group="limbic">❤️ Emočné a pamäťové okruhy <span>＋</span></button><div class="treeChildren" data-children="limbic"><button class="treeNode" data-topic="hippocampus">Hipokampus</button><button class="treeNode" data-topic="amygdala">Amygdala</button><button class="treeNode" data-topic="cingulate">Cingulárna kôra</button></div></div>
 <div class="treeGroup"><button class="treeHead" data-group="deep">🔗 Hlboké mozgové štruktúry <span>＋</span></button><div class="treeChildren" data-children="deep"><button class="treeNode" data-topic="thalamus">Talamus</button><button class="treeNode" data-topic="hypothalamus">Hypotalamus</button><button class="treeNode" data-topic="basal">Bazálne gangliá</button><button class="treeNode" data-topic="ventricles">Mozgové komory</button></div></div>
 <div class="treeGroup"><button class="treeHead" data-group="movement">⚖️ Pohyb, rovnováha a životné funkcie <span>＋</span></button><div class="treeChildren" data-children="movement"><button class="treeNode" data-topic="cerebellum">Mozoček</button><button class="treeNode" data-topic="brainstem">Mozgový kmeň</button></div></div>
-</div><article id="studyCard"><div class="tag" id="cardTag">Študijná karta</div><h3 id="cardTitle"></h3><div id="cardBody"></div></article><p class="hintline">Poznámka: kliknutie na model vyberá 3D diel. Mapa učenia slúži na systematické vysvetlenie; nie každý diel modelu má samostatný odborný popis.</p></section></div>
+</div><article id="studyCard"><div class="tag" id="cardTag">Študijná karta</div><h3 id="cardTitle"></h3><div id="cardBody"></div></article><p class="hintline">Poznámka: kliknutie na model vyberá 3D diel. Mapa učenia slúži na systematické vysvetlenie; nie každý diel modelu má samostatný odborný popis.</p>
+<div id="glossary" class="glossary">
+<h2>Slovník neurovedy a psychológie</h2>
+<p class="intro">Krátke a presné vysvetlenia základných pojmov. Vyhľadaj pojem a otvor si jeho význam aj príklad.</p>
+<input id="glossarySearch" type="search" placeholder="Hľadaj pojem: neurón, synapsia, dopamín…">
+<div id="glossaryList"></div>
+</div>
+</section></div>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
