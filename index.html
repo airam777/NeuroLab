@@ -276,6 +276,29 @@
 .stressTimeline b{display:block;color:#f0d998;margin-bottom:4px}
 @media(max-width:680px){.stressGrid{grid-template-columns:1fr}.stressLab{padding:14px}.stressTimeline{grid-template-columns:repeat(2,1fr)}}
 
+
+/* v34 — emócie a ich regulácia */
+.emotionLab{margin:28px 0;padding:clamp(14px,3vw,24px);max-width:1100px;border:1px solid rgba(201,157,184,.35);border-radius:18px;background:linear-gradient(145deg,#35263f,#192c43);color:#f8f1fb}
+.emotionLab .intro{color:#e0d1e6;line-height:1.65}
+.emotionTabs,.emotionActions{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+.emotionLab button{min-height:44px;padding:10px 13px;border:1px solid #987b9f;border-radius:10px;background:#493956;color:#fff7ff;font:inherit;cursor:pointer;touch-action:manipulation}
+.emotionLab button.active{background:#e2bf86;color:#2d2332;border-color:#f5ddb0;font-weight:700}
+.emotionLab button:focus-visible,.emotionLab input:focus-visible{outline:3px solid #f5ddb0;outline-offset:2px}
+.emotionGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.emotionPanel{min-width:0;padding:14px;border:1px solid rgba(220,190,224,.24);border-radius:14px;background:rgba(12,18,35,.38)}
+.emotionPanel h3{margin:3px 0 9px;color:#f0d39d}
+.emotionPanel p,.emotionPanel li{line-height:1.65}
+.emotionDiagram{display:block;width:100%;height:auto;background:#20283f;border-radius:12px}
+.emotionDiagram text{fill:#f4eafa;font:12px system-ui,sans-serif}
+.emotionStep{margin-top:12px;padding:13px;border-left:3px solid #e2bf86;border-radius:8px;background:rgba(226,191,134,.1);line-height:1.65}
+.emotionMeter{height:11px;background:#4a405b;border-radius:20px;overflow:hidden;margin:10px 0}
+.emotionMeter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b9dd2,#e2bf86);transition:width .25s}
+.emotionChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.emotionChoices button{width:100%;text-align:left}
+.emotionFeedback{min-height:54px;padding:12px;border-radius:10px;background:#202b42;color:#eee5f2;line-height:1.6;margin-top:10px}
+.emotionNote{font-size:.9em;color:#d9cfe0;line-height:1.65;margin-top:14px}
+@media(max-width:680px){.emotionGrid{grid-template-columns:1fr}.emotionChoices{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -687,6 +710,68 @@
 <p class="sleepNote"><strong>Vedecké upozornenie:</strong> hypnogram je ilustračný, nie záznam EEG ani predpoveď konkrétnej noci. Cykly nemajú u každého presne 90 minút. REM spánok nie je jediný čas snívania a sny sa môžu objaviť aj v NREM. Spánok podporuje konsolidáciu viacerých druhov pamäti, ale nefunguje ako jednoduché prehrávanie všetkého, čo sme sa cez deň naučili.</p>
 </section>
 
+
+
+<section id="emotionLab" class="emotionLab">
+<h2>Laboratórium emócií a ich regulácie</h2>
+<p class="intro">Emócia nie je iba pocit. Zahŕňa zmeny v tele, pozornosť, interpretáciu situácie, tendenciu konať aj vedomé prežívanie. Preskúmaj, ako sa tieto zložky prepájajú a ako môžeme pružnejšie reagovať.</p>
+<div class="emotionTabs" role="group" aria-label="Témy laboratória emócií">
+<button type="button" class="active" data-emotion="components">Z čoho sa skladá emócia?</button>
+<button type="button" data-emotion="brain">Mozgové siete</button>
+<button type="button" data-emotion="regulation">Regulácia emócií</button>
+<button type="button" data-emotion="granularity">Emočná presnosť</button>
+</div>
+<div class="emotionGrid">
+<div class="emotionPanel">
+<svg class="emotionDiagram" viewBox="0 0 520 300" role="img" aria-label="Schematické prepojenie mozgu, telesných signálov, interpretácie a správania">
+<defs><marker id="emotionArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#e2bf86"/></marker></defs>
+<rect x="18" y="24" width="145" height="70" rx="13" fill="#566a91" stroke="#b9c9ed"/><text x="90" y="52" text-anchor="middle">Situácia</text><text x="90" y="72" text-anchor="middle">a kontext</text>
+<rect x="188" y="24" width="145" height="70" rx="13" fill="#805d83" stroke="#e0b7df"/><text x="260" y="52" text-anchor="middle">Mozgové</text><text x="260" y="72" text-anchor="middle">spracovanie</text>
+<rect x="358" y="24" width="145" height="70" rx="13" fill="#537d7c" stroke="#b4e3d8"/><text x="430" y="52" text-anchor="middle">Telesná</text><text x="430" y="72" text-anchor="middle">odpoveď</text>
+<path d="M163 59H184 M333 59H354" stroke="#e2bf86" stroke-width="3" marker-end="url(#emotionArrow)"/>
+<rect x="90" y="174" width="145" height="70" rx="13" fill="#8a6d55" stroke="#efd0a0"/><text x="162" y="202" text-anchor="middle">Subjektívny</text><text x="162" y="222" text-anchor="middle">pocit</text>
+<rect x="285" y="174" width="145" height="70" rx="13" fill="#536b91" stroke="#c1d5f3"/><text x="357" y="202" text-anchor="middle">Tendencia</text><text x="357" y="222" text-anchor="middle">konať</text>
+<path d="M260 95 Q245 135 162 170 M300 95 Q330 135 357 170 M430 95 Q450 145 390 170" fill="none" stroke="#e2bf86" stroke-width="2.5" marker-end="url(#emotionArrow)"/>
+<text x="260" y="282" text-anchor="middle">Vzájomné ovplyvňovanie – nie pevná jednosmerná reťaz</text>
+</svg>
+<p class="emotionNote">Schéma je zjednodušená. Emócie vznikajú v distribuovaných sieťach a ich zložky sa môžu navzájom ovplyvňovať.</p>
+</div>
+<div class="emotionPanel">
+<h3 id="emotionTitle">Z čoho sa skladá emócia?</h3>
+<p id="emotionDescription"></p>
+<div class="emotionStep" id="emotionStep" aria-live="polite"></div>
+<div class="emotionMeter"><span id="emotionProgress"></span></div>
+<div class="emotionActions"><button type="button" id="emotionPrev" disabled>← Predchádzajúci</button><button type="button" id="emotionNext">Ďalší krok →</button></div>
+<p><strong>Príklad:</strong> <span id="emotionExample"></span></p>
+</div>
+</div>
+<div class="emotionGrid" style="margin-top:14px">
+<div class="emotionPanel">
+<h3>Skús rozlíšiť fakt a interpretáciu</h3>
+<p>Prečítaj si situáciu a vyber, ktorá veta opisuje priamo pozorovateľný fakt.</p>
+<div class="emotionStep">Napíšeš kamarátovi správu. Zatiaľ neodpovedal.</div>
+<div class="emotionChoices">
+<button type="button" data-fact="fact">„Zatiaľ mi neodpísal.“</button>
+<button type="button" data-fact="thought">„Určite sa na mňa hnevá.“</button>
+<button type="button" data-fact="thought">„Ignoruje ma naschvál.“</button>
+<button type="button" data-fact="thought">„Už mu na mne nezáleží.“</button>
+</div>
+<div class="emotionFeedback" id="emotionFactFeedback" aria-live="polite">Vyber odpoveď. Potom si skús predstaviť aspoň dve iné možné vysvetlenia.</div>
+</div>
+<div class="emotionPanel">
+<h3>Mini laboratórium: preformulovanie</h3>
+<p>Vyber si užitočnejšiu, ale stále realistickú myšlienku. Cieľom nie je predstierať, že je všetko v poriadku, ale rozšíriť pohľad o ďalšie možnosti.</p>
+<div class="emotionStep">Pôvodná myšlienka: „Pokazil/a som jednu vec, takže som úplne neschopný/á.“</div>
+<div class="emotionChoices">
+<button type="button" data-reframe="balanced">„Urobil/a som chybu, ale môžem zistiť, čo sa z nej naučiť.“</button>
+<button type="button" data-reframe="avoid">„Na ničom nezáleží, nebudem to riešiť.“</button>
+<button type="button" data-reframe="positive">„Všetko robím dokonale.“</button>
+</div>
+<div class="emotionFeedback" id="emotionReframeFeedback" aria-live="polite">Skús vybrať formuláciu, ktorá uznáva problém a zároveň ponecháva priestor na ďalší krok.</div>
+</div>
+</div>
+<p class="emotionNote"><strong>Dôležité:</strong> neexistuje jediná správna emócia pre každú situáciu. Emócie nie sú slabosť ani diagnóza. Táto aktivita je vzdelávacia, nie psychologická diagnostika ani náhrada odbornej pomoci.</p>
+</section>
 
 <section id="stressLab" class="stressLab">
 <h2>Laboratórium stresu, strachu a autonómnej nervovej sústavy</h2>
@@ -1423,6 +1508,28 @@ function breathDisplay(){const cue=breathPhase===0?'Nádych – jemne a prirodze
 function stopBreath(){if(breathTimer){clearInterval(breathTimer);breathTimer=null} $('stressBreathStart').disabled=false;$('stressBreathStop').disabled=true;$('stressBreathCue').textContent='Ukážka zastavená – dýchaj prirodzene';}
 $('stressBreathStart').addEventListener('click',()=>{if(breathTimer)return;breathCycle=0;breathPhase=0;phaseRemaining=4;$('stressBreathStart').disabled=true;$('stressBreathStop').disabled=false;breathDisplay();breathTimer=setInterval(()=>{phaseRemaining--;if(phaseRemaining<=0){if(breathPhase===0){breathPhase=1;phaseRemaining=6}else{breathCycle++;if(breathCycle>=5){stopBreath();$('stressBreathCue').textContent='Hotovo – vráť sa k prirodzenému dýchaniu';$('stressBreathCount').textContent='5 / 5 cyklov';return}breathPhase=0;phaseRemaining=4}}breathDisplay()},1000)});
 $('stressBreathStop').addEventListener('click',stopBreath);
+draw();
+})();
+</script>
+
+
+<script>
+(function(){
+const root=document.getElementById('emotionLab');if(!root)return;
+const $=id=>document.getElementById(id);
+const topics={
+components:{title:'Z čoho sa skladá emócia?',desc:'Emócia je viacrozmerný proces. Telesné zmeny, pozornosť, interpretácia, subjektívny pocit a pripravenosť konať sa vzájomne ovplyvňujú.',steps:['Situácia: mozog spracúva podnet spolu s kontextom, spomienkami a očakávaniami.','Telo: môžu sa meniť tep, dýchanie, svalové napätie či trávenie.','Prežívanie: človek si môže uvedomiť strach, radosť, hnev, smútok alebo zmes pocitov.','Správanie: emócia môže pripraviť na priblíženie, ústup, ochranu, komunikáciu alebo inú reakciu.'],example:'Pred skúškou si všimneš zrýchlený tep, myšlienky na výsledok a nutkanie ešte si zopakovať učivo.'},
+brain:{title:'Mozgové siete a emócie',desc:'Emócie nevznikajú v jednom „centre“. Podieľajú sa na nich prepojené oblasti vrátane amygdaly, prefrontálnej kôry, inzuly, hipokampu, cingulárnej kôry a mozgového kmeňa.',steps:['Amygdala pomáha spracúvať biologicky a emočne významné podnety; nie je iba „centrom strachu“.','Prefrontálne oblasti sa podieľajú na plánovaní, interpretácii, regulácii a výbere reakcie.','Inzula integruje informácie o vnútornom stave tela a prispieva k vedomému telesnému prežívaniu.','Hipokampus pomáha zasadiť situáciu do kontextu a spomienok; význam má spolupráca viacerých sietí.'],example:'Rovnaký hlasný zvuk môžeš vyhodnotiť inak, keď vieš, že ide o ohňostroj, než keď jeho zdroj nepoznáš.'},
+regulation:{title:'Regulácia emócií',desc:'Regulácia neznamená emóciu potlačiť alebo odstrániť. Ide o pružné ovplyvňovanie toho, čomu venujeme pozornosť, ako situáciu chápeme a ako na ňu reagujeme.',steps:['Všimnutie: pomenuj, čo sa deje – napríklad „cítim napätie a neistotu“.','Pauza: ak je to možné, spomaľ automatickú reakciu a všimni si, čo potrebuješ.','Prehodnotenie: preskúmaj aj iné realistické vysvetlenia, nie iba najhorší scenár.','Voľba: vyber malý krok v súlade s cieľom a okolnosťami; niekedy je vhodné požiadať o podporu.'],example:'Namiesto okamžitej nahnevanej odpovede si dáš chvíľu, overíš si, čo druhý človek myslel, a až potom reaguješ.'},
+granularity:{title:'Emočná presnosť a pomenovanie',desc:'Emočná granularita je schopnosť rozlišovať jemnejšie druhy prežívania namiesto jedného všeobecného označenia. Presnejšie pomenovanie môže uľahčiť komunikáciu a výber stratégie, ale nie je povinnosťou.',steps:['Všimni si intenzitu a telesné signály bez hodnotenia.','Skús rozlíšiť podobné stavy: podráždenie, sklamanie, obavy, hanbu, frustráciu alebo únavu.','Zváž kontext: čo sa stalo, čo si očakával/a a čo je pre teba dôležité?','Vyber pomenovanie ako pracovnú hypotézu; môžeš ho neskôr zmeniť.'],example:'„Je mi zle“ sa môže spresniť na „som sklamaný, pretože som dúfal v inú odpoveď“.'}
+};
+let topic='components',step=0;
+function draw(){const t=topics[topic];$('emotionTitle').textContent=t.title;$('emotionDescription').textContent=t.desc;$('emotionStep').textContent='Krok '+(step+1)+' / '+t.steps.length+' — '+t.steps[step];$('emotionExample').textContent=t.example;$('emotionProgress').style.width=((step+1)/t.steps.length*100)+'%';$('emotionPrev').disabled=step===0;$('emotionNext').disabled=step===t.steps.length-1;root.querySelectorAll('[data-emotion]').forEach(b=>b.classList.toggle('active',b.dataset.emotion===topic))}
+root.querySelectorAll('[data-emotion]').forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.emotion;step=0;draw()}));
+$('emotionPrev').addEventListener('click',()=>{if(step>0){step--;draw()}});
+$('emotionNext').addEventListener('click',()=>{if(step<topics[topic].steps.length-1){step++;draw()}});
+root.querySelectorAll('[data-fact]').forEach(b=>b.addEventListener('click',()=>{$('emotionFactFeedback').textContent=b.dataset.fact==='fact'?'Správne. Toto je pozorovateľný fakt. Ostatné výroky sú možné interpretácie, ale zatiaľ ich nemáme potvrdené.':'Toto je interpretácia alebo domnienka. Môže sa ukázať ako pravdivá, no samotné oneskorenie odpovede ju nepotvrdzuje.'}));
+root.querySelectorAll('[data-reframe]').forEach(b=>b.addEventListener('click',()=>{$('emotionReframeFeedback').textContent=b.dataset.reframe==='balanced'?'Vyvážená možnosť: uznáva chybu bez toho, aby z nej robila celkový súd o tvojej hodnote.':'Táto formulácia skôr obchádza problém alebo nahrádza jednu krajnost druhou. Užitočné preformulovanie zostáva realistické a konkrétne.'}));
 draw();
 })();
 </script>
