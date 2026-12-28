@@ -490,6 +490,25 @@
 .pathTip{font-size:10px;color:#9eb0c8;line-height:1.5;margin:10px 0 0}
 @media(max-width:420px){.pathStep{grid-template-columns:20px minmax(0,1fr)}.pathStep a{grid-column:2;justify-self:start}.pathLevels{gap:5px}.pathLevel strong{font-size:11px}}
 
+
+/* Záverečné preverenie – kompaktné študijné karty */
+.assessBox{margin:18px 0;padding:16px;border:1px solid #29445d;border-radius:16px;background:linear-gradient(145deg,#102337,#0b1928)}
+.assessBox h2{margin-top:0}.assessLevels,.assessChoices{display:flex;flex-wrap:wrap;gap:8px}
+.assessLevels button,.assessChoices button{border:1px solid #36536d;background:#142b40;color:#e5eff9;border-radius:10px;padding:10px 12px;min-height:42px}
+.assessLevels button.active,.assessChoices button.selected{border-color:#57c7bb;background:#17443f}
+.assessMeta{color:#9db2c9;font-size:12px;margin:8px 0}
+.assessQuestion{font-size:17px;line-height:1.5;margin:12px 0}
+.assessChoices{display:grid;grid-template-columns:1fr;max-width:680px}
+.assessChoices button{text-align:left}
+.assessFeedback{margin-top:12px;padding:12px;border-radius:10px;background:#132d3d;line-height:1.55}
+.assessActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.assessActions button{border:0;border-radius:10px;padding:11px 15px;background:#176d69;color:white;min-height:42px}
+.assessActions button:disabled{opacity:.45}
+.assessProgress{height:7px;background:#23384b;border-radius:9px;overflow:hidden;margin:10px 0}
+.assessProgress span{display:block;height:100%;background:#57c7bb;width:0;transition:width .2s}
+.assessNote{font-size:11px;color:#9eb0c8;line-height:1.5}
+@media(min-width:650px){.assessChoices{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -529,6 +548,26 @@
 </div>
 <p class="pathTip">Odporúčanie: pri každom kroku si najprv prečítaj vysvetlenie, potom vyskúšaj aktivitu a nakoniec si vlastnými slovami povedz, čo si sa naučil/a. Označenie hotovo je tvoje vlastné sebahodnotenie, nie skúška.</p>
 </section>
+
+<section id="assessmentLab" class="assessBox">
+<h2>🎓 Prever si, čo si sa naučil/a</h2>
+<p class="intro">Krátke záverečné preverenie spája vedomosti, praktické uvažovanie a vysvetlenie. Vyber úroveň, odpovedz na otázku a až potom si odhaľ spätnú väzbu.</p>
+<div class="assessLevels" role="group" aria-label="Úroveň preverenia">
+<button type="button" class="active" data-assess-level="starter">🌱 Základy</button>
+<button type="button" data-assess-level="middle">🧠 Pokročilý</button>
+<button type="button" data-assess-level="advanced">🔬 Expert</button>
+</div>
+<div class="assessMeta" id="assessMeta" aria-live="polite">Otázka 1 z 3 · Základy</div>
+<div class="assessProgress"><span id="assessProgressFill"></span></div>
+<div id="assessQuestion" class="assessQuestion" aria-live="polite">Na ktorú časť neurónu najčastejšie prichádzajú signály od iných buniek?</div>
+<div id="assessChoices" class="assessChoices">
+<button type="button">Dendrity</button><button type="button">Myelínová pošva</button><button type="button">Axónové zakončenia</button>
+</div>
+<div class="assessActions"><button type="button" id="assessCheck">Vyhodnotiť odpoveď</button><button type="button" id="assessNext" disabled>Ďalšia otázka →</button><button type="button" id="assessRestart">Začať odznova</button></div>
+<div id="assessFeedback" class="assessFeedback" hidden></div>
+<p class="assessNote">Toto je učebná pomôcka, nie psychologický alebo klinický test. Výsledok vyjadruje iba úspešnosť v týchto konkrétnych otázkach. Po dokončení môžeš odpovede zopakovať a porovnať vlastné vysvetlenia.</p>
+</section>
+
 <section id="learning"><h2>Mapa učenia · Ľudská myseľ</h2><p class="intro">Začni veľkou oblasťou, rozklikni konkrétnu štruktúru a otvor si študijnú kartu. Karty prepájajú anatómiu, funkciu, psychológiu a príklady zo života.</p>
 <input id="mapSearch" type="search" placeholder="Hľadaj štruktúru alebo tému (napr. pamäť, strach, rozhodovanie)…"><div id="tree">
 <div class="treeGroup"><button class="treeHead" data-group="cortex">🧠 Mozgová kôra a laloky <span>＋</span></button><div class="treeChildren" data-children="cortex"><button class="treeNode" data-topic="frontal">Čelný lalok</button><button class="treeNode" data-topic="parietal">Temenný lalok</button><button class="treeNode" data-topic="temporal">Spánkový lalok</button><button class="treeNode" data-topic="occipital">Záhlavný lalok</button></div></div>
@@ -2409,4 +2448,44 @@ render();
 })();
 </script>
 
+
+<script>
+(function(){
+const root=document.getElementById('assessmentLab');if(!root)return;
+const bank={
+starter:[
+{q:'Na ktorú časť neurónu najčastejšie prichádzajú signály od iných buniek?',a:['Dendrity','Myelínová pošva','Axónové zakončenia'],c:0,e:'Dendrity prijímajú veľkú časť synaptických vstupov. Signály sa následne integrujú v bunke a v oblasti začiatku axónu môže vzniknúť akčný potenciál.'},
+{q:'Človek si opakuje nové slovo a neskôr si ho vybaví bez pomoci. Ktorý proces práve precvičuje?',a:['Aktívne vybavovanie','Iba pasívne čítanie','Reflex bez učenia'],c:0,e:'Aktívne vybavovanie znamená pokúsiť sa informáciu vytiahnuť z pamäti. Takéto precvičovanie môže podporiť dlhodobejšie učenie.'},
+{q:'Kamarát neodpovie na správu. Aký je najrozumnejší prvý krok?',a:['Okamžite usúdiť, že sa hnevá','Zvážiť viac možných vysvetlení','Považovať ticho za dôkaz odmietnutia'],c:1,e:'Neodpovedanie je pozorovanie, nie vysvetlenie. Môže mať viac príčin. Oddelenie faktu od interpretácie znižuje riziko unáhleného záveru.'}
+],
+middle:[
+{q:'Po opakovanom tréningu sa synaptická účinnosť niektorých spojení dlhodobo zvýši. Ktorý pojem to opisuje?',a:['Dlhodobá potenciácia (LTP)','Senzorická adaptácia','Aferentná dráha'],c:0,e:'LTP je dlhodobejšie zvýšenie účinnosti synaptického prenosu. Je jedným z modelov synaptickej plasticity, nie úplným vysvetlením učenia.'},
+{q:'Človek si všimne najmä správy o leteckých nehodách a začne ich považovať za veľmi časté. Ktorá heuristika sa môže uplatniť?',a:['Dostupnosti','Ukotvenia','Spätného vychýlenia'],c:0,e:'Heuristika dostupnosti: ľahko vybaviteľné alebo výrazné príklady môžu pôsobiť častejšie, než ukazujú základné štatistiky.'},
+{q:'Pri stresovej reakcii sa aktivuje sympatikus. Ktoré tvrdenie je najpresnejšie?',a:['Vždy úplne vypne parasympatikus','Podporuje mobilizáciu organizmu; regulácia je dynamická','Pôsobí iba na srdce'],c:1,e:'Sympatikus podporuje mobilizáciu organizmu. Autonómne vetvy nie sú jednoduché vypínače a ich aktivita sa môže meniť podľa orgánu a situácie.'}
+],
+advanced:[
+{q:'Prečo nemožno dopamín označiť jednoducho za „molekulu šťastia“?',a:['Má úlohu iba v trávení','Podieľa sa na motivácii, učení, predikcii odmeny aj pohybe','V mozgu sa vôbec nevyskytuje'],c:1,e:'Dopamínové systémy majú viacero funkcií. Ich aktivita súvisí okrem iného s motiváciou, učením na základe chyby predikcie odmeny, pohybom a kogníciou.'},
+{q:'Výskumník zistí súvislosť medzi dĺžkou spánku a pamäťovým výkonom. Čo môže bezpečne uzavrieť?',a:['Spánok určite sám spôsobil celý rozdiel','Existuje asociácia; príčinnosť vyžaduje ďalšie dôkazy','Každý človek potrebuje presne rovnaký počet hodín'],c:1,e:'Korelácia sama osebe nedokazuje príčinnosť. Treba zvažovať ďalšie premenné, dizajn výskumu, veľkosť efektu a opakovanie výsledkov.'},
+{q:'Pri vyjednávaní má človek pripravenú najlepšiu možnosť, ak sa dohoda nepodarí. Ako sa tento koncept nazýva?',a:['BATNA','Halo efekt','Priming'],c:0,e:'BATNA je najlepšia alternatíva k vyjednávanej dohode. Pomáha realisticky posúdiť, či je ponuka lepšia než dostupná alternatíva.'}
+]};
+let level='starter',index=0,selected=-1,checked=false,score=0,answers=[];
+const names={starter:'Základy',middle:'Pokročilý',advanced:'Expert'};
+const qEl=document.getElementById('assessQuestion'),choices=document.getElementById('assessChoices'),meta=document.getElementById('assessMeta'),fill=document.getElementById('assessProgressFill'),feedback=document.getElementById('assessFeedback'),check=document.getElementById('assessCheck'),next=document.getElementById('assessNext');
+function render(){
+const list=bank[level],item=list[index];selected=-1;checked=false;
+meta.textContent='Otázka '+(index+1)+' z '+list.length+' · '+names[level]+' · Správne: '+score;
+fill.style.width=(index/list.length*100)+'%';qEl.textContent=item.q;feedback.hidden=true;feedback.textContent='';
+choices.innerHTML=item.a.map((v,i)=>'<button type="button" data-answer="'+i+'" aria-pressed="false">'+String.fromCharCode(65+i)+'. '+v+'</button>').join('');
+choices.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(checked)return;selected=Number(b.dataset.answer);choices.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});}));
+check.disabled=false;next.disabled=true;next.textContent=index===list.length-1?'Zobraziť výsledok':'Ďalšia otázka →';
+}
+function finish(){fill.style.width='100%';qEl.textContent='Preverenie dokončené';choices.innerHTML='';meta.textContent=names[level]+' · Výsledok';feedback.hidden=false;feedback.innerHTML='<strong>Dosiahol/a si '+score+' z '+bank[level].length+' správnych odpovedí.</strong><p>'+ (score===3?'Výborne! Skús si teraz vlastnými slovami vysvetliť, prečo sú odpovede správne.':score===2?'Pekný základ. Vráť sa k vysvetleniam pri otázkach, ktoré boli náročnejšie.':'To je začiatok učenia. Prejdi si súvisiace laboratóriá a skús to znova.')+'</p><p>Výsledok platí iba pre túto krátku sadu otázok.</p>';check.disabled=true;next.disabled=true;next.textContent='Dokončené';}
+check.addEventListener('click',()=>{if(selected<0){feedback.hidden=false;feedback.textContent='Najprv vyber jednu odpoveď.';return;}if(checked)return;checked=true;const item=bank[level][index],correct=selected===item.c;if(correct)score++;answers.push(correct);feedback.hidden=false;feedback.innerHTML='<strong>'+(correct?'Správne.':'Tentoraz nie.')+'</strong> '+item.e;choices.querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add('selected');});check.disabled=true;next.disabled=false;meta.textContent='Otázka '+(index+1)+' z '+bank[level].length+' · '+names[level]+' · Správne: '+score;});
+next.addEventListener('click',()=>{if(!checked)return;if(index===bank[level].length-1){finish();return;}index++;render();});
+function restart(){index=0;score=0;answers=[];render();}
+document.getElementById('assessRestart').addEventListener('click',restart);
+root.querySelectorAll('[data-assess-level]').forEach(b=>b.addEventListener('click',()=>{level=b.dataset.assessLevel;root.querySelectorAll('[data-assess-level]').forEach(x=>x.classList.toggle('active',x===b));restart();}));
+render();
+})();
+</script>
 </body></html>
