@@ -299,6 +299,31 @@
 .emotionNote{font-size:.9em;color:#d9cfe0;line-height:1.65;margin-top:14px}
 @media(max-width:680px){.emotionGrid{grid-template-columns:1fr}.emotionChoices{grid-template-columns:1fr}}
 
+
+/* v35 — motivácia, odmena a návyky */
+.motivationLab{margin:28px 0;padding:clamp(14px,3vw,24px);max-width:1100px;border:1px solid rgba(133,190,173,.34);border-radius:18px;background:linear-gradient(145deg,#173b3b,#1d2c46);color:#effaf6}
+.motivationLab .intro{color:#cde4dc;line-height:1.65}
+.motivationTabs,.motivationActions{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+.motivationLab button{min-height:44px;padding:10px 13px;border:1px solid #6f9e96;border-radius:10px;background:#244e4b;color:#f5fffb;font:inherit;cursor:pointer;touch-action:manipulation}
+.motivationLab button.active{background:#e2c47e;color:#24312d;border-color:#f5dda4;font-weight:700}
+.motivationLab button:focus-visible,.motivationLab input:focus-visible,.motivationLab select:focus-visible{outline:3px solid #f5dda4;outline-offset:2px}
+.motivationGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.motivationPanel{min-width:0;padding:14px;border:1px solid rgba(168,213,198,.24);border-radius:14px;background:rgba(7,25,32,.34)}
+.motivationPanel h3{margin:3px 0 9px;color:#f0d69d}
+.motivationPanel p,.motivationPanel li{line-height:1.65}
+.motivationDiagram{display:block;width:100%;height:auto;background:#132f37;border-radius:12px}
+.motivationDiagram text{fill:#effaf6;font:12px system-ui,sans-serif}
+.motivationStep{margin-top:12px;padding:13px;border-left:3px solid #e2c47e;border-radius:8px;background:rgba(226,196,126,.1);line-height:1.65}
+.motivationProgress{height:11px;background:#365451;border-radius:20px;overflow:hidden;margin:10px 0}
+.motivationProgress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#79c5ae,#e2c47e);transition:width .25s}
+.motivationChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.motivationChoices button{width:100%;text-align:left}
+.motivationFeedback{min-height:55px;padding:12px;border-radius:10px;background:#183c42;color:#e8f4ef;line-height:1.6;margin-top:10px}
+.motivationLab label{display:block;margin:10px 0 5px;color:#d7e9e2}
+.motivationLab input,.motivationLab select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #6f9e96;border-radius:9px;background:#122e38;color:#f5fffb;font:inherit}
+.motivationNote{font-size:.9em;color:#c9ddd7;line-height:1.65;margin-top:14px}
+@media(max-width:680px){.motivationGrid{grid-template-columns:1fr}.motivationChoices{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -711,6 +736,67 @@
 </section>
 
 
+
+
+<section id="motivationLab" class="motivationLab">
+<h2>Laboratórium motivácie, odmeny a návykov</h2>
+<p class="intro">Prečo niekedy začneme konať okamžite a inokedy odkladáme aj dôležitú vec? Preskúmaj motiváciu, očakávanie odmeny, dopamínové učenie a vznik návykov. Modely sú zjednodušené, no opierajú sa o súčasné poznatky neurovedy a psychológie.</p>
+<div class="motivationTabs" role="group" aria-label="Témy laboratória motivácie">
+<button type="button" class="active" data-motivation="drive">Čo je motivácia?</button>
+<button type="button" data-motivation="dopamine">Dopamín a odmena</button>
+<button type="button" data-motivation="habit">Ako vzniká návyk?</button>
+<button type="button" data-motivation="delay">Odložená odmena</button>
+</div>
+<div class="motivationGrid">
+<div class="motivationPanel">
+<svg class="motivationDiagram" viewBox="0 0 520 285" role="img" aria-label="Schematický cyklus podnetu, očakávania, konania, výsledku a učenia">
+<defs><marker id="motArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#e2c47e"/></marker></defs>
+<rect x="18" y="30" width="135" height="62" rx="12" fill="#526f86" stroke="#b8d7e3"/><text x="85" y="56" text-anchor="middle">Podnet</text><text x="85" y="75" text-anchor="middle">a potreba</text>
+<rect x="190" y="30" width="135" height="62" rx="12" fill="#6c668d" stroke="#d3c8f2"/><text x="257" y="56" text-anchor="middle">Očakávanie</text><text x="257" y="75" text-anchor="middle">výsledku</text>
+<rect x="362" y="30" width="140" height="62" rx="12" fill="#527e70" stroke="#b9e5d0"/><text x="432" y="56" text-anchor="middle">Konanie</text><text x="432" y="75" text-anchor="middle">a úsilie</text>
+<path d="M153 61H186 M325 61H358" stroke="#e2c47e" stroke-width="3" marker-end="url(#motArrow)"/>
+<rect x="280" y="174" width="190" height="62" rx="12" fill="#8a6c4e" stroke="#f0d4a3"/><text x="375" y="200" text-anchor="middle">Výsledok</text><text x="375" y="219" text-anchor="middle">a spätná väzba</text>
+<rect x="48" y="174" width="190" height="62" rx="12" fill="#426f78" stroke="#b4e1e3"/><text x="143" y="200" text-anchor="middle">Aktualizácia</text><text x="143" y="219" text-anchor="middle">očakávania</text>
+<path d="M432 92V145 Q432 160 416 160H375V170 M280 205H242" stroke="#e2c47e" stroke-width="3" fill="none" marker-end="url(#motArrow)"/>
+<path d="M48 205H25V120 Q25 105 40 105H85V96" stroke="#e2c47e" stroke-width="2.5" fill="none" stroke-dasharray="5 5" marker-end="url(#motArrow)"/>
+<text x="260" y="270" text-anchor="middle">Učenie mení budúce očakávania a voľby</text>
+</svg>
+<p class="motivationNote">Motivácia nie je jedna „nádrž“ ani jedno mozgové centrum. Ovplyvňujú ju potreby, ciele, emócie, náklady, očakávania, prostredie a skúsenosti.</p>
+</div>
+<div class="motivationPanel">
+<h3 id="motivationTitle">Čo je motivácia?</h3>
+<p id="motivationDescription"></p>
+<div class="motivationStep" id="motivationStep" aria-live="polite"></div>
+<div class="motivationProgress"><span id="motivationProgressFill"></span></div>
+<div class="motivationActions"><button type="button" id="motivationPrev" disabled>← Predchádzajúci</button><button type="button" id="motivationNext">Ďalší krok →</button></div>
+<p><strong>Príklad:</strong> <span id="motivationExample"></span></p>
+</div>
+</div>
+<div class="motivationGrid" style="margin-top:14px">
+<div class="motivationPanel">
+<h3>Experiment: očakávanie verzus výsledok</h3>
+<p>Predstav si, že si sa učil/a 20 minút na krátky kvíz. Čo sa stane s tvojím očakávaním, ak výsledok dopadne inak, než si čakal/a?</p>
+<div class="motivationStep">Očakával/a si 8 bodov z 10, ale získal/a si 5.</div>
+<div class="motivationChoices">
+<button type="button" data-prediction="below">Výsledok je nižší než očakávanie.</button>
+<button type="button" data-prediction="same">Výsledok presne zodpovedá očakávaniu.</button>
+<button type="button" data-prediction="above">Výsledok je vyšší než očakávanie.</button>
+</div>
+<div class="motivationFeedback" id="motivationPredictionFeedback" aria-live="polite">Vyber možnosť. Potom si pozri, čo znamená chyba predikcie odmeny.</div>
+</div>
+<div class="motivationPanel">
+<h3>Postav si malý návyk</h3>
+<p>Vyber si konkrétnu činnosť a priraď jej jednoduchý spúšťač. Malý a jasný krok sa ľahšie skúša než neurčitý veľký cieľ.</p>
+<label for="habitAction">Činnosť</label>
+<select id="habitAction"><option value="Prečítam jednu stranu">Prečítam jednu stranu</option><option value="Urobím päť minút učenia">Päť minút učenia</option><option value="Pôjdem na krátku prechádzku">Krátka prechádzka</option><option value="Upracem jednu malú plochu">Upracem jednu malú plochu</option><option value="Napíšem jednu vetu">Napíšem jednu vetu</option></select>
+<label for="habitCue">Spúšťač</label>
+<select id="habitCue"><option value="Po raňajkách">Po raňajkách</option><option value="Po rannom umytí zubov">Po rannom umytí zubov</option><option value="Keď si pripravím čaj alebo vodu">Keď si pripravím čaj alebo vodu</option><option value="Po príchode domov">Po príchode domov</option><option value="Pred večerným oddychom">Pred večerným oddychom</option></select>
+<button type="button" id="habitBuild" style="margin-top:12px">Vytvoriť môj malý plán</button>
+<div class="motivationFeedback" id="habitResult" aria-live="polite">Tvoj plán sa zobrazí tu. Začni tak malým krokom, aby bol uskutočniteľný aj v bežný náročný deň.</div>
+</div>
+</div>
+<p class="motivationNote"><strong>Vedecké upozornenie:</strong> dopamín sa podieľa na učení, motivácii, predikcii odmeny, pohybe a ďalších funkciách. Nie je jednoducho „molekulou šťastia“ a jeho aktivita sama osebe nevysvetľuje každé rozhodnutie. Návyk nevzniká automaticky po pevnom počte dní; závisí od správania, kontextu a človeka. Táto ukážka nie je diagnostický test.</p>
+</section>
 
 <section id="emotionLab" class="emotionLab">
 <h2>Laboratórium emócií a ich regulácie</h2>
@@ -1530,6 +1616,28 @@ $('emotionPrev').addEventListener('click',()=>{if(step>0){step--;draw()}});
 $('emotionNext').addEventListener('click',()=>{if(step<topics[topic].steps.length-1){step++;draw()}});
 root.querySelectorAll('[data-fact]').forEach(b=>b.addEventListener('click',()=>{$('emotionFactFeedback').textContent=b.dataset.fact==='fact'?'Správne. Toto je pozorovateľný fakt. Ostatné výroky sú možné interpretácie, ale zatiaľ ich nemáme potvrdené.':'Toto je interpretácia alebo domnienka. Môže sa ukázať ako pravdivá, no samotné oneskorenie odpovede ju nepotvrdzuje.'}));
 root.querySelectorAll('[data-reframe]').forEach(b=>b.addEventListener('click',()=>{$('emotionReframeFeedback').textContent=b.dataset.reframe==='balanced'?'Vyvážená možnosť: uznáva chybu bez toho, aby z nej robila celkový súd o tvojej hodnote.':'Táto formulácia skôr obchádza problém alebo nahrádza jednu krajnost druhou. Užitočné preformulovanie zostáva realistické a konkrétne.'}));
+draw();
+})();
+</script>
+
+
+<script>
+(function(){
+const root=document.getElementById('motivationLab');if(!root)return;
+const $=id=>document.getElementById(id);
+const topics={
+drive:{title:'Čo je motivácia?',desc:'Motivácia označuje procesy, ktoré spúšťajú, usmerňujú a udržiavajú správanie. Môže vychádzať zo záujmu, hodnôt, potrieb, odmeny, povinnosti alebo snahy vyhnúť sa nepríjemnému výsledku.',steps:['Potreba alebo cieľ: niečo nám chýba, niečo chceme dosiahnuť alebo nám na niečom záleží.','Očakávanie: odhadujeme, či je cieľ dosiahnuteľný a či úsilie stojí za to.','Konanie: rozhodujeme sa, koľko času, energie a pozornosti investujeme.','Spätná väzba: výsledok a skúsenosť môžu zmeniť naše ďalšie rozhodnutia.'],example:'Do učenia sa môžeš pustiť zo zvedavosti, kvôli skúške alebo preto, že ti na téme osobne záleží.'},
+dopamine:{title:'Dopamín, očakávanie a odmena',desc:'Dopamínové systémy sa podieľajú na učení z výsledkov, motivácii a pripisovaní významu podnetom. Pri niektorých úlohách sa fázové dopamínové signály podobajú chybe predikcie odmeny – rozdielu medzi tým, čo sa stalo, a tým, čo sa očakávalo.',steps:['Mozog vytvára očakávanie, aký výsledok môže nasledovať po určitej činnosti.','Výsledok môže byť lepší, horší alebo približne taký, ako sa očakávalo.','Rozdiel medzi očakávaním a výsledkom môže aktualizovať učenie o tom, čo sa oplatí opakovať.','Dopamín nie je synonymum potešenia; jeho funkcie sa líšia podľa dráhy, receptorov a situácie.'],example:'Ak aplikácia niekedy prinesie zaujímavú správu a inokedy nie, neistota výsledku môže ovplyvňovať, ako často ju kontroluješ.'},
+habit:{title:'Ako vzniká návyk?',desc:'Návyk je naučená väzba medzi opakujúcim sa kontextom a správaním. Keď sa činnosť opakuje v podobnej situácii, môže sa časom spúšťať automatickejšie a vyžadovať menej vedomého rozhodovania.',steps:['Spúšťač: určitý čas, miesto, udalosť alebo predchádzajúca činnosť naznačí, čo nasleduje.','Správanie: vykonáš konkrétnu činnosť, ideálne jasnú a uskutočniteľnú.','Následok: môže prísť úľava, uspokojenie, pokrok alebo iná spätná väzba.','Opakovanie v stabilnom kontexte môže posilňovať väzbu medzi spúšťačom a správaním.'],example:'Keď si po rannom čaji pravidelne otvoríš knihu a prečítaš jednu stranu, čaj sa môže stať signálom na začiatok učenia.'},
+delay:{title:'Odložená odmena a sebaregulácia',desc:'Rozhodovanie medzi okamžitým a neskorším výsledkom závisí od hodnoty odmeny, čakania, neistoty, únavy, dôvery aj aktuálnych potrieb. Odloženie odmeny nie je iba otázkou „silnej vôle“.',steps:['Okamžitá možnosť býva konkrétna a dostupná; budúca odmena je vzdialenejšia a niekedy neistá.','Hodnotu budúceho výsledku ovplyvňuje čas, dôvera, okolnosti a osobná situácia.','Pomôcť môže zmenšiť prvý krok, odstrániť rušivé podnety a sprístupniť priebežnú spätnú väzbu.','Sebaregulácia sa dá podporovať úpravou prostredia, plánovaním a realistickými cieľmi.'],example:'Ak chceš dokončiť projekt, môže pomôcť 10-minútový začiatok a krátka prestávka po konkrétnom kroku.'}
+};
+let topic='drive',step=0;
+function draw(){const t=topics[topic];$('motivationTitle').textContent=t.title;$('motivationDescription').textContent=t.desc;$('motivationStep').textContent='Krok '+(step+1)+' / '+t.steps.length+' — '+t.steps[step];$('motivationExample').textContent=t.example;$('motivationProgressFill').style.width=((step+1)/t.steps.length*100)+'%';$('motivationPrev').disabled=step===0;$('motivationNext').disabled=step===t.steps.length-1;root.querySelectorAll('[data-motivation]').forEach(b=>b.classList.toggle('active',b.dataset.motivation===topic))}
+root.querySelectorAll('[data-motivation]').forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.motivation;step=0;draw()}));
+$('motivationPrev').addEventListener('click',()=>{if(step>0){step--;draw()}});
+$('motivationNext').addEventListener('click',()=>{if(step<topics[topic].steps.length-1){step++;draw()}});
+root.querySelectorAll('[data-prediction]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.prediction;$('motivationPredictionFeedback').textContent=v==='below'?'Správne: 5 bodov je menej než očakávaných 8. V jednoduchom modeli ide o zápornú chybu predikcie odmeny. Neznamená to zlyhanie človeka – je to informácia, z ktorej sa možno učiť.':v==='same'?'V tomto príklade výsledok očakávaniu zodpovedá. Chyba predikcie je približne nulová; učenie však môže ovplyvniť aj ďalší kontext a informácie.':'V tomto príklade by bol výsledok vyšší než očakávanie. V jednoduchom modeli ide o kladnú chybu predikcie odmeny.'}));
+$('habitBuild').addEventListener('click',()=>{$('habitResult').textContent='Môj malý plán: '+$('habitCue').value+' → '+$('habitAction').value+'. Začni v najmenšej realistickej verzii. Ak jeden deň vynecháš, neznamená to koniec návyku – môžeš pokračovať pri ďalšom vhodnom spúšťači.'});
 draw();
 })();
 </script>
