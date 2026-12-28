@@ -324,6 +324,35 @@
 .motivationNote{font-size:.9em;color:#c9ddd7;line-height:1.65;margin-top:14px}
 @media(max-width:680px){.motivationGrid{grid-template-columns:1fr}.motivationChoices{grid-template-columns:1fr}}
 
+
+/* MEMORY LEARNING LAB v36 */
+.memoryLearningLab{margin:28px 0;padding:22px;border:1px solid #557d78;border-radius:18px;background:linear-gradient(145deg,#102b36,#183b43);color:#edf7f2;box-shadow:0 12px 32px #0002}
+.memoryLearningLab h2{margin:0 0 8px;color:#f0d99c}.memoryLearningLab .intro{color:#d2e5df;line-height:1.65}
+.memoryTabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.memoryTabs button,.memoryLearningLab button{border:1px solid #729b91;background:#234b53;color:#f2faf6;border-radius:10px;padding:10px 13px;min-height:44px;font:inherit;cursor:pointer;touch-action:manipulation}
+.memoryTabs button.active,.memoryLearningLab button.primary{background:#d9bd79;color:#1b3035;border-color:#f0d99c;font-weight:700}
+.memoryTabs button:focus-visible,.memoryLearningLab button:focus-visible,.memoryLearningLab input:focus-visible,.memoryLearningLab textarea:focus-visible{outline:3px solid #f0d99c;outline-offset:2px}
+.memoryFeatureGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:16px}
+.memoryPanel,.memoryVisual,.memoryActivity{background:#193943;border:1px solid #456b6c;border-radius:14px;padding:16px;min-width:0}
+.memoryPanel h3,.memoryActivity h3{color:#f0d99c;margin-top:0}
+.memoryPanel p,.memoryPanel li,.memoryActivity p{line-height:1.65;color:#e0eee8}
+.memoryPanel ul{padding-left:22px}.memoryVisual svg{width:100%;height:auto;display:block}
+.memoryFact{padding:12px;border-left:3px solid #d9bd79;background:#244952;border-radius:7px;margin-top:12px;color:#e6f3ed}
+.memoryActivities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.memoryActivity label{display:block;margin:10px 0 5px;color:#dcece5}
+.memoryActivity input,.memoryActivity textarea{width:100%;box-sizing:border-box;min-height:44px;padding:10px;border:1px solid #729b91;border-radius:9px;background:#102e38;color:#f5fffb;font:inherit}
+.memoryActivity textarea{min-height:88px;resize:vertical}
+.memoryStatus{min-height:28px;margin-top:10px;color:#f0d99c;font-weight:600}
+.memoryFlash{border:1px solid #729b91;border-radius:12px;padding:13px;margin:9px 0;background:#20434b}
+.memoryFlash button{width:100%;text-align:left}
+.memoryFlashAnswer{display:none;margin-top:9px;padding:10px;background:#102e38;border-radius:8px;color:#e7f2ec;line-height:1.55}
+.memoryFlash.open .memoryFlashAnswer{display:block}
+.memorySchedule{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.memorySchedule span{padding:8px 11px;background:#294e53;border:1px solid #66877d;border-radius:9px}
+.memoryCurveLabel{font-size:13px;fill:#dcece5}
+.memoryLearningNote{margin-top:16px;padding:13px;border-radius:10px;background:#253f43;color:#d6e8df;line-height:1.65;font-size:.92em}
+@media(max-width:720px){.memoryFeatureGrid,.memoryActivities{grid-template-columns:1fr}.memoryLearningLab{padding:15px}.memoryTabs button{flex:1 1 44%}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -737,6 +766,76 @@
 
 
 
+
+
+<section id="memoryLearningLab" class="memoryLearningLab">
+<h2>Laboratórium učenia, pamäti a zabúdania</h2>
+<p class="intro">Pamäť nie je kamera, ktorá dokonale zaznamenáva minulosť. Je to aktívny systém: informácie vyberáme, kódujeme, prepájame s tým, čo už vieme, a pri vybavovaní ich znovu skladáme. Preskúmaj, ako sa pamäť učí, mení a niekedy aj mýli.</p>
+<div class="memoryTabs" role="group" aria-label="Témy laboratória pamäti">
+<button type="button" class="active" data-memory="systems" aria-pressed="true">Pamäťové systémy</button>
+<button type="button" data-memory="cycle" aria-pressed="false">Vznik spomienky</button>
+<button type="button" data-memory="forgetting" aria-pressed="false">Zabúdanie</button>
+<button type="button" data-memory="falseMemory" aria-pressed="false">Falošné spomienky</button>
+<button type="button" data-memory="learning" aria-pressed="false">Ako sa učiť</button>
+</div>
+<div class="memoryFeatureGrid">
+<div class="memoryPanel" id="memoryTopicPanel" aria-live="polite">
+<h3>Pamäťové systémy</h3>
+<p>Pamäť netvorí jediná „zásuvka“. Rôzne systémy udržiavajú informácie na odlišný čas a podporujú odlišné úlohy.</p>
+<ul><li><strong>Senzorická pamäť:</strong> veľmi krátke zachytenie zmyslových stôp, napríklad doznievajúceho obrazu alebo zvuku.</li><li><strong>Pracovná pamäť:</strong> dočasne udržiava a spracúva informácie, ktoré práve používame – napríklad pri počítaní z hlavy.</li><li><strong>Dlhodobá pamäť:</strong> uchováva poznatky a skúsenosti od minút až po celý život.</li></ul>
+<div class="memoryFact"><strong>Deklaratívna pamäť</strong> zahŕňa vedomé vybavovanie faktov a udalostí: sémantickú a epizodickú pamäť. <strong>Nedeklaratívna pamäť</strong> sa prejavuje napríklad zručnosťami, návykmi, primingom a niektorými formami podmieňovania.</div>
+</div>
+<div class="memoryVisual">
+<h3>Krivka zabúdania – orientačný model</h3>
+<svg viewBox="0 0 520 310" role="img" aria-label="Schematická krivka postupného poklesu vybaviteľnosti v čase">
+<line x1="58" y1="24" x2="58" y2="254" stroke="#a9c7bc" stroke-width="2"/><line x1="58" y1="254" x2="490" y2="254" stroke="#a9c7bc" stroke-width="2"/>
+<path d="M58 42 C95 116 125 155 180 183 S300 218 475 229" fill="none" stroke="#e5c779" stroke-width="5" stroke-linecap="round"/>
+<path d="M58 42 C95 116 125 155 180 183 S300 218 475 229 L475 254 L58 254Z" fill="#d9bd79" opacity=".12"/>
+<g class="memoryCurveLabel"><text x="12" y="28">viac</text><text x="13" y="247">menej</text><text x="60" y="278">hneď</text><text x="205" y="278">čas</text><text x="447" y="278">neskôr</text><text x="70" y="18">Vybaviteľnosť</text></g>
+<g fill="#e5c779"><circle cx="58" cy="42" r="5"/><circle cx="180" cy="183" r="5"/><circle cx="475" cy="229" r="5"/></g>
+<text x="270" y="78" text-anchor="middle" fill="#e5c779" font-size="13">Opakovanie môže krivku</text><text x="270" y="96" text-anchor="middle" fill="#e5c779" font-size="13">zmeniť a vybavovanie posilniť</text>
+</svg>
+<p style="font-size:.88em;color:#cfe1d9">Schematická ilustrácia, nie univerzálna predpoveď. Rýchlosť zabúdania závisí od materiálu, významu, predchádzajúcich znalostí, spánku a opakovania.</p>
+</div>
+</div>
+<div class="memoryActivities">
+<div class="memoryActivity">
+<h3>Experiment: vybav si slová</h3>
+<p>Krátka hra s pracovnou a epizodickou pamäťou. Zobrazíme sedem slov na niekoľko sekúnd, potom ich skryjeme. Skús si ich vybaviť bez nápovedy.</p>
+<div id="memoryWordDisplay" class="memoryFact" aria-live="polite">Keď budeš pripravená, spusti pokus.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="memoryWordStart">Spustiť pokus</button><button type="button" id="memoryWordReset">Reset</button></div>
+<label for="memoryWordAnswer">Napíš zapamätané slová (oddeľ ich čiarkou alebo novým riadkom)</label>
+<textarea id="memoryWordAnswer" placeholder="Sem napíš slová…" disabled></textarea>
+<button type="button" id="memoryWordCheck" style="margin-top:9px" disabled>Vyhodnotiť</button>
+<div id="memoryWordStatus" class="memoryStatus" aria-live="polite"></div>
+</div>
+<div class="memoryActivity">
+<h3>Mini ukážka: ako otázka mení spomienku</h3>
+<p>Predstav si krátku scénu: Na križovatke sa zrazili dve autá. Jedno bolo modré a druhé biele. Vodiči vystúpili a privolali pomoc.</p>
+<p>Porovnaj dve formulácie otázky:</p>
+<button type="button" data-leading="neutral">„Akou rýchlosťou išli autá, keď sa zrazili?“</button>
+<button type="button" data-leading="loaded" style="margin-top:8px">„Akou rýchlosťou išli autá, keď do seba prudko vrazili?“</button>
+<div id="memoryLeadingFeedback" class="memoryStatus" aria-live="polite">Vyber formuláciu a sleduj, aký predpoklad do otázky vkladá.</div>
+<p style="font-size:.9em;color:#cfe1d9">Ide o ukážku sugestívneho jazyka, nie o test tvojej pamäti. Formulácia otázky môže ovplyvniť odhad alebo neskoršie vybavovanie, no sama osebe nedokazuje, že vznikla falošná spomienka.</p>
+</div>
+<div class="memoryActivity">
+<h3>Rozložené opakovanie</h3>
+<p>Vyber deň, keď sa učíš. Vytvoríme jednoduchý plán opakovania D0, D1, D3, D7 a D14.</p>
+<label for="memoryStudyDate">Dátum učenia</label><input id="memoryStudyDate" type="date">
+<button type="button" class="primary" id="memoryScheduleBuild" style="margin-top:9px">Vytvoriť plán</button>
+<div id="memoryScheduleResult" class="memorySchedule" aria-live="polite"></div>
+<p style="font-size:.88em;color:#cfe1d9">Je to praktický východiskový rozpis, nie jediný vedecky správny interval. Rozostupy prispôsob cieľu a tomu, ako dobre si učivo vybavuješ.</p>
+</div>
+<div class="memoryActivity">
+<h3>Kartičky aktívneho vybavovania</h3>
+<p>Najprv si skús odpovedať v duchu. Potom otvor kartičku a porovnaj svoju odpoveď.</p>
+<div class="memoryFlash"><button type="button" data-flash="0">Čo je aktívne vybavovanie?</button><div class="memoryFlashAnswer">Pokúsiť sa vytiahnuť informáciu z pamäti bez toho, aby si ju najprv znovu čítala. Samotné vybavovanie môže posilniť neskoršiu dostupnosť poznatku.</div></div>
+<div class="memoryFlash"><button type="button" data-flash="1">Čo je interferencia?</button><div class="memoryFlashAnswer">Keď si informácie navzájom konkurujú. Staršie učenie môže sťažiť nové (proaktívna interferencia) a nové učenie môže sťažiť vybavenie staršieho (retroaktívna interferencia).</div></div>
+<div class="memoryFlash"><button type="button" data-flash="2">Prečo spomienka nie je videozáznam?</button><div class="memoryFlashAnswer">Vybavovanie je rekonštruktívne. Mozog skladá spomienku z dostupných stôp, znalostí a kontextu; niektoré detaily sa môžu zmeniť alebo doplniť.</div></div>
+</div>
+</div>
+<div class="memoryLearningNote"><strong>Vedecké a bezpečnostné upozornenie:</strong> tieto aktivity sú vzdelávacie ukážky, nie klinické vyšetrenie ani meranie inteligencie. Výsledok krátkej slovnej hry ovplyvňuje pozornosť, únava, jazyk a prostredie. Výskum falošných spomienok neznamená, že konkrétna spomienka hráča je nepravdivá. Pri osobných udalostiach sa vyhýbame navádzaniu a nátlakovému „obnovovaniu“ spomienok.</div>
+</section>
 
 <section id="motivationLab" class="motivationLab">
 <h2>Laboratórium motivácie, odmeny a návykov</h2>
@@ -1639,6 +1738,31 @@ $('motivationNext').addEventListener('click',()=>{if(step<topics[topic].steps.le
 root.querySelectorAll('[data-prediction]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.prediction;$('motivationPredictionFeedback').textContent=v==='below'?'Správne: 5 bodov je menej než očakávaných 8. V jednoduchom modeli ide o zápornú chybu predikcie odmeny. Neznamená to zlyhanie človeka – je to informácia, z ktorej sa možno učiť.':v==='same'?'V tomto príklade výsledok očakávaniu zodpovedá. Chyba predikcie je približne nulová; učenie však môže ovplyvniť aj ďalší kontext a informácie.':'V tomto príklade by bol výsledok vyšší než očakávanie. V jednoduchom modeli ide o kladnú chybu predikcie odmeny.'}));
 $('habitBuild').addEventListener('click',()=>{$('habitResult').textContent='Môj malý plán: '+$('habitCue').value+' → '+$('habitAction').value+'. Začni v najmenšej realistickej verzii. Ak jeden deň vynecháš, neznamená to koniec návyku – môžeš pokračovať pri ďalšom vhodnom spúšťači.'});
 draw();
+})();
+</script>
+
+
+<script>
+(function(){
+const root=document.getElementById('memoryLearningLab');if(!root)return;
+const topics={
+systems:{title:'Pamäťové systémy',html:'<p>Pamäť netvorí jediná „zásuvka“. Rôzne systémy udržiavajú informácie na odlišný čas a podporujú odlišné úlohy.</p><ul><li><strong>Senzorická pamäť:</strong> veľmi krátke zachytenie zmyslových stôp, napríklad doznievajúceho obrazu alebo zvuku.</li><li><strong>Pracovná pamäť:</strong> dočasne udržiava a spracúva informácie, ktoré práve používame – napríklad pri počítaní z hlavy.</li><li><strong>Dlhodobá pamäť:</strong> uchováva poznatky a skúsenosti od minút až po celý život.</li></ul><div class="memoryFact"><strong>Deklaratívna pamäť</strong> zahŕňa vedomé vybavovanie faktov a udalostí: sémantickú a epizodickú pamäť. <strong>Nedeklaratívna pamäť</strong> sa prejavuje napríklad zručnosťami, návykmi, primingom a niektorými formami podmieňovania.</div>'},
+cycle:{title:'Ako vzniká a mení sa spomienka',html:'<p><strong>Kódovanie:</strong> pozornosť a spracovanie premieňajú časť skúsenosti na pamäťovú stopu. <strong>Konsolidácia:</strong> stopa sa v čase stabilizuje a mení; zapájajú sa synaptické procesy aj širšie mozgové siete.</p><p><strong>Vybavovanie:</strong> hipokampus pomáha prepájať prvky epizodických spomienok a kortikálne siete uchovávajú rozsiahle znalosti. Pri vybavovaní spomienku rekonštruujeme, nie prehrávame ako video.</p><p><strong>Rekonsolidácia:</strong> za určitých podmienok sa vybavená a destabilizovaná stopa môže pri opätovnom ukladaní aktualizovať. Nie každé vybavenie automaticky mení každú spomienku.</p><div class="memoryFact">Pamäť je dynamická. Presnosť môže podporiť pozornosť, zmysluplné prepojenie, spánok a opakované vybavovanie s odstupom.</div>'},
+forgetting:{title:'Zabúdanie a interferencia',html:'<p>Zabúdanie nemusí znamenať, že informácia úplne zmizla. Niekedy sa k nej len nevieme dostať v danom kontexte.</p><ul><li><strong>Interferencia:</strong> podobné informácie si konkurujú. Proaktívna interferencia ide od staršieho k novému učivu; retroaktívna od nového k staršiemu.</li><li><strong>Zlyhanie vybavenia:</strong> správna nápoveda alebo kontext môže spomienku sprístupniť.</li><li><strong>Nedostatočné kódovanie:</strong> ak sme informácii nevenovali pozornosť alebo jej nerozumeli, nemusí sa vytvoriť pevná stopa.</li></ul><div class="memoryFact">Ebbinghausova krivka ukazuje historický vzorec rýchlejšieho počiatočného poklesu vybaviteľnosti. Jej tvar nie je univerzálny zákon pre každého človeka a každý typ učiva.</div>'},
+falseMemory:{title:'Falošné spomienky a sugestibilita',html:'<p>Spomienka môže obsahovať chyby aj bez úmyselného klamstva. Výskum opisuje viacero mechanizmov:</p><ul><li><strong>Zdrojová zámena:</strong> pamätáme si informáciu, ale pomýlime si, či pochádzala z vlastného zážitku, rozhovoru alebo predstavy.</li><li><strong>Dezinformácia po udalosti:</strong> neskoršia zavádzajúca informácia môže ovplyvniť neskoršie vybavovanie.</li><li><strong>Sugestívna otázka:</strong> formulácia môže podsúvať detail, ktorý v pôvodnom opise nebol.</li></ul><div class="memoryFact">Sebavedomie a presnosť nie sú to isté. Zároveň nemožno z tejto všeobecnej poznatkovosti vyvodzovať, že konkrétna osobná spomienka je falošná.</div>'},
+learning:{title:'Ako sa učiť efektívnejšie',html:'<p><strong>Aktívne vybavovanie:</strong> zavri materiál a skús si odpoveď vybaviť. Potom si ju skontroluj a oprav chyby.</p><p><strong>Rozložené opakovanie:</strong> vráť sa k učivu v niekoľkých časových odstupoch namiesto jedného dlhého maratónu.</p><p><strong>Prekladanie tém:</strong> striedaj príbuzné typy úloh, aby si sa učila rozlišovať, kedy použiť ktorý princíp. Pri úplne novom učive však môže pomôcť najprv krátke sústredené precvičenie.</p><div class="memoryFact">Užitočný cyklus: vybav si → skontroluj → vysvetli vlastnými slovami → zopakuj neskôr. Spätná väzba je dôležitá, aby sa chyba nezafixovala.</div>'}
+};
+function showTopic(key){const t=topics[key];if(!t)return;root.querySelector('#memoryTopicPanel').innerHTML='<h3>'+t.title+'</h3>'+t.html;root.querySelectorAll('[data-memory]').forEach(b=>{const active=b.dataset.memory===key;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});}
+root.querySelector('.memoryTabs').addEventListener('click',e=>{const b=e.target.closest('[data-memory]');if(b)showTopic(b.dataset.memory);});
+let wordTimer=null;const words=['kompas','jablko','most','sviečka','rieka','kľúč','oblak'];const display=root.querySelector('#memoryWordDisplay'),answer=root.querySelector('#memoryWordAnswer'),status=root.querySelector('#memoryWordStatus'),check=root.querySelector('#memoryWordCheck');
+function resetWords(){if(wordTimer)clearTimeout(wordTimer);wordTimer=null;display.textContent='Keď budeš pripravená, spusti pokus.';answer.value='';answer.disabled=true;check.disabled=true;status.textContent='';}
+root.querySelector('#memoryWordStart').addEventListener('click',()=>{resetWords();display.textContent=words.join(' · ');root.querySelector('#memoryWordStart').disabled=true;wordTimer=setTimeout(()=>{display.textContent='Slová sú skryté. Skús si ich vybaviť.';answer.disabled=false;check.disabled=false;answer.focus();root.querySelector('#memoryWordStart').disabled=false;},7000);});
+root.querySelector('#memoryWordReset').addEventListener('click',resetWords);
+check.addEventListener('click',()=>{const norm=s=>s.toLocaleLowerCase('sk').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();const entered=answer.value.split(/[\n,;]+/).map(norm).filter(Boolean);const unique=[...new Set(entered)];const found=words.filter(w=>unique.includes(norm(w)));const missing=words.filter(w=>!unique.includes(norm(w)));status.textContent='Rozpoznané slová: '+found.length+' zo 7. '+(found.length?'Podarilo sa vybaviť: '+found.join(', ')+'. ':'')+(missing.length?'Ešte chýbali: '+missing.join(', ')+'.':'Všetky slová si vybavila!');});
+root.querySelectorAll('[data-leading]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#memoryLeadingFeedback').textContent=b.dataset.leading==='neutral'?'Táto otázka sa pýta na rýchlosť bez toho, aby sama pridávala silnejší opis nárazu. Stále však môže ovplyvniť odhad, pretože žiada číslo, ktoré v opise nebolo uvedené.':'Slovo „prudko“ vkladá do otázky dodatočný predpoklad o sile nárazu. Takáto formulácia môže posunúť odhad, hoci pôvodný opis silu nárazu neurčil.';}));
+root.querySelectorAll('[data-flash]').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+const dateInput=root.querySelector('#memoryStudyDate');dateInput.value=new Date().toISOString().slice(0,10);
+root.querySelector('#memoryScheduleBuild').addEventListener('click',()=>{if(!dateInput.value){root.querySelector('#memoryScheduleResult').textContent='Najprv vyber dátum.';return;}const base=new Date(dateInput.value+'T12:00:00');const offsets=[0,1,3,7,14];root.querySelector('#memoryScheduleResult').innerHTML=offsets.map((d,i)=>{const x=new Date(base);x.setDate(x.getDate()+d);return '<span><strong>D'+d+'</strong><br>'+x.toLocaleDateString('sk-SK')+'</span>';}).join('');});
 })();
 </script>
 
