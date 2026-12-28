@@ -249,6 +249,33 @@
 .sleepNote{font-size:.9em;line-height:1.65;color:#cbd6ed;margin:14px 0 0}
 @media(max-width:680px){.sleepGrid{grid-template-columns:1fr}.sleepControls button{padding:9px 7px;font-size:.9rem}.sleepGraph text{font-size:10px}}
 
+
+/* Stress laboratory */
+.stressLab{margin:28px 0;padding:22px;border:1px solid #536b8e;border-radius:18px;background:linear-gradient(145deg,#17263e,#101b2d);color:#eef4ff}
+.stressLab .intro{color:#cbd7eb;line-height:1.65}
+.stressGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;margin-top:16px}
+.stressPanel{background:#1d304c;border:1px solid #435b7e;border-radius:14px;padding:15px;min-width:0}
+.stressTabs,.stressActions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stressLab button{min-height:44px;border:1px solid #7189ad;border-radius:10px;padding:9px 13px;background:#263f61;color:#f5f8ff;font:inherit;cursor:pointer;touch-action:manipulation}
+.stressLab button.active{background:#d7b96f;color:#172238;border-color:#f0d998;font-weight:700}
+.stressLab button:disabled{opacity:.45}
+.stressLab button:focus-visible,.stressLab input:focus-visible{outline:3px solid #f0d998;outline-offset:2px}
+.stressDiagram{width:100%;height:auto;display:block;background:#13243a;border-radius:12px}
+.stressDiagram text{font-family:system-ui,sans-serif;fill:#edf3ff;font-size:12px}
+.stressCopy{line-height:1.65;color:#e3ebf8;min-height:92px}
+.stressStep{font-weight:700;color:#f0d998}
+.stressTrack{height:12px;border-radius:20px;background:#344966;overflow:hidden;margin:12px 0}
+.stressTrack span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ea8db,#e7c77f);transition:width .25s}
+.stressScale{display:flex;justify-content:space-between;color:#c6d3e8;font-size:.82rem}
+.stressNote{font-size:.9em;line-height:1.65;color:#cbd6ed;margin-top:15px}
+.stressBreath{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.stressBreath strong{font-size:1.1rem;color:#f0d998}
+.stressLab input{min-height:44px;accent-color:#e7c77f}
+.stressTimeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.stressTimeline div{background:#243a58;border-radius:10px;padding:10px;text-align:center;font-size:.88rem}
+.stressTimeline b{display:block;color:#f0d998;margin-bottom:4px}
+@media(max-width:680px){.stressGrid{grid-template-columns:1fr}.stressLab{padding:14px}.stressTimeline{grid-template-columns:repeat(2,1fr)}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -658,6 +685,88 @@
 <div class="sleepStage" id="sleepClockResult" aria-live="polite">Vyber čas a pozri si orientačné časové okno po 7 až 9 hodinách. Nejde o predpoveď presných spánkových cyklov.</div>
 </div>
 <p class="sleepNote"><strong>Vedecké upozornenie:</strong> hypnogram je ilustračný, nie záznam EEG ani predpoveď konkrétnej noci. Cykly nemajú u každého presne 90 minút. REM spánok nie je jediný čas snívania a sny sa môžu objaviť aj v NREM. Spánok podporuje konsolidáciu viacerých druhov pamäti, ale nefunguje ako jednoduché prehrávanie všetkého, čo sme sa cez deň naučili.</p>
+</section>
+
+
+<section id="stressLab" class="stressLab">
+<h2>Laboratórium stresu, strachu a autonómnej nervovej sústavy</h2>
+<p class="intro">Čo sa deje v tele, keď mozog vyhodnotí situáciu ako náročnú alebo ohrozujúcu? Preskúmaj rýchlu nervovú odpoveď, pomalšiu hormonálnu os HPA, obranné reakcie a mechanizmy zotavenia.</p>
+<div class="stressTabs" role="group" aria-label="Témy stresového laboratória">
+<button type="button" class="active" data-stress-topic="fast">Rýchla autonómna dráha</button>
+<button type="button" data-stress-topic="hpa">HPA os a kortizol</button>
+<button type="button" data-stress-topic="rest">Parasympatická regulácia</button>
+<button type="button" data-stress-topic="defense">Obranné reakcie</button>
+</div>
+<div class="stressGrid">
+<div class="stressPanel">
+<svg class="stressDiagram" viewBox="0 0 520 340" role="img" aria-label="Zjednodušená schéma mozgu, autonómnych dráh, srdca, pľúc a nadobličiek">
+<defs><marker id="stressArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#e7c77f"/></marker></defs>
+<path d="M188 50 C145 18 91 45 93 91 C49 106 68 166 111 171 C125 208 190 204 205 171 C247 165 255 110 218 91 C226 69 210 51 188 50Z" fill="#9babc7" stroke="#e0e8f5" stroke-width="2"/>
+<path d="M146 54 Q124 85 149 108 Q123 132 153 161 M185 47 Q164 78 190 99 Q164 128 191 171" fill="none" stroke="#526987" stroke-width="4"/>
+<ellipse cx="161" cy="127" rx="17" ry="11" fill="#e7c77f"/><text x="130" y="225">Hypotalamus</text>
+<path d="M161 139 L161 254" stroke="#e7c77f" stroke-width="3" marker-end="url(#stressArrow)"/>
+<ellipse cx="161" cy="264" rx="24" ry="11" fill="#bd8ca7"/><text x="123" y="292">Hypofýza</text>
+<path d="M185 264 Q274 276 332 245" fill="none" stroke="#e7c77f" stroke-width="3" marker-end="url(#stressArrow)"/>
+<path d="M319 234 Q341 217 361 234 L352 255 Q339 263 326 253Z" fill="#d9a65f" stroke="#fff0d0" stroke-width="2"/>
+<text x="292" y="284">Nadoblička</text>
+<path d="M205 118 Q286 100 339 120" stroke="#d98583" stroke-width="3" fill="none" marker-end="url(#stressArrow)"/>
+<path d="M344 99 C321 76 289 99 301 124 C311 144 344 160 344 160 C344 160 378 140 387 119 C398 92 365 76 344 99Z" fill="#c56f78" stroke="#f4c5c8" stroke-width="2"/>
+<text x="321" y="181">Srdce</text>
+<path d="M402 83 Q380 105 400 139 Q425 152 440 128 Q455 105 434 83Z" fill="#779dbb" stroke="#d9e8f7" stroke-width="2"/>
+<path d="M440 83 Q461 105 441 139 Q416 152 402 128" fill="none" stroke="#d9e8f7" stroke-width="2"/>
+<text x="394" y="170">Pľúca</text>
+<path d="M357 159 Q385 204 430 206 L430 231" stroke="#78b8a6" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+<text x="383" y="250">Vagus</text>
+<text x="18" y="24" fill="#e7c77f">Zjednodušená mapa pre učenie</text>
+<path d="M185 118 Q240 65 300 67" stroke="#d98583" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<text x="274" y="52">Nervové a hormonálne signály</text>
+</svg>
+<p class="stressNote">Schéma je orientačná. Nezobrazuje všetky nervové jadrá, spojenia ani orgány, ktoré sa na stresovej odpovedi podieľajú.</p>
+</div>
+<div class="stressPanel">
+<h3 id="stressTitle">Rýchla autonómna dráha</h3>
+<p id="stressDescription" class="stressCopy" aria-live="polite"></p>
+<div class="stressStep" id="stressStep"></div>
+<div class="stressTrack"><span id="stressProgress"></span></div>
+<div class="stressActions">
+<button type="button" id="stressPrev" disabled>← Predchádzajúci</button>
+<button type="button" id="stressNext">Ďalší krok →</button>
+</div>
+<p><strong>Príklad zo života:</strong> <span id="stressExample"></span></p>
+</div>
+</div>
+<div class="stressPanel" style="margin-top:16px">
+<h3>Rýchla nervová a pomalšia hormonálna odpoveď</h3>
+<p class="stressCopy">Posuvníkom si prezri schematický priebeh. Autonómna odpoveď môže nastúpiť veľmi rýchlo; hormonálna os HPA sa rozvíja pomalšie a jej účinky môžu pretrvávať dlhšie.</p>
+<label for="stressTime">Modelový čas od zachytenia hrozby: <strong id="stressTimeLabel">0</strong></label>
+<input id="stressTime" type="range" min="0" max="4" step="1" value="0" style="width:100%">
+<div class="stressTimeline">
+<div><b>Začiatok</b><span id="stressFast">Zachytenie podnetu</span></div>
+<div><b>Rýchla dráha</b><span id="stressAuto">Autonómna aktivácia</span></div>
+<div><b>HPA os</b><span id="stressHpa">Hormonálna odpoveď sa rozbieha</span></div>
+<div><b>Zotavenie</b><span id="stressRecover">Regulácia podľa kontextu</span></div>
+</div>
+<p class="stressNote">Časová os je kvalitatívna ilustrácia, nie presná fyziologická časová mierka. Skutočný priebeh závisí od situácie, človeka a opakovania stresora.</p>
+</div>
+<div class="stressGrid">
+<div class="stressPanel">
+<h3>Krátka dychová ukážka</h3>
+<p class="stressCopy">Ak ti to je príjemné, skús päť pokojnych cyklov: nádych približne 4 sekundy a výdych približne 6 sekúnd. Dýchaj prirodzene, bez zadržiavania dychu a bez nútenia.</p>
+<div class="stressBreath"><strong id="stressBreathCue" aria-live="polite">Pripravené</strong><span id="stressBreathCount">0 / 5 cyklov</span></div>
+<div class="stressActions"><button type="button" id="stressBreathStart">Spustiť ukážku</button><button type="button" id="stressBreathStop" disabled>Zastaviť</button></div>
+<p class="stressNote">Ak sa objaví závrat, nepohoda alebo pocit nedostatku vzduchu, zastav a vráť sa k svojmu prirodzenému dýchaniu. Toto cvičenie nie je liečba a nemusí vyhovovať každému.</p>
+</div>
+<div class="stressPanel">
+<h3>Čo si zapamätať</h3>
+<ul>
+<li>Sympatikus pomáha pripraviť telo na aktivitu; dreň nadobličiek uvoľňuje adrenalín a noradrenalín.</li>
+<li>Pri osi HPA hypotalamus uvoľňuje CRH, hypofýza ACTH a kôra nadobličiek kortizol.</li>
+<li>Parasympatické okruhy sa podieľajú na trávení, regenerácii a regulácii srdcovej činnosti.</li>
+<li>„Boj, útek alebo zamrznutie“ sú možné obranné vzorce, nie vedomé rozhodnutie ani univerzálna reakcia.</li>
+</ul>
+</div>
+</div>
+<p class="stressNote"><strong>Vedecké a bezpečnostné upozornenie:</strong> sympatikus a parasympatikus nie sú dva jednoduché vypínače; ich aktivita sa môže meniť súčasne a rozdielne v jednotlivých orgánoch. Táto učebná ukážka neurčuje zdravotný stav a nenahrádza odbornú pomoc. Pri dlhodobých alebo závažných ťažkostiach je vhodné obrátiť sa na kvalifikovaného odborníka.</p>
 </section>
 
 <div id="glossary" class="glossary">
@@ -1276,6 +1385,44 @@ const [h,m]=v.split(':').map(Number),start=h*60+m;
 const fmt=n=>{n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
 $('sleepClockResult').textContent='Ak zaspíš približne o '+fmt(start)+', orientačné okno 7 až 9 hodín neskôr je '+fmt(start+420)+' až '+fmt(start+540)+'. Ide iba o jednoduchý časový výpočet; nezohľadňuje čas potrebný na zaspávanie, individuálnu potrebu spánku ani kvalitu spánku.';
 });
+draw();
+})();
+</script>
+
+
+<script>
+(function(){
+const root=document.getElementById('stressLab');if(!root)return;
+const $=id=>document.getElementById(id);
+const topics={
+fast:{title:'Rýchla autonómna dráha',desc:'Keď mozog vyhodnotí podnet ako naliehavý, autonómne okruhy môžu rýchlo zmeniť činnosť srdca, dýchania, ciev a trávenia. Sympatické nervy a dreň nadobličiek sa podieľajú na mobilizácii organizmu.',example:'Pred dôležitým vystúpením cítiš rýchlejší tep, suchšie ústa a zvýšenú bdelosť.',steps:['Zmyslový podnet a jeho kontext vstupujú do rozsiahlych mozgových sietí.','Hypotalamus a mozgový kmeň koordinujú autonómne výstupy.','Sympatické nervové dráhy ovplyvnia orgány; dreň nadobličiek môže uvoľniť adrenalín a noradrenalín do krvi.','Tep, prietok krvi, dýchanie a dostupnosť energie sa prispôsobujú aktuálnej potrebe.']},
+hpa:{title:'HPA os a kortizol',desc:'Os hypotalamus – hypofýza – nadobličky je hormonálny systém, ktorý pomáha koordinovať reakciu na stres. Je pomalší než okamžitý nervový signál a funguje v spätnej väzbe.',example:'Pri dlhšej záťaži sa hormonálna regulácia môže udržiavať dlhšie než prvotné zľaknutie.',steps:['Hypotalamus uvoľní kortikoliberín (CRH).','CRH stimuluje predný lalok hypofýzy k uvoľneniu ACTH.','ACTH krvou pôsobí na kôru nadobličiek, ktorá uvoľňuje kortizol.','Kortizol ovplyvňuje metabolizmus a ďalšie systémy; spätnou väzbou pomáha regulovať os.']},
+rest:{title:'Parasympatická regulácia a zotavenie',desc:'Parasympatické dráhy sa podieľajú na regulácii srdca, trávenia a ďalších funkcií. Blúdivý nerv (nervus vagus) je významnou súčasťou parasympatickej regulácie, no zotavenie zahŕňa aj mozgové, hormonálne a sociálne procesy.',example:'Po skončení náročného rozhovoru si sadneš, pokojne dýchaš a postupne sa vraciaš k bežnej činnosti.',steps:['Mozog priebežne vyhodnocuje, či hrozba pominula a aký je aktuálny kontext.','Parasympatické okruhy môžu podporiť zníženie srdcovej frekvencie a tráviace funkcie.','Autonómna regulácia sa prispôsobuje orgánu a situácii; nejde o okamžité prepnutie.','Zotavenie ovplyvňuje aj spánok, bezpečie, pohyb, zdravie a opakovaná záťaž.']},
+defense:{title:'Boj, útek a zamrznutie',desc:'Obranné reakcie sú automatické vzorce, ktoré môžu meniť pozornosť, pohyb, svalové napätie a autonómnu aktivitu. Nie každý človek reaguje rovnako a reakcia nemusí byť vedomou voľbou.',example:'Pri nečakanom hlasnom zvuku sa môžeš strhnúť, stuhnúť alebo sa vzdialiť od zdroja.',steps:['Orientácia: pozornosť sa presunie na nečakaný alebo významný podnet.','Vyhodnotenie: mozgové siete spracúvajú hrozbu, kontext a dostupné možnosti.','Obranný vzorec: môže sa objaviť mobilizácia, únik, znehybnenie alebo ich kombinácia.','Regulácia: reakcia sa mení podľa toho, či nebezpečenstvo trvá, a podľa dostupnej podpory a možností.']}
+};
+let topic='fast',step=0,breathTimer=null,breathPhase=0,breathCycle=0,phaseRemaining=0;
+function draw(){
+const t=topics[topic];$('stressTitle').textContent=t.title;$('stressDescription').textContent=t.desc;
+$('stressStep').textContent='Krok '+(step+1)+' / '+t.steps.length+' — '+t.steps[step];
+$('stressExample').textContent=t.example;$('stressPrev').disabled=step===0;$('stressNext').disabled=step===t.steps.length-1;
+$('stressProgress').style.width=((step+1)/t.steps.length*100)+'%';
+root.querySelectorAll('[data-stress-topic]').forEach(b=>b.classList.toggle('active',b.dataset.stressTopic===topic));
+}
+root.querySelectorAll('[data-stress-topic]').forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.stressTopic;step=0;draw()}));
+$('stressPrev').addEventListener('click',()=>{if(step>0){step--;draw()}});
+$('stressNext').addEventListener('click',()=>{if(step<topics[topic].steps.length-1){step++;draw()}});
+const timeline=[
+['Zachytenie podnetu','Ešte bez výraznej zmeny','HPA os sa aktivuje podľa kontextu','Vyhodnocovanie pokračuje'],
+['Orientácia a vyhodnotenie','Autonómna odpoveď môže rýchlo nastupovať','CRH a ACTH spúšťajú hormonálnu kaskádu','Situácia sa priebežne prehodnocuje'],
+['Vrchol reakcie sa líši','Tep a bdelosť môžu byť zvýšené','Kortizol sa dostáva do obehu','Regulácia závisí od toho, či stresor trvá'],
+['Podnet môže pominúť','Autonómna aktivácia sa môže meniť','Hormonálne účinky môžu pretrvávať','Prebieha postupné zotavovanie'],
+['Bežný kontext','Aktivita sa približuje potrebám situácie','Spätná väzba pomáha tlmiť os HPA','Zotavenie môže pokračovať']
+];
+$('stressTime').addEventListener('input',e=>{const i=Number(e.target.value),v=timeline[i];$('stressTimeLabel').textContent=['0','1','2','3','4'][i]+' · modelová fáza';$('stressFast').textContent=v[0];$('stressAuto').textContent=v[1];$('stressHpa').textContent=v[2];$('stressRecover').textContent=v[3]});
+function breathDisplay(){const cue=breathPhase===0?'Nádych – jemne a prirodzene':'Výdych – pomaly a bez tlačenia';$('stressBreathCue').textContent=cue+' · '+phaseRemaining+' s';$('stressBreathCount').textContent=breathCycle+' / 5 cyklov'}
+function stopBreath(){if(breathTimer){clearInterval(breathTimer);breathTimer=null} $('stressBreathStart').disabled=false;$('stressBreathStop').disabled=true;$('stressBreathCue').textContent='Ukážka zastavená – dýchaj prirodzene';}
+$('stressBreathStart').addEventListener('click',()=>{if(breathTimer)return;breathCycle=0;breathPhase=0;phaseRemaining=4;$('stressBreathStart').disabled=true;$('stressBreathStop').disabled=false;breathDisplay();breathTimer=setInterval(()=>{phaseRemaining--;if(phaseRemaining<=0){if(breathPhase===0){breathPhase=1;phaseRemaining=6}else{breathCycle++;if(breathCycle>=5){stopBreath();$('stressBreathCue').textContent='Hotovo – vráť sa k prirodzenému dýchaniu';$('stressBreathCount').textContent='5 / 5 cyklov';return}breathPhase=0;phaseRemaining=4}}breathDisplay()},1000)});
+$('stressBreathStop').addEventListener('click',stopBreath);
 draw();
 })();
 </script>
