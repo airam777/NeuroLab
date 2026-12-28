@@ -509,6 +509,21 @@
 .assessNote{font-size:11px;color:#9eb0c8;line-height:1.5}
 @media(min-width:650px){.assessChoices{grid-template-columns:1fr 1fr}}
 
+
+/* Praktické prípadové štúdie */
+.caseLab{margin:18px 0;padding:16px;border:1px solid #29445d;border-radius:16px;background:#0d1d2c}
+.caseLab h2{margin-top:0}.caseTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.caseTabs button{border:1px solid #36536d;background:#142b40;color:#e5eff9;border-radius:10px;padding:11px 9px;min-height:48px;text-align:left}
+.caseTabs button.active{border-color:#57c7bb;background:#17443f}
+.caseScene{padding:14px;border-radius:12px;background:#122a3d;line-height:1.6}
+.caseScene h3{margin:0 0 8px}.caseQuestion{font-weight:650;margin:14px 0 8px}
+.caseOptions{display:grid;gap:8px}.caseOptions button{border:1px solid #36536d;background:#142b40;color:#e5eff9;border-radius:10px;padding:12px;text-align:left;line-height:1.45;min-height:48px}
+.caseOptions button:disabled{opacity:.82}.caseOptions button.chosen{border-color:#57c7bb;background:#17443f}
+.caseReveal{margin-top:12px;padding:13px;border-radius:11px;background:#173344;line-height:1.6}
+.caseActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.caseActions button{border:0;border-radius:10px;padding:11px 14px;min-height:42px;background:#176d69;color:white}
+.caseActions button:disabled{opacity:.45}.caseCounter{font-size:12px;color:#9db2c9;margin:8px 0}
+@media(max-width:420px){.caseTabs{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -2485,6 +2500,38 @@ next.addEventListener('click',()=>{if(!checked)return;if(index===bank[level].len
 function restart(){index=0;score=0;answers=[];render();}
 document.getElementById('assessRestart').addEventListener('click',restart);
 root.querySelectorAll('[data-assess-level]').forEach(b=>b.addEventListener('click',()=>{level=b.dataset.assessLevel;root.querySelectorAll('[data-assess-level]').forEach(x=>x.classList.toggle('active',x===b));restart();}));
+render();
+})();
+</script>
+
+<script>
+(function(){
+const root=document.getElementById('caseStudyLab');if(!root)return;
+const cases={
+message:{title:'Správa bez odpovede',scene:'Pošleš blízkej osobe otázku. Správa je prečítaná, no niekoľko hodín neprichádza odpoveď. Zatiaľ nevieš, čo sa deje.',question:'Čo je najrozumnejší ďalší krok?',options:[
+{t:'Vyhodnotiť ticho ako dôkaz, že sa osoba hnevá.',h:'Unáhlený záver',e:'Ticho je pozorovateľný fakt, hnev je zatiaľ interpretácia. Mozog prirodzene dopĺňa neúplné informácie, no môže sa mýliť. Pomáha vytvoriť viac hypotéz: zaneprázdnenosť, únava, zabudnutie alebo potreba času.'},
+{t:'Zvážiť viac vysvetlení a prípadne sa neskôr pokojne opýtať.',h:'Fakty verzus interpretácie',e:'Toto je najvyváženejšia voľba. Oddeľuješ to, čo vieš, od toho, čo si domýšľaš, a ponechávaš priestor na overenie bez obviňovania.'},
+{t:'Poslať sériu správ, aby bolo jasné, že odpoveď očakávaš.',h:'Impulzívna reakcia',e:'Opakované správy môžu zvýšiť napätie a nemusia priniesť viac informácií. Ak je odpoveď dôležitá, často pomôže jedna jasná a rešpektujúca otázka.'}],best:1,concept:'Atribučné skreslenia a interpretácia nejednoznačných sociálnych signálov.'},
+group:{title:'Tlak skupiny',scene:'Na stretnutí všetci súhlasia s návrhom. Ty máš pochybnosti, ale nikto ich nahlas nevyslovuje. Nevieš, či ostatní naozaj súhlasia alebo sa iba prispôsobujú.',question:'Ako môžeš podporiť kvalitnejšie rozhodnutie?',options:[
+{t:'Pridať sa k väčšine, pretože skupina sa určite vyzná.',h:'Slepé nasledovanie',e:'Počet súhlasných hlasov sám osebe nepotvrdzuje správnosť. Môže ísť o informačný vplyv, ale aj o snahu zapadnúť.'},
+{t:'Pokojne pomenovať konkrétnu obavu a navrhnúť, aby každý najprv uviedol názor samostatne.',h:'Nezávislé uvažovanie',e:'Toto podporuje priestor pre odlišné informácie a znižuje tlak okamžite sa pridať k väčšine. Samostatné odpovede pred diskusiou môžu obmedziť vzájomné ovplyvňovanie.'},
+{t:'Obviniť skupinu, že nikto nemyslí samostatne.',h:'Konfrontácia bez dôkazov',e:'Takéto obvinenie môže vyvolať obranu a neukáže, prečo ľudia súhlasia. Lepšie je položiť vecnú otázku a vyžiadať si dôvody.'}],best:1,concept:'Normatívny a informačný sociálny vplyv; skupinové rozhodovanie.'},
+stress:{title:'Stres a vybavovanie',scene:'Pred dôležitou prezentáciou cítiš napätie. Počas nej si nevieš spomenúť na časť informácií, ktoré si doma vedel/a. Po skončení sa ti vybavia ľahšie.',question:'Ktoré vysvetlenie je najprimeranejšie?',options:[
+{t:'Dokazuje to, že si sa učil/a nedostatočne.',h:'Príliš silný záver',e:'Jedna stresová situácia neumožňuje posúdiť kvalitu prípravy ani schopnosti. Výkon pri vybavovaní ovplyvňuje viac faktorov.'},
+{t:'Stres a tlak situácie mohli dočasne sťažiť pozornosť alebo vybavovanie.',h:'Kontext ovplyvňuje výkon',e:'Stres môže podľa intenzity, trvania a človeka ovplyvniť pozornosť, pracovnú pamäť a vybavovanie. Nie je to však univerzálny účinok a neznamená automaticky poruchu pamäti.'},
+{t:'Pamäť funguje iba vtedy, keď človek necíti žiadne emócie.',h:'Nepravdivé zovšeobecnenie',e:'Emócie a pamäť sa navzájom ovplyvňujú. Mierna aktivácia môže niekedy výkon podporiť, silný alebo dlhodobý stres ho môže v určitých podmienkach zhoršiť.'}],best:1,concept:'Stresová reakcia, pozornosť, pracovná pamäť a vybavovanie.'},
+boundary:{title:'Hranice a presviedčanie',scene:'Niekto ťa opakovane žiada o láskavosť. Povie, že ak odmietneš, sklamal/a si ho. Ty pomôcť nechceš alebo nemôžeš.',question:'Ktorá odpoveď najlepšie spája jasnosť a rešpekt?',options:[
+{t:'Súhlasiť, aby si sa vyhol/vyhla pocitu viny.',h:'Rozhodnutie pod tlakom',e:'Súhlas zo strachu pred vinou nemusí vyjadrovať tvoju skutočnú vôľu. Zdravá dohoda má ponechať priestor aj na odmietnutie.'},
+{t:'Povedať jasné nie, stručne vysvetliť hranicu a neútočiť na druhého.',h:'Asertívna hranica',e:'Jasná a pokojná veta rešpektuje obe strany. Nemusíš dokazovať, že tvoje odmietnutie je dostatočne oprávnené. Ak druhý človek hranicu nerešpektuje, môže byť potrebné ju zopakovať alebo ukončiť rozhovor.'},
+{t:'Vrátiť tlak a vyvolať v druhom rovnaký pocit viny.',h:'Odplata namiesto dohody',e:'Zrkadlenie nátlaku môže konflikt vyostriť. Cieľom asertivity nie je vyhrať mocenskú hru, ale zrozumiteľne komunikovať vlastné rozhodnutie.'}],best:1,concept:'Asertivita, hranice, autonómia a etika sociálneho vplyvu.'}
+};
+const ids=Object.keys(cases);let current='message',answered=false;
+const scene=document.getElementById('caseScene'),question=document.getElementById('caseQuestion'),options=document.getElementById('caseOptions'),reveal=document.getElementById('caseReveal'),next=document.getElementById('caseNext'),counter=document.getElementById('caseCounter');
+function render(){const item=cases[current],n=ids.indexOf(current);answered=false;counter.textContent='Prípad '+(n+1)+' zo '+ids.length;scene.innerHTML='<h3>'+item.title+'</h3><p>'+item.scene+'</p>';question.textContent=item.question;options.innerHTML=item.options.map((o,i)=>'<button type="button" data-case-answer="'+i+'">'+String.fromCharCode(65+i)+'. '+o.t+'</button>').join('');options.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.caseAnswer))));reveal.hidden=true;reveal.textContent='';next.disabled=true;next.textContent=n===ids.length-1?'Dokončiť →':'Ďalší prípad →';}
+function choose(i){if(answered)return;answered=true;const item=cases[current],chosen=item.options[i];options.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===i)b.classList.add('chosen');});reveal.hidden=false;reveal.innerHTML='<strong>'+(i===item.best?'Veľmi dobrá voľba.':'Pozrime sa na dôsledky tejto možnosti.')+'</strong><p><b>'+chosen.h+':</b> '+chosen.e+'</p><p><b>Odborné prepojenie:</b> '+item.concept+'</p><p><b>Otázka na zamyslenie:</b> Aká ďalšia informácia by ti pomohla rozhodnúť sa ešte presnejšie?</p>';next.disabled=false;}
+root.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.case;root.querySelectorAll('[data-case]').forEach(x=>x.classList.toggle('active',x===b));render();}));
+next.addEventListener('click',()=>{const n=ids.indexOf(current);current=ids[(n+1)%ids.length];root.querySelectorAll('[data-case]').forEach(x=>x.classList.toggle('active',x.dataset.case===current));render();});
+document.getElementById('caseReset').addEventListener('click',render);
 render();
 })();
 </script>
