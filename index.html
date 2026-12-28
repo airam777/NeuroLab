@@ -158,6 +158,34 @@
 .pathwayControls button{flex:1}
 .pathwayNote{padding:13px;border-radius:12px;background:rgba(120,170,170,.1);line-height:1.55;font-size:.92em;margin-top:13px}
 @media(max-width:600px){.pathwayLab{padding:14px}.pathwayCard{padding:12px}.pathwayTabs button{flex:1 1 40%}.pathwayControls button{padding:9px 7px;font-size:.9rem}}
+
+/* v30 — receptorové laboratórium */
+.receptorLab{margin:22px auto;padding:clamp(14px,3vw,24px);max-width:1100px;background:linear-gradient(145deg,rgba(20,54,67,.94),rgba(28,37,55,.96));border:1px solid rgba(126,190,190,.28);border-radius:18px;color:#edf6f5}
+.receptorLab h2{margin-top:0}.receptorLab .intro{line-height:1.6;color:#c5d9d8}
+.receptorTabs,.receptorTypes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.receptorLab button{min-height:44px;padding:10px 13px;border:1px solid #648b91;border-radius:11px;background:#233e4a;color:#f3fbfa;font:inherit;cursor:pointer;touch-action:manipulation}
+.receptorLab button.active{background:#b18b4e;border-color:#e4c47d;color:#17252b;font-weight:700}
+.receptorLab button:focus-visible{outline:3px solid #f3d58b;outline-offset:2px}
+.receptorGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:stretch}
+.receptorVisual,.receptorInfo{background:rgba(5,18,28,.32);border:1px solid rgba(160,199,196,.2);border-radius:14px;padding:13px}
+.receptorVisual svg{width:100%;height:auto;display:block;min-height:210px}
+.receptorVisual .ligand{fill:#e9b65e;stroke:#fff0c8;stroke-width:2}
+.receptorVisual .receptorShape{fill:#5fa7a4;stroke:#c8f1e7;stroke-width:3}
+.receptorVisual .blocked{fill:#d67b72;stroke:#ffd3c8}
+.receptorVisual .signal{stroke:#f0c46d;stroke-width:5;stroke-linecap:round;stroke-dasharray:7 7;opacity:0}
+.receptorVisual .channel{fill:#253d54;stroke:#91c5d0;stroke-width:3}
+.receptorVisual.is-active .signal{opacity:1}
+.receptorVisual.is-blocked .receptorShape{fill:#d67b72}
+.receptorVisual.is-allosteric .receptorShape{fill:#9d8bc8}
+.receptorCaption{font-size:.86em;color:#b8d0d0;margin:6px 2px 0}
+.receptorInfo h3{margin:3px 0 8px;color:#f0d18b}
+.receptorInfo p{line-height:1.62}
+.receptorMeta{font-size:.9em;color:#c4d9d7;border-top:1px solid #45616a;padding-top:10px;margin-top:12px}
+.receptorStep{padding:13px;border-left:3px solid #d5ad61;background:rgba(213,173,97,.1);border-radius:8px;margin-top:12px;line-height:1.6}
+.receptorControls{display:flex;gap:9px;margin-top:12px}.receptorControls button{flex:1}
+.receptorNote{font-size:.9em;line-height:1.6;color:#c5d7d6;margin:14px 0 0}
+@media(max-width:680px){.receptorGrid{grid-template-columns:1fr}.receptorVisual svg{min-height:170px}.receptorControls button{padding:9px 7px;font-size:.9rem}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -419,6 +447,56 @@
 </div>
 <p class="pathwayNote"><strong>Vedecké upozornenie:</strong> schémy sú zjednodušené učebné mapy, nie doslovné jednosmerné káble. Skutočné nervové siete majú spätné spojenia, paralelné dráhy a individuálne rozdiely. Niektoré hlboké oblasti nemusia byť v použitej 3D povrchovej atlasovej vizualizácii samostatne viditeľné.</p>
 </section>
+
+<section id="receptorLab" class="receptorLab">
+<h2>Laboratórium receptorov a synaptických mechanizmov</h2>
+<p class="intro">Preskúmaj, čo sa deje, keď sa chemický posol stretne s receptorom. Prepínaj typy látok a sleduj, či receptor aktivujú, blokujú alebo menia jeho citlivosť.</p>
+<div class="receptorTabs" role="group" aria-label="Mechanizmus pôsobenia látky">
+<button type="button" data-receptor="agonist" class="active">Agonista</button>
+<button type="button" data-receptor="partial">Čiastočný agonista</button>
+<button type="button" data-receptor="antagonist">Antagonista</button>
+<button type="button" data-receptor="inverse">Inverzný agonista</button>
+<button type="button" data-receptor="allosteric">Alosterický modulátor</button>
+</div>
+<div class="receptorTypes" role="group" aria-label="Typ receptoru">
+<button type="button" data-rtype="ion" class="active">Ionotropný · iónový kanál</button>
+<button type="button" data-rtype="meta">Metabotropný · GPCR</button>
+</div>
+<div class="receptorGrid">
+<div class="receptorVisual" id="receptorVisual">
+<svg viewBox="0 0 520 300" role="img" aria-label="Schéma neurotransmitera, receptoru a bunkovej membrány">
+<rect x="12" y="188" width="496" height="28" rx="8" fill="#789a9b" opacity=".45"/>
+<path d="M12 194H508M12 210H508" stroke="#a9d0c8" stroke-width="2" opacity=".7"/>
+<text x="20" y="180" fill="#c6dddd" font-size="13">Mimobunkový priestor</text>
+<text x="20" y="238" fill="#c6dddd" font-size="13">Vnútro bunky</text>
+<path class="receptorShape" d="M226 112 Q205 128 218 151 L228 170 L228 235 Q260 251 292 235 L292 170 L302 151 Q315 128 294 112 L282 131 L270 119 L260 135 L248 119 L238 131Z"/>
+<path class="channel" id="receptorChannel" d="M246 139 Q260 128 274 139 L270 224 Q260 232 250 224Z"/>
+<circle class="ligand" cx="260" cy="65" r="13"/>
+<circle class="ligand" cx="232" cy="83" r="7" opacity=".7"/>
+<circle class="ligand" cx="289" cy="83" r="7" opacity=".7"/>
+<path class="signal" d="M260 244V278M249 267L260 280L271 267"/>
+<text x="322" y="69" fill="#f3d99e" font-size="13">Ligand / posol</text>
+<path d="M307 73L278 68" stroke="#f3d99e" stroke-width="1.5"/>
+<text x="323" y="145" fill="#c8e8e2" font-size="13">Receptor</text>
+<path d="M314 149L292 158" stroke="#c8e8e2" stroke-width="1.5"/>
+<text x="322" y="274" fill="#c8e8e2" font-size="12" id="svgSignalLabel">Iónový tok</text>
+</svg>
+<div class="receptorCaption">Zjednodušená schéma: skutočné receptory majú rozličné tvary a viacero podjednotiek.</div>
+</div>
+<div class="receptorInfo" aria-live="polite">
+<h3 id="receptorTitle">Agonista</h3>
+<p id="receptorDescription"></p>
+<div class="receptorStep" id="receptorStep"></div>
+<div class="receptorMeta" id="receptorExample"></div>
+</div>
+</div>
+<div class="receptorControls">
+<button type="button" id="receptorPrev">← Predchádzajúci</button>
+<button type="button" id="receptorNext">Ďalší krok →</button>
+</div>
+<p class="receptorNote"><strong>Dôležité:</strong> obsadenie receptoru automaticky neznamená rovnakú veľkosť účinku. Výsledok závisí od typu a množstva receptorov, ich umiestnenia, väzbovej afinity, účinnosti ligandu, citlivosti bunky a regulačných procesov vrátane desenzitizácie. Toto je učebný model, nie návod na výber alebo užívanie liekov.</p>
+</section>
+
 <div id="glossary" class="glossary">
 <h2>Slovník neurovedy a psychológie</h2>
 <p class="intro">Krátke a presné vysvetlenia základných pojmov. Vyhľadaj pojem a otvor si jeho význam aj príklad.</p>
@@ -918,4 +996,45 @@ else $('pathwayExplanation').textContent=pathways[current].steps[step][1]+' 3D m
 draw();
 })();
 </script>
+
+<script>
+(()=> {
+const root=document.querySelector('#receptorLab');if(!root)return;
+const $=id=>root.querySelector('#'+id);
+const mechanisms={
+agonist:{title:'Agonista',desc:'Agonista sa naviaže na väzbové miesto a stabilizuje receptor v stave, ktorý podporuje jeho aktiváciu. Môže napodobňovať prirodzený neurotransmiter.',steps:['Látka sa priblíži k receptoru a rozpozná jeho väzbové miesto.','Naviaže sa na receptor. Väzba môže zmeniť jeho priestorové usporiadanie.','Receptor vyvolá bunkovú odpoveď: otvorenie kanála alebo aktiváciu vnútrobunkovej signalizácie.'],example:'Príklad: acetylcholín aktivuje nikotínové aj muskarínové receptory; ide o odlišné rodiny s odlišným mechanizmom.'},
+partial:{title:'Čiastočný agonista',desc:'Čiastočný agonista receptor aktivuje, ale jeho maximálna účinnosť je nižšia než pri plnom agonistovi v danom systéme. Aj pri obsadení všetkých receptorov môže vyvolať slabšiu maximálnu odpoveď.',steps:['Čiastočný agonista sa naviaže na receptor.','Receptor sa aktivuje, no priemerná účinnosť aktivácie je nižšia.','Výsledná odpoveď má nižší strop než odpoveď plného agonistu v rovnakých podmienkach.'],example:'Pozor: účinok závisí aj od hustoty receptorov a od toho, či je prítomný ďalší agonista.'},
+antagonist:{title:'Antagonista',desc:'Antagonista sa naviaže na receptor, ale sám ho neaktivuje. Tým môže brániť agonistovi, aby sa naviazal a vyvolal odpoveď. Kompetitívny antagonista sa často viaže na to isté miesto.',steps:['Antagonista rozpozná receptor a obsadí jeho väzbové miesto.','Receptor sa samotným antagonistom neaktivuje.','Agonista má menšiu možnosť naviazať sa; výsledná odpoveď na agonistu sa znižuje alebo posúva.'],example:'Príklad z neurovedy: niektoré látky blokujú určité acetylcholínové alebo dopamínové receptory. Konkrétne účinky závisia od podtypu a tkaniva.'},
+inverse:{title:'Inverzný agonista',desc:'Niektoré receptory majú aj bez naviazania ligandu určitú základnú, konštitutívnu aktivitu. Inverzný agonista ju znižuje tým, že stabilizuje menej aktívny stav receptoru.',steps:['Receptor môže mať malú spontánnu aktivitu aj bez ligandu.','Inverzný agonista sa naviaže a uprednostní neaktívnejšiu konformáciu.','Základná aktivita receptoru klesne pod východiskovú úroveň.'],example:'Rozlíšenie: neutrálne antagonista blokuje účinok agonistu bez znižovania konštitutívnej aktivity; inverzný agonista ju znižuje.'},
+allosteric:{title:'Alosterický modulátor',desc:'Alosterický modulátor sa viaže na iné miesto než prirodzený agonista. Mení tvar alebo dynamiku receptoru a tým zosilňuje alebo oslabuje odpoveď na agonistu.',steps:['Modulátor sa naviaže na samostatné alosterické miesto.','Receptor zmení svoju konformáciu alebo citlivosť na agonistu.','Keď sa agonista naviaže, jeho účinok môže byť silnejší alebo slabší.'],example:'Príklad: benzodiazepínové miesto na receptore GABA-A je klasický príklad pozitívnej alosterickej modulácie; nejde o miesto, kam sa viaže GABA.'}
+};
+const types={
+ion:{title:'Ionotropný receptor',desc:'Je to ligandovo riadený iónový kanál. Po naviazaní ligandu sa kanál otvorí alebo zmení pravdepodobnosť otvorenia a ióny prechádzajú cez membránu. Odpoveď býva rýchla, často v milisekundách.',signal:'Iónový tok',example:'Príklady: AMPA a NMDA receptory pre glutamát, GABA-A receptor. Priepustnosť pre konkrétne ióny sa medzi receptormi líši.'},
+meta:{title:'Metabotropný receptor',desc:'Najčastejšie ide o receptor spojený s G-proteínom (GPCR). Neotvára priamo iónový kanál; aktivuje vnútrobunkové signálne dráhy, ktoré môžu meniť kanály, enzýmy aj génovú expresiu. Nástup býva pomalší a účinok môže trvať dlhšie.',signal:'Vnútrobunková kaskáda',example:'Príklady: muskarínové acetylcholínové receptory a mnohé dopamínové či serotonínové receptory.'}
+};
+let mechanism='agonist',type='ion',step=0;
+function draw(){
+const m=mechanisms[mechanism],t=types[type];
+$('receptorTitle').textContent=m.title+' · '+t.title;
+$('receptorDescription').textContent=m.desc+' '+t.desc;
+$('receptorStep').textContent='Krok '+(step+1)+' / 3 — '+m.steps[step];
+$('receptorExample').textContent=m.example+' '+t.example;
+$('svgSignalLabel').textContent=t.signal;
+$('receptorVisual').classList.toggle('is-active',mechanism==='agonist'||mechanism==='partial');
+$('receptorVisual').classList.toggle('is-blocked',mechanism==='antagonist'||mechanism==='inverse');
+$('receptorVisual').classList.toggle('is-allosteric',mechanism==='allosteric');
+$('receptorChannel').style.opacity=type==='ion'?'1':'.22';
+$('receptorChannel').style.strokeDasharray=type==='ion'?'none':'5 5';
+$('receptorVisual').querySelector('.signal').style.opacity=(mechanism==='agonist'||mechanism==='partial'||mechanism==='allosteric')?'1':'0';
+$('receptorPrev').disabled=step===0;$('receptorNext').disabled=step===2;
+$('receptorPrev').style.opacity=step===0?'.45':'1';$('receptorNext').style.opacity=step===2?'.45':'1';
+}
+root.querySelectorAll('[data-receptor]').forEach(b=>b.addEventListener('click',()=>{mechanism=b.dataset.receptor;step=0;root.querySelectorAll('[data-receptor]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
+root.querySelectorAll('[data-rtype]').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.rtype;root.querySelectorAll('[data-rtype]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
+$('receptorPrev').addEventListener('click',()=>{if(step>0){step--;draw()}});
+$('receptorNext').addEventListener('click',()=>{if(step<2){step++;draw()}});
+draw();
+})();
+</script>
+
 </body></html>
