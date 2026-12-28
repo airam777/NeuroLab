@@ -218,6 +218,37 @@
 .plasticityNote{font-size:.9em;line-height:1.6;color:#cbd3e8;margin:14px 0 0}
 @media(max-width:680px){.plasticityGrid{grid-template-columns:1fr}.plasticityControls button{padding:9px 7px;font-size:.9rem}}
 
+
+/* v32 — spánok, snívanie a konsolidácia pamäti */
+.sleepLab{margin:22px auto;padding:clamp(14px,3vw,24px);max-width:1100px;background:linear-gradient(145deg,rgba(24,36,70,.97),rgba(27,48,67,.97));border:1px solid rgba(139,164,218,.32);border-radius:18px;color:#eff3ff}
+.sleepLab h2{margin-top:0}.sleepLab .intro{line-height:1.65;color:#cbd6ef}
+.sleepTabs,.sleepStageTabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.sleepLab button{min-height:44px;padding:10px 13px;border:1px solid #7185b2;border-radius:11px;background:#293b61;color:#f5f7ff;font:inherit;cursor:pointer;touch-action:manipulation}
+.sleepLab button.active{background:#d3b36e;border-color:#f3dda5;color:#20283c;font-weight:700}
+.sleepLab button:focus-visible{outline:3px solid #f4d98d;outline-offset:2px}
+.sleepGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:15px}
+.sleepPanel{padding:13px;border:1px solid rgba(165,184,224,.22);border-radius:14px;background:rgba(7,15,34,.34)}
+.sleepPanel h3{margin:3px 0 9px;color:#f1d38f}
+.sleepPanel p{line-height:1.62}
+.sleepVisual svg{width:100%;height:auto;display:block}
+.sleepStage{padding:13px;border-left:3px solid #d5ad61;background:rgba(213,173,97,.1);border-radius:8px;margin-top:12px;line-height:1.6}
+.sleepMeta{font-size:.9em;color:#cbd6ed;margin-top:12px;border-top:1px solid #506080;padding-top:10px}
+.sleepControls{display:flex;gap:9px;margin-top:12px}
+.sleepControls button{flex:1}
+.sleepGraph{width:100%;height:auto;display:block}
+.sleepGraph text{fill:#dce7ff;font-size:12px}
+.sleepGraph .axis{stroke:#8295ba;stroke-width:1.5}
+.sleepGraph .trace{fill:none;stroke:#e6c47b;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.sleepGraph .cycleShade{fill:#7797cf;opacity:.13}
+.sleepGraph .cursor{stroke:#fff0bd;stroke-width:2;stroke-dasharray:4 4}
+.sleepMetric{padding:12px;background:rgba(7,15,34,.4);border-radius:10px;margin-top:12px}
+.sleepMeter{height:11px;border-radius:20px;background:#3b4b6c;overflow:hidden;margin-top:8px}
+.sleepMeter span{display:block;height:100%;width:30%;background:linear-gradient(90deg,#789ed3,#e7c77f);transition:width .25s ease}
+.sleepClock{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sleepClock input{min-height:44px;max-width:130px;padding:8px;border-radius:9px;border:1px solid #7185b2;background:#182744;color:#fff;font:inherit}
+.sleepNote{font-size:.9em;line-height:1.65;color:#cbd6ed;margin:14px 0 0}
+@media(max-width:680px){.sleepGrid{grid-template-columns:1fr}.sleepControls button{padding:9px 7px;font-size:.9rem}.sleepGraph text{font-size:10px}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -573,6 +604,60 @@
 <button type="button" id="plasticityNext">Ďalší krok →</button>
 </div>
 <p class="plasticityNote"><strong>Vedecké spresnenie:</strong> LTP a LTD sú experimentálne opísané formy zmeny synaptickej účinnosti, nie jediné vysvetlenie učenia. Pamäť vzniká v rozsiahlych sieťach a zahŕňa aj zmeny vnútri neurónov, inhibičné okruhy, spánok, opakovanie a kontext. Plasticita nie je automaticky vždy prospešná.</p>
+</section>
+
+
+<section id="sleepLab" class="sleepLab">
+<h2>Laboratórium spánku, snívania a pamäti</h2>
+<p class="intro">Spánok nie je vypnutie mozgu. Počas noci sa striedajú rozličné fázy NREM a REM, mení sa aktivita nervových sietí a prebiehajú procesy, ktoré môžu podporovať učenie, reguláciu emócií a telesnú obnovu.</p>
+<div class="sleepTabs" role="group" aria-label="Téma spánkového laboratória">
+<button type="button" data-sleeptopic="stages" class="active">Fázy spánku</button>
+<button type="button" data-sleeptopic="cycles">Spánkové cykly</button>
+<button type="button" data-sleeptopic="memory">Pamäť a učenie</button>
+<button type="button" data-sleeptopic="clock">Biologické hodiny</button>
+</div>
+<div class="sleepGrid">
+<div class="sleepPanel sleepVisual">
+<h3 id="sleepVisualTitle">Ako vyzerá noc?</h3>
+<svg id="sleepGraph" class="sleepGraph" viewBox="0 0 520 260" role="img" aria-label="Zjednodušený hypnogram striedania fáz spánku počas noci">
+<rect x="54" y="24" width="430" height="196" rx="8" fill="#152744"/>
+<path class="axis" d="M54 24V220H484"/>
+<path class="axis" d="M54 63H484M54 102H484M54 141H484M54 180H484" opacity=".3"/>
+<text x="8" y="29">Bdenie</text><text x="8" y="68">REM</text><text x="8" y="107">N1/N2</text><text x="8" y="146">N3</text><text x="8" y="185">Hlboký</text>
+<text x="54" y="242">22:00</text><text x="250" y="242">02:00</text><text x="445" y="242">06:00</text>
+<path class="trace" id="sleepTrace" d="M54 102 L80 141 L108 180 L140 141 L166 102 L194 63 L218 102 L246 141 L275 180 L305 141 L330 102 L355 63 L380 102 L405 141 L430 102 L455 63 L484 102"/>
+<path class="cursor" id="sleepCursor" d="M54 24V220"/>
+</svg>
+<div class="sleepMetric"><strong id="sleepVisualMetric">Typický priebeh noci</strong><div id="sleepVisualCaption">Hlboký spánok býva častejší v prvej časti noci; REM epizódy sa zvyčajne predlžujú k ránu.</div></div>
+</div>
+<div class="sleepPanel" aria-live="polite">
+<h3 id="sleepTitle">Štyri hlavné fázy</h3>
+<p id="sleepDescription"></p>
+<div class="sleepStage" id="sleepStep"></div>
+<div class="sleepMeta" id="sleepExample"></div>
+</div>
+</div>
+<div class="sleepStageTabs" id="sleepStageTabs" role="group" aria-label="Výber spánkovej fázy">
+<button type="button" data-stage="n1" class="active">N1</button>
+<button type="button" data-stage="n2">N2</button>
+<button type="button" data-stage="n3">N3</button>
+<button type="button" data-stage="rem">REM</button>
+</div>
+<div class="sleepControls">
+<button type="button" id="sleepPrev">← Predchádzajúci krok</button>
+<button type="button" id="sleepNext">Ďalší krok →</button>
+</div>
+<div class="sleepPanel" style="margin-top:14px">
+<h3>Skús si predstaviť svoj biologický čas</h3>
+<p>Vnútorné hodiny koordinujú približne 24-hodinové rytmy. Svetlo je významný signál pre ich nastavovanie; večerné svetlo môže u niektorých ľudí posúvať načasovanie ospalosti.</p>
+<div class="sleepClock">
+<label for="sleepTime">Modelový čas zaspávania</label>
+<input id="sleepTime" type="time" value="23:00">
+<button type="button" id="sleepClockCalc">Ukázať orientačný výpočet</button>
+</div>
+<div class="sleepStage" id="sleepClockResult" aria-live="polite">Vyber čas a pozri si orientačné časové okno po 7 až 9 hodinách. Nejde o predpoveď presných spánkových cyklov.</div>
+</div>
+<p class="sleepNote"><strong>Vedecké upozornenie:</strong> hypnogram je ilustračný, nie záznam EEG ani predpoveď konkrétnej noci. Cykly nemajú u každého presne 90 minút. REM spánok nie je jediný čas snívania a sny sa môžu objaviť aj v NREM. Spánok podporuje konsolidáciu viacerých druhov pamäti, ale nefunguje ako jednoduché prehrávanie všetkého, čo sme sa cez deň naučili.</p>
 </section>
 
 <div id="glossary" class="glossary">
@@ -1144,6 +1229,53 @@ $('plasticityPrev').style.opacity=step===0?'.45':'1';$('plasticityNext').style.o
 root.querySelectorAll('[data-plastic]').forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.plastic;step=0;root.querySelectorAll('[data-plastic]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
 $('plasticityPrev').addEventListener('click',()=>{if(step>0){step--;draw()}});
 $('plasticityNext').addEventListener('click',()=>{if(step<2){step++;draw()}});
+draw();
+})();
+</script>
+
+
+<script>
+(()=> {
+const root=document.querySelector('#sleepLab');if(!root)return;
+const $=id=>root.querySelector('#'+id);
+const stages={
+n1:{title:'N1 · prechod do spánku',desc:'N1 je krátka prechodová fáza medzi bdením a spánkom. Aktivita mozgu sa mení, svaly sa uvoľňujú a človek sa dá pomerne ľahko prebudiť. Môžu sa objaviť hypnické zášklby alebo pocity padania.',steps:['Pozornosť na okolie slabne a vedomie sa stáva menej súvislým.','Svalový tonus sa znižuje; niekedy sa objaví krátke myknutie tela.','Spánok je ešte ľahký a prebudenie býva jednoduché.'],example:'Príklad: pri zaspávaní máš pocit, že zakopneš alebo padáš, a náhle mykne nohou.'},
+n2:{title:'N2 · stabilnejší ľahký spánok',desc:'N2 tvorí významnú časť spánku dospelých. V EEG sa typicky objavujú spánkové vretienka a K-komplexy. Tieto javy súvisia s reguláciou spánku a spracovaním informácií.',steps:['Mozog sa odpája od mnohých vonkajších podnetov, hoci ich stále môže spracovať.','Objavujú sa spánkové vretienka – krátke rytmické výboje mozgovej aktivity.','K-komplexy môžu spontánne vzniknúť alebo reagovať na podnety a sú súčasťou ochrany a regulácie spánku.'],example:'Príklad: zvuk z okolia ťa nemusí prebudiť, no výrazný alebo významný zvuk ťa môže vyrušiť.'},
+n3:{title:'N3 · hlboký spánok',desc:'N3 je hlboký NREM spánok charakteristický pomalými delta vlnami. Prebudenie môže byť ťažšie a po ňom sa môže krátko objaviť spánková zotrvačnosť. Táto fáza je spojená s telesnou obnovou a niektorými formami konsolidácie pamäti.',steps:['V EEG dominujú pomalé vlny s vysokou amplitúdou.','Telo vykazuje výrazné zmeny v regulácii, napríklad spomalenie tepu a pokles krvného tlaku u mnohých ľudí.','Hlboký spánok býva výraznejší v prvej časti noci a s vekom sa jeho množstvo často mení.'],example:'Príklad: po náhlom prebudení z hlbokého spánku môžeš byť chvíľu zmätený/á a pomalšie reagovať.'},
+rem:{title:'REM · spánok s rýchlymi pohybmi očí',desc:'REM spánok sa vyznačuje rýchlymi pohybmi očí, živou a premenlivou mozgovou aktivitou a výrazným útlmom väčšiny kostrových svalov. Sny sa často vybavujú práve po prebudení z REM, no snívať sa môže aj v NREM.',steps:['Mozgová aktivita má v mnohých ohľadoch vzorec podobnejší bdeniu než hlbokému NREM.','Väčšina kostrových svalov je dočasne výrazne utlmená; dýchacie a očné svaly majú osobitný režim.','REM epizódy bývajú dlhšie v druhej polovici noci.'],example:'Príklad: po prebudení z REM si môžeš pamätať živý, emocionálny alebo príbehovo bohatý sen.'}
+};
+const topics={
+stages:{title:'Fázy spánku',desc:'Spánok sa delí na NREM (N1, N2, N3) a REM. Počas noci sa tieto fázy opakovane striedajú. Nejde o štyri pevné schodíky, ktoré každý človek absolvuje rovnako.',steps:['N1: krátky prechod z bdenia do spánku.','N2: stabilnejší ľahký spánok so spánkovými vretienkami a K-komplexmi.','N3: hlboký NREM spánok s pomalými vlnami.','REM: fáza s rýchlymi pohybmi očí a výrazným svalovým útlmom.'],example:'Vyber si tlačidlo N1, N2, N3 alebo REM a preskúmaj typické znaky každej fázy.'},
+cycles:{title:'Spánkové cykly počas noci',desc:'Počas noci sa NREM a REM opakovane striedajú. Jeden cyklus sa často približne pohybuje okolo 90 minút, ale jeho dĺžka a skladba sa menia medzi ľuďmi aj v priebehu tej istej noci.',steps:['Na začiatku noci býva viac hlbokého NREM spánku.','Neskôr sa mení pomer fáz a REM epizódy sa zvyčajne predlžujú.','Krátke prebudenia sa môžu vyskytnúť a človek si ich nemusí zapamätať.','Rytmus ovplyvňuje vek, predchádzajúci spánok, zdravie, stres aj prostredie.'],example:'Graf je schematický hypnogram – ukazuje typický trend, nie presný harmonogram, ktorý by mal platiť pre každého.'},
+memory:{title:'Spánok a konsolidácia pamäti',desc:'Konsolidácia je súbor procesov, ktorými sa pamäťové stopy stabilizujú a menia. NREM aj REM môžu prispievať rôznymi spôsobmi; dôležité sú aj opakovanie, význam informácie a predchádzajúce učenie.',steps:['Počas učenia sa vytvárajú dočasné a distribuované nervové reprezentácie.','Počas NREM sa predpokladá koordinácia pomalých oscilácií, spánkových vretienok a hipokampálnych ostrých vĺn, ktorá môže podporovať komunikáciu medzi hipokampom a kôrou.','REM môže prispievať k niektorým aspektom emočnej a procedurálnej pamäti, no jeho úloha závisí od úlohy a kontextu.','Po prebudení môže byť spomienka stabilnejšia, ale nie je to doslovná kópia ani zaručený výsledok.'],example:'Príklad: po učení slovíčok a kvalitnom spánku si ich môžeš vybaviť lepšie než po rovnako dlhom období bez spánku.'},
+clock:{title:'Cirkadiánny rytmus a biologické hodiny',desc:'Cirkadiánny systém vytvára približne 24-hodinové rytmy. Hlavné centrálne hodiny sa nachádzajú v suprachiazmatickom jadre hypotalamu a nastavuje ich najmä svetlo zachytené sietnicou. Melatonín je signál biologickej noci, nie jednoduché tlačidlo na vypnutie mozgu.',steps:['Svetlo dopadá na sietnicu a špecializované bunky posielajú informáciu o dennom čase do biologických hodín.','Suprachiazmatické jadro koordinuje rytmy v tele a ovplyvňuje načasovanie ospalosti a bdelosti.','Večer sa za vhodných podmienok zvyšuje sekrécia melatonínu; jasné svetlo v nevhodnom čase môže rytmus posunúť.','Pravidelný režim, ranné denné svetlo a vhodné večerné prostredie môžu podporovať stabilnejší rytmus.'],example:'Príklad: pri cestovaní cez časové pásma môže vnútorný rytmus niekoľko dní zaostávať za miestnym časom.'}
+};
+let topic='stages',step=0,stage='n1';
+function draw(){
+const t=topics[topic];const data=topic==='stages'?stages[stage]:null;
+$('sleepTitle').textContent=data?data.title:t.title;
+$('sleepDescription').textContent=data?data.desc:t.desc;
+const steps=data?data.steps:t.steps;
+$('sleepStep').textContent='Krok '+(step+1)+' / '+steps.length+' — '+steps[step];
+$('sleepExample').textContent=data?data.example:t.example;
+$('sleepPrev').disabled=step===0;$('sleepNext').disabled=step===steps.length-1;
+$('sleepPrev').style.opacity=step===0?'.45':'1';$('sleepNext').style.opacity=step===steps.length-1?'.45':'1';
+$('sleepStageTabs').style.display=topic==='stages'?'flex':'none';
+$('sleepVisualTitle').textContent=topic==='cycles'?'Schematický hypnogram':topic==='memory'?'Od učenia ku konsolidácii':topic==='clock'?'Svetlo a biologické hodiny':'Ako vyzerá noc?';
+$('sleepVisualMetric').textContent=topic==='memory'?'Pamäťové siete':topic==='clock'?'Cirkadiánny rytmus':topic==='cycles'?'Striedanie NREM a REM':'Typický priebeh noci';
+$('sleepVisualCaption').textContent=topic==='memory'?'Hipokampus a kortikálne siete sa počas spánku podieľajú na reorganizácii a stabilizácii niektorých spomienok.':topic==='clock'?'Svetlo je hlavný časový signál; melatonín pomáha telu signalizovať biologickú noc.':topic==='cycles'?'Hlboký spánok býva častejší v prvej časti noci; REM epizódy sa zvyčajne predlžujú k ránu.':'Hlboký spánok býva častejší v prvej časti noci; REM epizódy sa zvyčajne predlžujú k ránu.';
+$('sleepGraph').style.display=(topic==='cycles'||topic==='stages')?'block':'none';
+}
+root.querySelectorAll('[data-sleeptopic]').forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.sleeptopic;step=0;root.querySelectorAll('[data-sleeptopic]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
+root.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{stage=b.dataset.stage;step=0;root.querySelectorAll('[data-stage]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
+$('sleepPrev').addEventListener('click',()=>{if(step>0){step--;draw()}});
+$('sleepNext').addEventListener('click',()=>{const t=topics[topic],steps=topic==='stages'?stages[stage].steps:t.steps;if(step<steps.length-1){step++;draw()}});
+$('sleepClockCalc').addEventListener('click',()=>{
+const v=$('sleepTime').value;if(!v){$('sleepClockResult').textContent='Najprv zadaj čas.';return;}
+const [h,m]=v.split(':').map(Number),start=h*60+m;
+const fmt=n=>{n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+$('sleepClockResult').textContent='Ak zaspíš približne o '+fmt(start)+', orientačné okno 7 až 9 hodín neskôr je '+fmt(start+420)+' až '+fmt(start+540)+'. Ide iba o jednoduchý časový výpočet; nezohľadňuje čas potrebný na zaspávanie, individuálnu potrebu spánku ani kvalitu spánku.';
+});
 draw();
 })();
 </script>
