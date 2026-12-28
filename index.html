@@ -466,6 +466,30 @@
 .decisionPanel input{width:100%;padding:10px;border-radius:9px;border:1px solid #45617e;background:#101d30;color:#edf4ff;margin:5px 0}
 @media(max-width:600px){#decisionLab{margin:16px 10px;padding:14px}#quickMap{margin:10px} .decisionTabs button{flex:1 1 44%}}
 
+
+/* NeuroLab v42 – študijné cesty a úrovne */
+#studyPaths{margin:12px;padding:14px;background:linear-gradient(145deg,#13243a,#0d1929);border:1px solid #38536d;border-radius:16px}
+#studyPaths h2{font-size:17px;margin:0 0 5px}
+#studyPaths .pathIntro{font-size:11px;color:#aebfd3;line-height:1.5;margin:0 0 12px}
+.pathLevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pathLevel{min-height:58px;padding:8px 6px;border:1px solid #3a526d;border-radius:11px;background:#14243a;color:#edf4ff;text-align:center;cursor:pointer}
+.pathLevel strong{display:block;font-size:12px}.pathLevel small{display:block;font-size:9px;color:#9eb0c8;margin-top:3px}
+.pathLevel.active{border-color:#70d6cf;background:#1b4549}
+#pathContent{margin-top:11px;background:#0b1728;border:1px solid #2c435d;border-radius:13px;padding:12px}
+#pathContent h3{font-size:14px;color:#9ce3dc;margin:0 0 5px}
+#pathContent .pathDescription{font-size:11px;color:#b9c9dc;line-height:1.5;margin:0 0 9px}
+.pathProgressLine{height:7px;background:#263a52;border-radius:20px;overflow:hidden;margin:8px 0}
+.pathProgressFill{height:100%;width:0;background:#70d6cf;border-radius:20px;transition:width .2s}
+.pathProgressText{font-size:10px;color:#9eb0c8}
+.pathStep{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #263a52}
+.pathStep input{width:17px;height:17px;accent-color:#70d6cf}
+.pathStep strong{font-size:11px;display:block}
+.pathStep small{font-size:10px;color:#9eb0c8;display:block;line-height:1.4;margin-top:2px}
+.pathStep a{font-size:10px;white-space:nowrap;text-decoration:none;border:1px solid #3a526d;border-radius:8px;padding:6px 8px}
+.pathStep.done strong{text-decoration:line-through;color:#91a5b9}
+.pathTip{font-size:10px;color:#9eb0c8;line-height:1.5;margin:10px 0 0}
+@media(max-width:420px){.pathStep{grid-template-columns:20px minmax(0,1fr)}.pathStep a{grid-column:2;justify-self:start}.pathLevels{gap:5px}.pathLevel strong{font-size:11px}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -491,6 +515,20 @@
 <button data-jump="learningSocialLab">Učenie a sociálna psychológia</button><button data-jump="communicationLab">Komunikácia a vzťahy</button><button data-jump="decisionLab">Rozhodovanie a presviedčanie</button><button data-jump="brainPsychBridge">Prepojenie psychiky s 3D mozgom</button>
 </div>
 </div></details>
+
+<section id="studyPaths">
+<h2>🧭 Tvoje študijné cesty</h2>
+<p class="pathIntro">Nemusíš prechádzať celý NeuroLab naraz. Vyber si úroveň, postupuj krok za krokom a označuj si zvládnuté témy. Postup sa ukladá v tomto prehliadači na tvojom zariadení.</p>
+<div class="pathLevels" role="group" aria-label="Úroveň štúdia">
+<button class="pathLevel active" data-path-level="starter"><strong>🌱 Začiatočník</strong><small>Od základov</small></button>
+<button class="pathLevel" data-path-level="middle"><strong>🧠 Pokročilý</strong><small>Prepojenia</small></button>
+<button class="pathLevel" data-path-level="advanced"><strong>🔬 Expert</strong><small>Hlbšie mechanizmy</small></button>
+</div>
+<div id="pathContent" aria-live="polite">
+<h3>🌱 Cesta začiatočníka</h3><p class="pathDescription">Najprv si vytvor pevnú predstavu o mozgu, neurónoch a základných psychologických procesoch.</p>
+</div>
+<p class="pathTip">Odporúčanie: pri každom kroku si najprv prečítaj vysvetlenie, potom vyskúšaj aktivitu a nakoniec si vlastnými slovami povedz, čo si sa naučil/a. Označenie hotovo je tvoje vlastné sebahodnotenie, nie skúška.</p>
+</section>
 <section id="learning"><h2>Mapa učenia · Ľudská myseľ</h2><p class="intro">Začni veľkou oblasťou, rozklikni konkrétnu štruktúru a otvor si študijnú kartu. Karty prepájajú anatómiu, funkciu, psychológiu a príklady zo života.</p>
 <input id="mapSearch" type="search" placeholder="Hľadaj štruktúru alebo tému (napr. pamäť, strach, rozhodovanie)…"><div id="tree">
 <div class="treeGroup"><button class="treeHead" data-group="cortex">🧠 Mozgová kôra a laloky <span>＋</span></button><div class="treeChildren" data-children="cortex"><button class="treeNode" data-topic="frontal">Čelný lalok</button><button class="treeNode" data-topic="parietal">Temenný lalok</button><button class="treeNode" data-topic="temporal">Spánkový lalok</button><button class="treeNode" data-topic="occipital">Záhlavný lalok</button></div></div>
@@ -2320,6 +2358,54 @@ root.querySelector('#anchorReveal').addEventListener('click',()=>{const v=Number
 root.querySelectorAll('[data-frame]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#frameFeedback').textContent='Obe vety vyjadrujú rovnaký výsledok: 90 % sa zotaví a 10 % nie. Mení sa rámec — zisk verzus strata — nie matematická informácia. V reálnom rozhodovaní si prepočítaj čísla a hľadaj absolútne riziko.';}));
 root.querySelectorAll('[data-proof]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.proof;root.querySelector('#proofFeedback').textContent=(v==='popular'?'Zvolil/a si populárnejšiu možnosť. ':v==='small'?'Zvolil/a si menej populárnu možnosť. ':'Zvolil/a si najprv preveriť dôkazy. ')+'Počet používateľov je informácia o rozšírenosti, nie automatický dôkaz bezpečnosti, kvality či vhodnosti. V praxi si over recenzie, súkromie, funkcie a nezávislé hodnotenia.';}));
 root.querySelector('#negBuild').addEventListener('click',()=>{const g=root.querySelector('#negGoal').value.trim(),n=root.querySelector('#negNeed').value.trim(),a=root.querySelector('#negAlt').value.trim();root.querySelector('#negFeedback').textContent=g&&n&&a?'Cieľ: '+g+'. Záujem: '+n+'. Alternatíva: '+a+'. Pred rozhovorom si ešte urč hranicu, pri ktorej dohodu neprijmeš. Potom hľadaj riešenie, ktoré rešpektuje potreby oboch strán.':'Doplň všetky tri polia. Nezadávaj citlivé osobné údaje — ide len o cvičenie.';});
+})();
+</script>
+
+
+<script>
+(function(){
+const root=document.getElementById('studyPaths');if(!root)return;
+const paths={
+starter:{title:'🌱 Cesta začiatočníka',desc:'Vybuduj si základnú mapu ľudského mozgu a mysle. Každý krok obsahuje jednu tému a miesto, kde ju preskúmaš.',steps:[
+['Čo skúma neuroveda?','Zorientuj sa v mozgu a základných anatomických oblastiach.','learning'],
+['Neurón – základná nervová bunka','Spoznaj dendrity, telo bunky, axón a synapsiu.','synapseLab'],
+['Ako putuje nervový signál?','Prejdi si akčný potenciál a jeho jednotlivé fázy.','synapseLab'],
+['Ako komunikujú neuróny?','Preskúmaj chemickú synapsiu a prenos signálu.','synapseLab'],
+['Základy psychológie','Pamäť, pozornosť, vnímanie, emócie a motivácia.','psychologyLab'],
+['Ako sa učíme?','Vyskúšaj učenie, pamäť a aktívne vybavovanie.','memoryLearningLab'],
+['Prvé psychologické experimenty','Otestuj pozornosť, pamäť a reakčný čas.','advancedExperimentarium']
+]},
+middle:{title:'🧠 Cesta pokročilého študenta',desc:'Keď poznáš základy, začni prepájať biologické mechanizmy s učením, emóciami a správaním.',steps:[
+['Neurotransmitery a ich úlohy','Porovnaj dopamín, serotonín, GABA, glutamát a ďalšie látky.','transmitterLab'],
+['Receptory a účinok látok','Rozlíš agonistu, antagonistu a moduláciu receptorov.','receptorLab'],
+['Neuroplasticita','Preskúmaj LTP, LTD a učenie na úrovni synapsií.','plasticityLab'],
+['Pamäťové systémy a zabúdanie','Rozlíš pracovnú, dlhodobú, epizodickú a procedurálnu pamäť.','memoryLearningLab'],
+['Spánok a konsolidácia','Pozri sa na spánkové fázy, rytmy a upevňovanie pamäti.','sleepLab'],
+['Emócie a stres','Prepoj emočné siete, autonómnu nervovú sústavu a reguláciu.','emotionLab'],
+['Motivácia a návyky','Preskúmaj odmenu, očakávanie a vznik návykov.','motivationLab']
+]},
+advanced:{title:'🔬 Expertná cesta',desc:'Pokročilé témy vyžadujú prepájanie viacerých oblastí. Všímaj si limity modelov a rozlišuj koreláciu, mechanizmus a príčinu.',steps:[
+['Mozgové dráhy a siete','Sleduj, ako spolupracujú oblasti pri pamäti, strachu a pohybe.','pathwayLab'],
+['Pozornosť a výkonné funkcie','Preskúmaj pracovnú pamäť, inhibíciu a kognitívnu flexibilitu.','cognitionLab'],
+['Sociálna kognícia','Uvažuj o empatii, atribúciách, skupinách a teórii mysle.','socialCognitionLab'],
+['Osobnosť a individuálne rozdiely','Rozlišuj črty, stavy, prostredie a sebapoňatie.','personalityLab'],
+['Rozhodovanie a kognitívne skreslenia','Vyskúšaj ukotvenie, rámcovanie a sociálny dôkaz.','decisionLab'],
+['Komunikácia a medziľudské vzťahy','Použi poznatky o počúvaní, hraniciach a sociálnom vplyve.','communicationLab'],
+['Integrácia poznatkov','Prepoj psychologický jav s mozgovou oblasťou a nervovou dráhou.','brainPsychBridge']
+]}
+};
+let current='starter',progress={};
+try{progress=JSON.parse(localStorage.getItem('neurolabStudyProgressV1')||'{}')||{};}catch(e){progress={};}
+function save(){try{localStorage.setItem('neurolabStudyProgressV1',JSON.stringify(progress));}catch(e){}}
+function render(){
+const p=paths[current],done=progress[current]||[];
+const count=done.length,total=p.steps.length;
+root.querySelector('#pathContent').innerHTML='<h3>'+p.title+'</h3><p class="pathDescription">'+p.desc+'</p><div class="pathProgressText">Tvoj postup: '+count+' z '+total+' krokov</div><div class="pathProgressLine"><div class="pathProgressFill" style="width:'+(count/total*100)+'%"></div></div>'+p.steps.map((st,i)=>'<div class="pathStep '+(done.includes(i)?'done':'')+'"><input type="checkbox" data-step="'+i+'" '+(done.includes(i)?'checked':'')+' aria-label="Označiť krok '+(i+1)+' ako zvládnutý"><div><strong>'+(i+1)+'. '+st[0]+'</strong><small>'+st[1]+'</small></div><a href="#'+st[2]+'" data-step-jump="'+st[2]+'">Otvoriť ↗</a></div>').join('')+(count===total?'<p class="pathTip">🎉 Výborne! Túto študijnú cestu si označil/a ako dokončenú. Môžeš pokračovať ďalšou úrovňou alebo sa k témam vracať.</p>':'');
+root.querySelectorAll('[data-step]').forEach(c=>c.addEventListener('change',()=>{const n=Number(c.dataset.step);const arr=progress[current]||(progress[current]=[]);if(c.checked&&!arr.includes(n))arr.push(n);if(!c.checked)progress[current]=arr.filter(x=>x!==n);save();render();}));
+root.querySelectorAll('[data-step-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const target=document.getElementById(a.dataset.stepJump);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}));
+}
+root.querySelectorAll('[data-path-level]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.pathLevel;root.querySelectorAll('[data-path-level]').forEach(x=>x.classList.toggle('active',x===b));render();}));
+render();
 })();
 </script>
 
