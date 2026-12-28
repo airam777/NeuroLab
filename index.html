@@ -438,6 +438,34 @@
 .communicationRole label{display:grid;gap:5px;color:#d9e5f3}
 .communicationRole select,.communicationRole textarea{width:100%;padding:11px;border-radius:10px;background:#17283d;color:#edf4ff;border:1px solid #3a526d;font:inherit}
 @media(max-width:600px){.communicationLab{padding:14px;margin:18px 10px}.communicationTabs button{flex:1 1 44%;font-size:.9rem}}
+
+/* NeuroLab v41 – kompaktná navigácia a rozhodovanie */
+#quickMap{margin:12px 12px 18px;padding:12px;background:#111d30;border:1px solid #30445f;border-radius:16px}
+#quickMap summary{cursor:pointer;list-style:none;font-weight:750;font-size:14px;padding:5px 2px;display:flex;justify-content:space-between;align-items:center}
+#quickMap summary::-webkit-details-marker{display:none}
+#quickMap summary:after{content:"＋";color:#70d6cf;font-size:18px}
+#quickMap[open] summary:after{content:"−"}
+#quickMap .mapIntro{font-size:11px;color:#9eb0c8;line-height:1.45;margin:7px 0 11px}
+.quickMapGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.quickMapGroup{background:#0d1929;border:1px solid #293f59;border-radius:12px;padding:9px}
+.quickMapGroup h3{font-size:11px;color:#8fe0d8;margin:0 0 7px}
+.quickMapGroup button{width:100%;text-align:left;white-space:normal;margin:3px 0;padding:8px 9px;font-size:11px;min-height:38px}
+.quickMapGroup button:active{border-color:#70d6cf}
+#decisionLab{margin:20px auto;padding:18px;max-width:1180px;background:linear-gradient(145deg,#17283c,#101a2b);border:1px solid #405b70;border-radius:20px}
+#decisionLab h2{font-size:19px;margin:0 0 6px}
+#decisionLab .intro{font-size:12px;line-height:1.55;color:#c1d0e3}
+.decisionTabs{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.decisionTabs button,.decisionAction{min-height:42px;padding:9px 11px;border-radius:10px;background:#1a2c43;color:#edf4ff;border:1px solid #45617e;touch-action:manipulation}
+.decisionTabs button.active,.decisionAction.primary{background:#236b70;border-color:#70d6cf}
+.decisionGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+.decisionPanel,.decisionActivity{background:#0d1929;border:1px solid #2c435d;border-radius:13px;padding:13px;font-size:12px;line-height:1.55}
+.decisionPanel h3,.decisionActivity h3{margin:0 0 7px;color:#9ce3dc;font-size:14px}
+.decisionChoices{display:grid;gap:7px;margin:10px 0}
+.decisionChoices button{width:100%;text-align:left;white-space:normal;min-height:44px}
+.decisionFeedback{margin-top:9px;padding:10px;border-left:3px solid #70d6cf;background:#14283a;border-radius:8px;min-height:38px;color:#d4e3f6}
+.decisionPanel input{width:100%;padding:10px;border-radius:9px;border:1px solid #45617e;background:#101d30;color:#edf4ff;margin:5px 0}
+@media(max-width:600px){#decisionLab{margin:16px 10px;padding:14px}#quickMap{margin:10px} .decisionTabs button{flex:1 1 44%}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -445,7 +473,25 @@
 <div id="stage"><div id="loading">Pripájam anatomický 3D model…<small>Načítavam model z NIH. Ak sa do 25 sekúnd nezobrazí, ukážem konkrétnu chybu namiesto nekonečného čakania.</small></div><div id="status">Spúšťam 3D vykresľovanie</div><div id="hint">Otáčanie: potiahni prstom<br>Priblíženie: dva prsty</div></div>
 <div id="panel"><div class="label">Vybraná štruktúra</div><div id="selected">Celý mozog</div><p id="desc">Po načítaní môžeš mozog otáčať, približovať a vyberať anatomické oblasti.</p><div class="label">Anatomické oblasti</div><div id="parts">
 <button class="part" data-key="frontal">Čelný lalok</button><button class="part" data-key="parietal">Temenný lalok</button><button class="part" data-key="temporal">Spánkový lalok</button><button class="part" data-key="occipital">Záhlavný lalok</button><button class="part" data-key="cerebellum">Mozoček</button><button class="part" data-key="brainstem">Mozgový kmeň</button><button class="part" data-key="thalamus">Talamus</button><button class="part" data-key="hippocampus">Hipokampus</button><button class="part" data-key="amygdala">Amygdala</button><button class="part" data-key="ventricles">Mozgové komory</button></div>
-<div id="credit">Zdrojový súbor: HuBMAP / Human Reference Atlas, CCF-HRA v2.0, 3d-vh-m-allen-brain.glb; licencia CC BY 4.0. Úprava a interaktívne rozhranie: NeuroLab. Vzdelávacia pomôcka, nie diagnostický nástroj. <a href="https://3d.nih.gov/entries/3DPX-020960" target="_blank" rel="noopener">Zdroj a licencia</a>.</div></div><section id="learning"><h2>Mapa učenia · Ľudská myseľ</h2><p class="intro">Začni veľkou oblasťou, rozklikni konkrétnu štruktúru a otvor si študijnú kartu. Karty prepájajú anatómiu, funkciu, psychológiu a príklady zo života.</p>
+<div id="credit">Zdrojový súbor: HuBMAP / Human Reference Atlas, CCF-HRA v2.0, 3d-vh-m-allen-brain.glb; licencia CC BY 4.0. Úprava a interaktívne rozhranie: NeuroLab. Vzdelávacia pomôcka, nie diagnostický nástroj. <a href="https://3d.nih.gov/entries/3DPX-020960" target="_blank" rel="noopener">Zdroj a licencia</a>.</div></div>
+<details id="quickMap">
+<summary>🧭 Rýchla mapa NeuroLabu <span style="font-size:10px;color:#9eb0c8;font-weight:400">prehľad laboratórií</span></summary>
+<p class="mapIntro">Vyber si oblasť a prejdi priamo na jej laboratórium. Rubriky sú zoskupené, takže nemusíš prechádzať celý obsah po jednej dlhej stránke.</p>
+<div class="quickMapGroups">
+<div class="quickMapGroup"><h3>🧠 MOZOG A NERVOVÁ SÚSTAVA</h3>
+<button data-jump="learning">Anatómia mozgu a mapa učenia</button><button data-jump="synapseLab">Neurón, akčný potenciál a synapsia</button><button data-jump="nervousLab">Nervová sústava</button><button data-jump="transmitterLab">Neurotransmitery</button><button data-jump="receptorLab">Receptory a synaptické mechanizmy</button><button data-jump="plasticityLab">Neuroplasticita a synaptické učenie</button><button data-jump="pathwayLab">Mozgové dráhy a siete</button>
+</div>
+<div class="quickMapGroup"><h3>🧩 MYSEĽ A KOGNÍCIA</h3>
+<button data-jump="psychologyLab">Základy psychológie</button><button data-jump="cognitionLab">Pozornosť a myslenie</button><button data-jump="memoryLearningLab">Učenie, pamäť a zabúdanie</button><button data-jump="sleepLab">Spánok, snívanie a pamäť</button><button data-jump="advancedExperimentarium">Experimentárium a kognitívne úlohy</button>
+</div>
+<div class="quickMapGroup"><h3>❤️ EMÓCIE A SPRÁVANIE</h3>
+<button data-jump="stressLab">Stres a strach</button><button data-jump="emotionLab">Emócie a regulácia</button><button data-jump="motivationLab">Motivácia, odmena a návyky</button><button data-jump="personalityLab">Osobnosť a individuálne rozdiely</button><button data-jump="socialCognitionLab">Sociálna kognícia</button>
+</div>
+<div class="quickMapGroup"><h3>🤝 VZŤAHY A SOCIÁLNY VPLYV</h3>
+<button data-jump="learningSocialLab">Učenie a sociálna psychológia</button><button data-jump="communicationLab">Komunikácia a vzťahy</button><button data-jump="decisionLab">Rozhodovanie a presviedčanie</button><button data-jump="brainPsychBridge">Prepojenie psychiky s 3D mozgom</button>
+</div>
+</div></details>
+<section id="learning"><h2>Mapa učenia · Ľudská myseľ</h2><p class="intro">Začni veľkou oblasťou, rozklikni konkrétnu štruktúru a otvor si študijnú kartu. Karty prepájajú anatómiu, funkciu, psychológiu a príklady zo života.</p>
 <input id="mapSearch" type="search" placeholder="Hľadaj štruktúru alebo tému (napr. pamäť, strach, rozhodovanie)…"><div id="tree">
 <div class="treeGroup"><button class="treeHead" data-group="cortex">🧠 Mozgová kôra a laloky <span>＋</span></button><div class="treeChildren" data-children="cortex"><button class="treeNode" data-topic="frontal">Čelný lalok</button><button class="treeNode" data-topic="parietal">Temenný lalok</button><button class="treeNode" data-topic="temporal">Spánkový lalok</button><button class="treeNode" data-topic="occipital">Záhlavný lalok</button></div></div>
 <div class="treeGroup"><button class="treeHead" data-group="limbic">❤️ Emočné a pamäťové okruhy <span>＋</span></button><div class="treeChildren" data-children="limbic"><button class="treeNode" data-topic="hippocampus">Hipokampus</button><button class="treeNode" data-topic="amygdala">Amygdala</button><button class="treeNode" data-topic="cingulate">Cingulárna kôra</button></div></div>
@@ -857,6 +903,47 @@
 
 
 
+
+<section id="decisionLab">
+<h2>⚖️ Laboratórium rozhodovania a psychologických vplyvov</h2>
+<p class="intro">Skúmaj, ako sa mení úsudok podľa informácie, kontextu a spôsobu formulácie. Najprv sa rozhodni, potom odhaľ mechanizmus. Ide o vzdelávacie modely, nie o test osobnosti.</p>
+<div class="decisionTabs" role="tablist">
+<button class="active" data-decision="heuristics">Heuristiky</button><button data-decision="halo">Prvý dojem</button><button data-decision="social">Sociálny dôkaz</button><button data-decision="framing">Rámcovanie</button><button data-decision="negotiation">Vyjednávanie</button>
+</div>
+<div class="decisionGrid">
+<div class="decisionPanel" id="decisionTopicPanel" aria-live="polite"><h3>Heuristiky: rýchle mentálne skratky</h3><p>Heuristiky pomáhajú rozhodovať sa rýchlo, no niekedy vedú k systematickým chybám. Dostupnosť zvýrazňuje ľahko vybaviteľné príklady, reprezentatívnosť podobnosť so stereotypom a ukotvenie prvú číselnú informáciu.</p><ul><li><b>Dostupnosť:</b> čo si ľahko vybavím, môže pôsobiť častejšie.</li><li><b>Reprezentatívnosť:</b> podobnosť môže prekryť základné pravdepodobnosti.</li><li><b>Ukotvenie:</b> prvé číslo môže ovplyvniť neskorší odhad.</li></ul></div>
+<div class="decisionActivity">
+<h3>Experiment 1 · Ukotvenie</h3>
+<p>Predstav si, že odhaduješ počet strán v hrubšej knihe. Najprv uvidíš východiskové číslo. Potom zadaj vlastný odhad — kotva nie je správna odpoveď.</p>
+<div class="decisionChoices"><button data-anchor="high">Východisková informácia: 800 strán</button><button data-anchor="low">Východisková informácia: 200 strán</button></div>
+<label for="anchorEstimate">Tvoj odhad počtu strán</label><input id="anchorEstimate" type="number" min="1" max="3000" placeholder="Napr. 450">
+<button class="decisionAction primary" id="anchorReveal">Vyhodnotiť ukážku</button>
+<div class="decisionFeedback" id="anchorFeedback" aria-live="polite">Vyber východiskové číslo a zadaj odhad.</div>
+</div>
+<div class="decisionActivity">
+<h3>Experiment 2 · Rámcovanie</h3>
+<p>Predstav si dva opisy rovnakej liečebnej úspešnosti. Ktorý znie priaznivejšie?</p>
+<div class="decisionChoices"><button data-frame="gain">„90 zo 100 ľudí sa zotaví.“</button><button data-frame="loss">„10 zo 100 ľudí sa nezotaví.“</button></div>
+<div class="decisionFeedback" id="frameFeedback" aria-live="polite">Vyber formuláciu. Potom porovnáme, čo sa v skutočnosti zmenilo.</div>
+</div>
+<div class="decisionActivity">
+<h3>Experiment 3 · Sociálny dôkaz</h3>
+<p>Dve neznáme aplikácie majú rovnaký stručný opis. O prvej sa píše, že ju používa 20 000 ľudí, o druhej 300. Čo zvolíš ako prvé?</p>
+<div class="decisionChoices"><button data-proof="popular">Aplikácia A · 20 000 používateľov</button><button data-proof="small">Aplikácia B · 300 používateľov</button><button data-proof="evidence">Najprv si porovnám dôkazy a funkcie</button></div>
+<div class="decisionFeedback" id="proofFeedback" aria-live="polite">Po výbere odhalíme, čo popularita dokazuje — a čo nie.</div>
+</div>
+<div class="decisionActivity">
+<h3>Mini dielňa · Vyjednávanie</h3>
+<p>Rozlišuj medzi pozíciou („chcem cenu 50 €“) a záujmom („potrebujem sa zmestiť do rozpočtu“). BATNA je najlepšia realistická alternatíva, ak sa dohoda neuzavrie.</p>
+<label for="negGoal">Čo chceš dosiahnuť?</label><input id="negGoal" maxlength="120" placeholder="Napr. dohodnúť termín">
+<label for="negNeed">Čo je za tým dôležité?</label><input id="negNeed" maxlength="120" placeholder="Napr. potrebujem čas na prípravu">
+<label for="negAlt">Aká je tvoja alternatíva?</label><input id="negAlt" maxlength="120" placeholder="Napr. iný termín">
+<button class="decisionAction primary" id="negBuild">Zostaviť férový plán</button>
+<div class="decisionFeedback" id="negFeedback" aria-live="polite">Dohoda má byť dobrovoľná, realistická a prijateľná pre obe strany.</div>
+</div>
+</div>
+<p class="intro">Dôležité: halo efekt znamená, že jeden nápadný dojem môže zafarbiť hodnotenie ďalších vlastností. Autorita môže byť užitočným zdrojom, ak je odbornosť relevantná, no status nenahrádza dôkazy. Žiadny z týchto javov nefunguje rovnako u každého človeka ani v každej situácii.</p>
+</section>
 <section id="communicationLab" class="communicationLab">
 <h2>Laboratórium komunikácie a medziľudských vzťahov</h2>
 <p class="intro">Komunikácia nie je iba výmena slov. Zahŕňa počúvanie, interpretáciu, emócie, kontext, mocenské rozdiely aj hranice. V tomto laboratóriu budeme skúmať, ako viesť jasnejšie rozhovory, zvládať nezhody a rozpoznať rozdiel medzi rešpektujúcim presviedčaním a manipuláciou.</p>
@@ -2213,4 +2300,27 @@ root.querySelectorAll('[data-influence]').forEach(b=>b.addEventListener('click',
 root.querySelector('#communicationBuild').addEventListener('click',()=>{const goal=root.querySelector('#communicationGoal').value,txt=root.querySelector('#communicationDraft').value.trim();const lead={boundary:'Chcem nastaviť hranicu rešpektujúco: ',clarify:'Chcem si overiť porozumenie: ',support:'Chcem prejaviť podporu: ',request:'Chcem požiadať o konkrétnu zmenu: '}[goal];root.querySelector('#communicationDraftResult').textContent=txt?'Možná úvodná formulácia: „'+lead+txt+'“ Skontroluj, či veta opisuje tvoju skúsenosť, je konkrétna a ponecháva priestor na odpoveď.':'Najprv napíš vlastnú vetu. Potom ti pomôžeme upraviť ju tak, aby bola jasná a rešpektujúca.';});
 })();
 </script>
+
+<script>
+(function(){
+const nav=document.getElementById('quickMap');
+if(nav){nav.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const target=document.getElementById(b.dataset.jump);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});nav.open=false;}});}
+const root=document.getElementById('decisionLab');if(!root)return;
+const topics={
+heuristics:{title:'Heuristiky: rýchle mentálne skratky',html:'<p>Heuristiky pomáhajú rozhodovať sa rýchlo, no niekedy vedú k systematickým chybám. Dostupnosť zvýrazňuje ľahko vybaviteľné príklady, reprezentatívnosť podobnosť so stereotypom a ukotvenie prvú číselnú informáciu.</p><ul><li><b>Dostupnosť:</b> čo si ľahko vybavím, môže pôsobiť častejšie.</li><li><b>Reprezentatívnosť:</b> podobnosť môže prekryť základné pravdepodobnosti.</li><li><b>Ukotvenie:</b> prvé číslo môže ovplyvniť neskorší odhad.</li></ul>'},
+halo:{title:'Prvý dojem a halo efekt',html:'<p>Halo efekt nastáva, keď jedna výrazná vlastnosť ovplyvní hodnotenie ďalších, ktoré s ňou nemusia súvisieť. Napríklad upravený vzhľad môže viesť k neopodstatnenému predpokladu, že človek je aj kompetentný.</p><p>Prvý dojem môže byť užitočným začiatkom, nie však dôkazom charakteru, schopností ani úmyslov. Hľadaj viac nezávislých informácií.</p>'},
+social:{title:'Sociálny dôkaz a autorita',html:'<p>Počet ľudí, ktorí niečo vybrali, môže slúžiť ako sociálna informácia, najmä v neistote. Popularita však nedokazuje kvalitu ani vhodnosť pre konkrétneho človeka.</p><p>Autoritu posudzuj podľa relevantnej odbornosti, transparentnosti a dôkazov — nie iba podľa titulu, popularity alebo sebavedomého vystupovania.</p>'},
+framing:{title:'Rámcovanie a averzia k strate',html:'<p>Rámcovanie opisuje, ako môže formulácia tej istej informácie meniť jej subjektívne vnímanie. Pri rozhodovaní ľudia často citlivejšie reagujú na možné straty než na rovnako veľké zisky.</p><p>Užitočná kontrolná otázka: „Ak by bola tá istá informácia opísaná opačne, zmenil by sa môj úsudok?“</p>'},
+negotiation:{title:'Vyjednávanie: záujmy, hranice a alternatívy',html:'<p>Dobré vyjednávanie nehľadá iba víťaza. Oddeľuj pozície od záujmov, priprav si realistickú alternatívu (BATNA), overuj predpoklady a formuluj dohodu tak, aby ju obe strany mohli slobodne odmietnuť.</p><ul><li>Čo je pre každú stranu skutočne dôležité?</li><li>Ktoré podmienky sú nevyhnutné a ktoré flexibilné?</li><li>Čo urobím, ak sa nedohodneme?</li></ul>'}
+};
+root.querySelectorAll('[data-decision]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-decision]').forEach(x=>x.classList.toggle('active',x===b));const t=topics[b.dataset.decision];root.querySelector('#decisionTopicPanel').innerHTML='<h3>'+t.title+'</h3>'+t.html;}));
+let anchor=null;
+root.querySelectorAll('[data-anchor]').forEach(b=>b.addEventListener('click',()=>{anchor=b.dataset.anchor;root.querySelectorAll('[data-anchor]').forEach(x=>x.classList.toggle('active',x===b));root.querySelector('#anchorFeedback').textContent='Zvolená kotva: '+(anchor==='high'?'800':'200')+' strán. Teraz zadaj svoj odhad a vyhodnoť ukážku.';}));
+root.querySelector('#anchorReveal').addEventListener('click',()=>{const v=Number(root.querySelector('#anchorEstimate').value);const out=root.querySelector('#anchorFeedback');if(!anchor||!Number.isFinite(v)||v<1||v>3000){out.textContent='Najprv vyber kotvu a zadaj platný odhad od 1 do 3000.';return;}out.textContent='Tvoj odhad: '+v+' strán. Východiskové číslo mohlo posunúť tvoj odhad nahor alebo nadol. Jedno meranie však nedokazuje, že kotva spôsobila konkrétny výsledok — porovnanie by vyžadovalo viac ľudí náhodne rozdelených do podmienok.';});
+root.querySelectorAll('[data-frame]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#frameFeedback').textContent='Obe vety vyjadrujú rovnaký výsledok: 90 % sa zotaví a 10 % nie. Mení sa rámec — zisk verzus strata — nie matematická informácia. V reálnom rozhodovaní si prepočítaj čísla a hľadaj absolútne riziko.';}));
+root.querySelectorAll('[data-proof]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.proof;root.querySelector('#proofFeedback').textContent=(v==='popular'?'Zvolil/a si populárnejšiu možnosť. ':v==='small'?'Zvolil/a si menej populárnu možnosť. ':'Zvolil/a si najprv preveriť dôkazy. ')+'Počet používateľov je informácia o rozšírenosti, nie automatický dôkaz bezpečnosti, kvality či vhodnosti. V praxi si over recenzie, súkromie, funkcie a nezávislé hodnotenia.';}));
+root.querySelector('#negBuild').addEventListener('click',()=>{const g=root.querySelector('#negGoal').value.trim(),n=root.querySelector('#negNeed').value.trim(),a=root.querySelector('#negAlt').value.trim();root.querySelector('#negFeedback').textContent=g&&n&&a?'Cieľ: '+g+'. Záujem: '+n+'. Alternatíva: '+a+'. Pred rozhovorom si ešte urč hranicu, pri ktorej dohodu neprijmeš. Potom hľadaj riešenie, ktoré rešpektuje potreby oboch strán.':'Doplň všetky tri polia. Nezadávaj citlivé osobné údaje — ide len o cvičenie.';});
+})();
+</script>
+
 </body></html>
