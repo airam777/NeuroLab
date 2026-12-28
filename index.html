@@ -353,6 +353,32 @@
 .memoryLearningNote{margin-top:16px;padding:13px;border-radius:10px;background:#253f43;color:#d6e8df;line-height:1.65;font-size:.92em}
 @media(max-width:720px){.memoryFeatureGrid,.memoryActivities{grid-template-columns:1fr}.memoryLearningLab{padding:15px}.memoryTabs button{flex:1 1 44%}}
 
+
+/* COGNITION AND EXECUTIVE CONTROL LAB v37 */
+.cognitionLab{margin:28px 0;padding:22px;border:1px solid #587b83;border-radius:18px;background:linear-gradient(145deg,#132c3b,#1d4148);color:#edf7f2;box-shadow:0 12px 32px #0002}
+.cognitionLab h2{margin:0 0 8px;color:#f0d99c}.cognitionLab .intro{color:#d2e5df;line-height:1.65}
+.cognitionTabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.cognitionTabs button,.cognitionLab button{border:1px solid #729b91;background:#234b53;color:#f2faf6;border-radius:10px;padding:10px 13px;min-height:44px;font:inherit;cursor:pointer;touch-action:manipulation}
+.cognitionTabs button.active,.cognitionLab button.primary{background:#d9bd79;color:#1b3035;border-color:#f0d99c;font-weight:700}
+.cognitionLab button:focus-visible,.cognitionLab input:focus-visible,.cognitionLab textarea:focus-visible{outline:3px solid #f0d99c;outline-offset:2px}
+.cognitionGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:15px}
+.cognitionPanel,.cognitionVisual,.cognitionActivity{background:#193943;border:1px solid #456b6c;border-radius:14px;padding:16px;min-width:0}
+.cognitionPanel h3,.cognitionActivity h3{color:#f0d99c;margin-top:0}
+.cognitionPanel p,.cognitionPanel li,.cognitionActivity p{line-height:1.65;color:#e0eee8}
+.cognitionPanel ul{padding-left:22px}
+.cognitionDiagram{width:100%;height:auto;display:block}
+.cognitionFact{padding:12px;border-left:3px solid #d9bd79;background:#244952;border-radius:7px;margin-top:12px;color:#e6f3ed}
+.cognitionActivities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.cognitionActivity label{display:block;margin:10px 0 5px;color:#dcece5}
+.cognitionActivity input,.cognitionActivity textarea,.cognitionActivity select{width:100%;box-sizing:border-box;min-height:44px;padding:10px;border:1px solid #729b91;border-radius:9px;background:#102e38;color:#f5fffb;font:inherit}
+.cognitionStatus{min-height:28px;margin-top:10px;color:#f0d99c;font-weight:600;line-height:1.5}
+.cognitionStimulus{padding:18px;background:#102e38;border:1px solid #66877d;border-radius:12px;text-align:center;font-size:1.3em;letter-spacing:.08em;margin:10px 0}
+.cognitionOptions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.cognitionOptions button{flex:1}
+.cognitionLab .cognitionStep{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px;background:#20434b;border-radius:9px}
+.cognitionStep b{color:#f0d99c;min-width:25px}
+@media(max-width:720px){.cognitionGrid,.cognitionActivities{grid-template-columns:1fr}.cognitionLab{padding:15px}.cognitionTabs button{flex:1 1 44%}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -767,6 +793,81 @@
 
 
 
+
+
+<section id="cognitionLab" class="cognitionLab">
+<h2>Laboratórium pozornosti, myslenia a kognitívnej kontroly</h2>
+<p class="intro">Ako si vyberáme, čomu venujeme pozornosť? Prečo nás zahltenie informáciami spomaľuje? A ako zistíme, či niečomu naozaj rozumieme? Toto laboratórium skúma kognitívne procesy a výkonné funkcie, ktoré nám pomáhajú plánovať, kontrolovať impulzy a riešiť problémy.</p>
+<div class="cognitionTabs" role="group" aria-label="Témy laboratória kognície">
+<button type="button" class="active" data-cognition="attention" aria-pressed="true">Pozornosť</button>
+<button type="button" data-cognition="load" aria-pressed="false">Kognitívna záťaž</button>
+<button type="button" data-cognition="executive" aria-pressed="false">Výkonné funkcie</button>
+<button type="button" data-cognition="meta" aria-pressed="false">Metakognícia</button>
+<button type="button" data-cognition="problem" aria-pressed="false">Riešenie problémov</button>
+</div>
+<div class="cognitionGrid">
+<div class="cognitionPanel" id="cognitionTopicPanel" aria-live="polite">
+<h3>Pozornosť: výber z množstva podnetov</h3>
+<p>Pozornosť pomáha vybrať informácie, ktoré sú v danej chvíli dôležité. Nie je to neobmedzený reflektor: jej kapacita je obmedzená a výber ovplyvňujú ciele, očakávania, novosť aj emócie.</p>
+<ul><li><strong>Selektívna pozornosť:</strong> zvýhodňuje vybrané podnety a potláča časť rušivých.</li><li><strong>Udržaná pozornosť:</strong> pomáha zostať pri úlohe dlhší čas.</li><li><strong>Rozdelená pozornosť:</strong> umožňuje koordinovať úlohy, ale pri náročných činnostiach výkon často klesá.</li></ul>
+<div class="cognitionFact">Mozog spravidla nevykonáva dve náročné vedomé úlohy úplne súčasne. Často medzi nimi rýchlo prepína, čo prináša časové a chybové náklady.</div>
+</div>
+<div class="cognitionVisual">
+<h3>Model kognitívneho riadenia</h3>
+<svg class="cognitionDiagram" viewBox="0 0 520 300" role="img" aria-label="Schéma vstupov, výberu pozornosti, pracovnej pamäti a kontroly odpovede">
+<defs><marker id="cogArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#e2c47e"/></marker></defs>
+<rect x="15" y="25" width="125" height="65" rx="12" fill="#526f86" stroke="#b8d7e3"/><text x="77" y="51" fill="white" text-anchor="middle" font-size="15">Podnety</text><text x="77" y="70" fill="white" text-anchor="middle" font-size="13">z prostredia</text>
+<path d="M140 57 H185" stroke="#e2c47e" stroke-width="3" marker-end="url(#cogArrow)"/>
+<rect x="190" y="25" width="135" height="65" rx="12" fill="#596b91" stroke="#c0c8e5"/><text x="257" y="51" fill="white" text-anchor="middle" font-size="15">Pozornosť</text><text x="257" y="70" fill="white" text-anchor="middle" font-size="13">výber priority</text>
+<path d="M325 57 H365" stroke="#e2c47e" stroke-width="3" marker-end="url(#cogArrow)"/>
+<rect x="370" y="25" width="135" height="65" rx="12" fill="#557d70" stroke="#bce2ce"/><text x="437" y="51" fill="white" text-anchor="middle" font-size="15">Pracovná</text><text x="437" y="70" fill="white" text-anchor="middle" font-size="13">pamäť</text>
+<path d="M437 90 V145 H325" stroke="#e2c47e" stroke-width="3" fill="none" marker-end="url(#cogArrow)"/>
+<rect x="190" y="145" width="135" height="65" rx="12" fill="#82684e" stroke="#e8c89c"/><text x="257" y="171" fill="white" text-anchor="middle" font-size="15">Kontrola</text><text x="257" y="190" fill="white" text-anchor="middle" font-size="13">a plánovanie</text>
+<path d="M190 177 H145 V245 H190" stroke="#e2c47e" stroke-width="3" fill="none" marker-end="url(#cogArrow)"/>
+<rect x="195" y="235" width="130" height="50" rx="12" fill="#526f86" stroke="#b8d7e3"/><text x="260" y="265" fill="white" text-anchor="middle" font-size="15">Odpoveď</text>
+<text x="15" y="275" fill="#dcece5" font-size="12">Zjednodušený model, nie doslovný jednosmerný okruh.</text>
+</svg>
+</div>
+</div>
+<div class="cognitionActivities">
+<div class="cognitionActivity">
+<h3>Experiment 1: selektívna pozornosť</h3>
+<p>V riadku nižšie spočítaj všetky písmená A. Nenechaj sa zmiasť podobnými znakmi. Potom zadaj výsledok.</p>
+<div id="cognitionAttentionStimulus" class="cognitionStimulus">A X A K O A M N A R A T O A</div>
+<label for="cognitionAttentionAnswer">Koľko písmen A si našla?</label><input id="cognitionAttentionAnswer" inputmode="numeric" placeholder="Počet">
+<button type="button" class="primary" id="cognitionAttentionCheck" style="margin-top:9px">Skontrolovať</button>
+<div id="cognitionAttentionStatus" class="cognitionStatus" aria-live="polite"></div>
+<button type="button" id="cognitionAttentionNew">Nové rozloženie</button>
+</div>
+<div class="cognitionActivity">
+<h3>Experiment 2: prepínanie úloh</h3>
+<p>Skús dve krátke úlohy. Najprv vyber, či je číslo párne alebo nepárne. Potom rozhodni, či je písmeno samohláska alebo spoluhláska. Všímaj si, či prepínanie mení tempo.</p>
+<div id="cognitionSwitchStimulus" class="cognitionStimulus">7</div>
+<div id="cognitionSwitchPrompt">Je číslo párne alebo nepárne?</div>
+<div class="cognitionOptions" id="cognitionSwitchOptions"><button type="button" data-switch="odd">Nepárne</button><button type="button" data-switch="even">Párne</button></div>
+<div id="cognitionSwitchStatus" class="cognitionStatus" aria-live="polite">Pokus 1 z 6.</div>
+<button type="button" id="cognitionSwitchReset">Začať odznova</button>
+</div>
+<div class="cognitionActivity">
+<h3>Experiment 3: metakognícia</h3>
+<p>Metakognícia je premýšľanie o vlastnom myslení. Najprv odpovedz na otázku, potom odhadni svoju istotu. Až následne uvidíš spätnú väzbu.</p>
+<p><strong>Otázka:</strong> Čo najlepšie vystihuje kognitívnu záťaž?</p>
+<div class="cognitionOptions" id="cognitionMetaOptions"><button type="button" data-meta="a">Počet informácií v dlhodobej pamäti</button><button type="button" data-meta="b">Nároky úlohy na obmedzené mentálne zdroje</button><button type="button" data-meta="c">Rýchlosť reflexov</button></div>
+<label for="cognitionConfidence">Ako veľmi si si istá? <span id="cognitionConfidenceValue">50 %</span></label><input id="cognitionConfidence" type="range" min="0" max="100" step="10" value="50">
+<button type="button" class="primary" id="cognitionMetaSubmit" style="margin-top:9px" disabled>Vyhodnotiť odpoveď</button>
+<div id="cognitionMetaStatus" class="cognitionStatus" aria-live="polite"></div>
+</div>
+<div class="cognitionActivity">
+<h3>Pomôcka: rozlož problém na kroky</h3>
+<p>Keď sa zasekneš, skús postupovať systematicky. Vyber problém zo života a vytvor si prvý konkrétny krok.</p>
+<label for="cognitionProblem">Čo chceš vyriešiť?</label><textarea id="cognitionProblem" placeholder="Napríklad: neviem sa sústrediť pri učení…"></textarea>
+<label for="cognitionFirstStep">Aký je najmenší ďalší krok?</label><input id="cognitionFirstStep" placeholder="Napríklad: odstránim jednu rušivú vec">
+<button type="button" class="primary" id="cognitionPlanBuild" style="margin-top:9px">Zostaviť postup</button>
+<div id="cognitionPlanResult" class="cognitionStatus" aria-live="polite"></div>
+</div>
+</div>
+<div class="cognitionFact"><strong>Dôležité upozornenie:</strong> experimenty sú krátke vzdelávacie ukážky, nie diagnostické testy pozornosti, ADHD, inteligencie ani pracovnej pamäti. Výkon ovplyvňuje displej, únava, prostredie, jazyk a skúsenosť.</div>
+</section>
 
 <section id="memoryLearningLab" class="memoryLearningLab">
 <h2>Laboratórium učenia, pamäti a zabúdania</h2>
@@ -1763,6 +1864,37 @@ root.querySelectorAll('[data-leading]').forEach(b=>b.addEventListener('click',()
 root.querySelectorAll('[data-flash]').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
 const dateInput=root.querySelector('#memoryStudyDate');dateInput.value=new Date().toISOString().slice(0,10);
 root.querySelector('#memoryScheduleBuild').addEventListener('click',()=>{if(!dateInput.value){root.querySelector('#memoryScheduleResult').textContent='Najprv vyber dátum.';return;}const base=new Date(dateInput.value+'T12:00:00');const offsets=[0,1,3,7,14];root.querySelector('#memoryScheduleResult').innerHTML=offsets.map((d,i)=>{const x=new Date(base);x.setDate(x.getDate()+d);return '<span><strong>D'+d+'</strong><br>'+x.toLocaleDateString('sk-SK')+'</span>';}).join('');});
+})();
+</script>
+
+
+<script>
+(function(){
+const root=document.getElementById('cognitionLab');if(!root)return;
+const topics={
+attention:{title:'Pozornosť: výber z množstva podnetov',html:'<p>Pozornosť pomáha vybrať informácie, ktoré sú v danej chvíli dôležité. Nie je to neobmedzený reflektor: jej kapacita je obmedzená a výber ovplyvňujú ciele, očakávania, novosť aj emócie.</p><ul><li><strong>Selektívna pozornosť:</strong> zvýhodňuje vybrané podnety a potláča časť rušivých.</li><li><strong>Udržaná pozornosť:</strong> pomáha zostať pri úlohe dlhší čas.</li><li><strong>Rozdelená pozornosť:</strong> umožňuje koordinovať úlohy, ale pri náročných činnostiach výkon často klesá.</li></ul><div class="cognitionFact">Mozog spravidla nevykonáva dve náročné vedomé úlohy úplne súčasne. Často medzi nimi rýchlo prepína, čo prináša časové a chybové náklady.</div>'},
+load:{title:'Kognitívna záťaž: koľko toho myseľ práve spracúva',html:'<p>Pracovná pamäť má obmedzenú kapacitu. Keď úloha vyžaduje držať naraz priveľa nových prvkov, porovnávať ich a ešte sledovať rušivé informácie, učenie sa môže spomaliť.</p><ul><li><strong>Vnútorná záťaž:</strong> vyplýva zo zložitosti samotnej látky a z toho, koľko prvkov treba vzájomne pochopiť.</li><li><strong>Vonkajšia záťaž:</strong> vzniká z neprehľadného vysvetlenia, zbytočných rušivých prvkov alebo zlej organizácie materiálu.</li><li><strong>Záťaž podporujúca učenie:</strong> mentálne úsilie venované vytváraniu schém a prepájaniu poznatkov.</li></ul><div class="cognitionFact">Praktický princíp: rozdeľ zložitú tému na zmysluplné časti, vysvetli si vzťahy a postupne pridávaj náročnosť. Zjednodušenie však nemá odstrániť podstatné súvislosti.</div>'},
+executive:{title:'Výkonné funkcie: riadenie cieľavedomého správania',html:'<p>Výkonné funkcie pomáhajú udržať cieľ, meniť stratégiu a regulovať reakcie. Nie sú jednou schopnosťou ani jedným „centrom“ v mozgu.</p><ul><li><strong>Inhibičná kontrola:</strong> zastaviť automatickú alebo nevhodnú reakciu.</li><li><strong>Pracovná pamäť:</strong> udržať informácie aktívne počas riešenia úlohy.</li><li><strong>Kognitívna flexibilita:</strong> zmeniť pravidlo, perspektívu alebo stratégiu, keď sa zmenia podmienky.</li><li><strong>Plánovanie:</strong> rozdeliť cieľ na kroky, odhadnúť zdroje a sledovať postup.</li></ul><div class="cognitionFact">Tieto procesy spolupracujú s rozsiahlymi sieťami vrátane prefrontálnych a parietálnych oblastí, bazálnych ganglií a ďalších systémov.</div>'},
+meta:{title:'Metakognícia: vedieť, čo viem a čo ešte nie',html:'<p>Metakognícia zahŕňa sledovanie vlastného učenia a reguláciu ďalších krokov. Nejde iba o pocit istoty – dôležité je porovnať odhad s tým, čo naozaj dokážeme.</p><ul><li><strong>Monitorovanie:</strong> odhadnem, či látke rozumiem a čo si pamätám.</li><li><strong>Kalibrácia:</strong> porovnávam svoju istotu so skutočnou úspešnosťou.</li><li><strong>Regulácia:</strong> rozhodnem sa, čo zopakovať, spomaliť alebo precvičiť iným spôsobom.</li></ul><div class="cognitionFact">Užitočný návyk: pred kontrolou odpovede si zapíš mieru istoty. Po spätnej väzbe sleduj, či tvoje odhady zodpovedajú výsledkom. Jeden pokus však nestačí na spoľahlivý obraz.</div>'},
+problem:{title:'Riešenie problémov: od nejasnosti k postupu',html:'<p>Pri riešení problému najprv potrebujeme pochopiť, čo je cieľ a aké obmedzenia platia. Až potom vyberáme stratégiu a skúšame ju.</p><ol><li><strong>Definuj problém:</strong> oddeľ pozorovateľné fakty od domnienok.</li><li><strong>Rozdeľ ho:</strong> nájdi menšie časti, ktoré sa dajú riešiť samostatne.</li><li><strong>Vytvor možnosti:</strong> navrhni viac než jedno riešenie.</li><li><strong>Otestuj malý krok:</strong> sleduj výsledok a uprav plán.</li><li><strong>Vyhodnoť:</strong> čo fungovalo, čo nie a čo si sa naučila?</li></ol><div class="cognitionFact">Keď sa riešenie nedarí, nemusí to znamenať nedostatok schopností. Niekedy treba zmeniť reprezentáciu problému, doplniť informácie alebo si dať prestávku.</div>'}
+};
+function showTopic(k){const t=topics[k];if(!t)return;root.querySelector('#cognitionTopicPanel').innerHTML='<h3>'+t.title+'</h3>'+t.html;root.querySelectorAll('[data-cognition]').forEach(b=>{const on=b.dataset.cognition===k;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
+root.querySelector('.cognitionTabs').addEventListener('click',e=>{const b=e.target.closest('[data-cognition]');if(b)showTopic(b.dataset.cognition);});
+const patterns=['A X A K O A M N A R A T O A','K A M A R O A X T A N A S A','O A R K A T A M X A P A N A'];
+let patternIndex=0;
+root.querySelector('#cognitionAttentionNew').addEventListener('click',()=>{patternIndex=(patternIndex+1)%patterns.length;root.querySelector('#cognitionAttentionStimulus').textContent=patterns[patternIndex];root.querySelector('#cognitionAttentionAnswer').value='';root.querySelector('#cognitionAttentionStatus').textContent='Nové rozloženie. Spočítaj písmená A.';});
+root.querySelector('#cognitionAttentionCheck').addEventListener('click',()=>{const v=Number(root.querySelector('#cognitionAttentionAnswer').value);const correct=(root.querySelector('#cognitionAttentionStimulus').textContent.match(/A/g)||[]).length;root.querySelector('#cognitionAttentionStatus').textContent=Number.isInteger(v)&&root.querySelector('#cognitionAttentionAnswer').value.trim()!==''?(v===correct?'Správne. Našla si všetkých '+correct+' písmen A.':'V tomto riadku je '+correct+' písmen A. Skús si všimnúť, či ti niektoré neušlo.'):'Zadaj celé číslo.';});
+const switchItems=[{kind:'n',v:7,key:'odd',prompt:'Je číslo párne alebo nepárne?',labels:['Nepárne','Párne'],values:['odd','even']},{kind:'l',v:'E',key:'vowel',prompt:'Je písmeno samohláska alebo spoluhláska?',labels:['Samohláska','Spoluhláska'],values:['vowel','consonant']},{kind:'n',v:4,key:'even',prompt:'Je číslo párne alebo nepárne?',labels:['Nepárne','Párne'],values:['odd','even']},{kind:'l',v:'M',key:'consonant',prompt:'Je písmeno samohláska alebo spoluhláska?',labels:['Samohláska','Spoluhláska'],values:['vowel','consonant']},{kind:'n',v:9,key:'odd',prompt:'Je číslo párne alebo nepárne?',labels:['Nepárne','Párne'],values:['odd','even']},{kind:'l',v:'A',key:'vowel',prompt:'Je písmeno samohláska alebo spoluhláska?',labels:['Samohláska','Spoluhláska'],values:['vowel','consonant']}];
+let switchIndex=0,switchScore=0;
+function drawSwitch(){const item=switchItems[switchIndex];root.querySelector('#cognitionSwitchStimulus').textContent=item.v;root.querySelector('#cognitionSwitchPrompt').textContent=item.prompt;const labels=item.kind==='n'?['Nepárne','Párne']:['Samohláska','Spoluhláska'];const values=item.kind==='n'?['odd','even']:['vowel','consonant'];root.querySelector('#cognitionSwitchOptions').innerHTML=labels.map((l,i)=>'<button type="button" data-switch="'+values[i]+'">'+l+'</button>').join('');root.querySelector('#cognitionSwitchStatus').textContent='Pokus '+(switchIndex+1)+' zo 6 · správne '+switchScore;}
+root.querySelector('#cognitionSwitchOptions').addEventListener('click',e=>{const b=e.target.closest('[data-switch]');if(!b)return;const item=switchItems[switchIndex];if(b.dataset.switch===item.key)switchScore++;switchIndex++;if(switchIndex>=switchItems.length){root.querySelector('#cognitionSwitchStimulus').textContent='Hotovo';root.querySelector('#cognitionSwitchPrompt').textContent='Dokončila si všetkých šesť úloh.';root.querySelector('#cognitionSwitchOptions').innerHTML='';root.querySelector('#cognitionSwitchStatus').textContent='Správne odpovede: '+switchScore+' zo 6. Pri prepínaní sa mení pravidlo, ktoré musíš práve použiť. Toto je ukážka, nie meranie rýchlosti ani schopností.';}else drawSwitch();});
+root.querySelector('#cognitionSwitchReset').addEventListener('click',()=>{switchIndex=0;switchScore=0;drawSwitch();});
+let metaChoice=null;
+root.querySelectorAll('[data-meta]').forEach(b=>b.addEventListener('click',()=>{metaChoice=b.dataset.meta;root.querySelectorAll('[data-meta]').forEach(x=>x.classList.toggle('primary',x===b));root.querySelector('#cognitionMetaSubmit').disabled=false;root.querySelector('#cognitionMetaStatus').textContent='Odpoveď vybraná. Nastav mieru istoty a potom si zobraz spätnú väzbu.';}));
+const confidence=root.querySelector('#cognitionConfidence');confidence.addEventListener('input',()=>{root.querySelector('#cognitionConfidenceValue').textContent=confidence.value+' %';});
+root.querySelector('#cognitionMetaSubmit').addEventListener('click',()=>{if(!metaChoice)return;const correct=metaChoice==='b';root.querySelector('#cognitionMetaStatus').textContent=(correct?'Tvoja odpoveď je správna.':'Správna odpoveď: nároky úlohy na obmedzené mentálne zdroje.')+' Tvoja istota bola '+confidence.value+' %. Metakognícia sa rozvíja porovnávaním odhadov s výsledkami v mnohých pokusoch, nie z jedinej otázky.';root.querySelector('#cognitionMetaSubmit').disabled=true;});
+root.querySelector('#cognitionPlanBuild').addEventListener('click',()=>{const p=root.querySelector('#cognitionProblem').value.trim(),s=root.querySelector('#cognitionFirstStep').value.trim();root.querySelector('#cognitionPlanResult').textContent=p&&s?'Tvoj pracovný plán: 1. Problém: '+p+' 2. Najmenší krok: '+s+' 3. Vyskúšaj ho v konkrétnom čase. 4. Pozoruj výsledok. 5. Podľa výsledku uprav ďalší krok.':'Doplň problém aj najmenší ďalší krok.';});
+drawSwitch();
 })();
 </script>
 
