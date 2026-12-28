@@ -399,6 +399,26 @@
 .socialFeedback{margin-top:12px;padding:12px;border-left:3px solid #70d6cf;background:#14283a;border-radius:8px;min-height:44px}
 .socialNote{font-size:.92rem;color:#b5c5d8;border-top:1px solid #31465f;margin-top:18px;padding-top:14px}
 @media(max-width:600px){.socialCognitionLab{padding:14px;margin:18px 10px}.socialTabs button{flex:1 1 44%;font-size:.9rem}}
+
+/* NeuroLab v39 – osobnosť a individuálne rozdiely */
+.personalityLab{margin:28px auto;padding:22px;max-width:1180px;background:linear-gradient(145deg,#17263b,#101a2b);border:1px solid #40516b;border-radius:22px}
+.personalityLab .intro{color:#c1d0e3;line-height:1.65}
+.personalityTabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.personalityTabs button,.personalityAction{border:1px solid #45617e;background:#1a2c43;color:#edf4ff;border-radius:12px;padding:11px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.personalityTabs button.active,.personalityAction.primary{background:#236b70;border-color:#70d6cf}
+.personalityGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.personalityPanel,.personalityActivity{background:#0d1929;border:1px solid #2c435d;border-radius:16px;padding:17px;line-height:1.6}
+.personalityPanel h3,.personalityActivity h3{margin-top:0;color:#9ce3dc}
+.personalityPanel li{margin:8px 0}
+.personalityNote{font-size:.92rem;color:#b5c5d8;border-top:1px solid #31465f;margin-top:18px;padding-top:14px}
+.personalityScale{display:grid;gap:14px;margin:14px 0}
+.personalityScale label{display:grid;gap:5px;color:#d9e5f3}
+.personalityScale input{width:100%;accent-color:#70d6cf}
+.personalityScale small{color:#9eb0c8}
+.personalityChoices{display:grid;gap:8px;margin:12px 0}
+.personalityChoices button{width:100%;text-align:left;background:#17283d;color:#edf4ff;border:1px solid #3a526d;border-radius:11px;padding:12px;min-height:46px;cursor:pointer}
+.personalityFeedback{margin-top:12px;padding:12px;border-left:3px solid #70d6cf;background:#14283a;border-radius:8px;min-height:44px}
+@media(max-width:600px){.personalityLab{padding:14px;margin:18px 10px}.personalityTabs button{flex:1 1 44%;font-size:.9rem}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -816,6 +836,62 @@
 
 
 
+
+<section id="personalityLab" class="personalityLab">
+<h2>Laboratórium osobnosti a individuálnych rozdielov</h2>
+<p class="intro">Prečo sa ľudia v rovnakej situácii správajú odlišne? Čo tvorí osobnosť, ako sa mení a do akej miery ju ovplyvňujú biologické predispozície, skúsenosti a prostredie? Budeme skúmať osobnosť bez nálepkovania a bez predstierania, že krátky dotazník dokáže človeka úplne opísať.</p>
+<div class="personalityTabs" role="group" aria-label="Témy osobnosti">
+<button type="button" class="active" data-personality="traits">Črty osobnosti</button>
+<button type="button" data-personality="bigfive">Model Big Five</button>
+<button type="button" data-personality="temperament">Temperament</button>
+<button type="button" data-personality="identity">Sebapoňatie a identita</button>
+<button type="button" data-personality="development">Vývin a prostredie</button>
+</div>
+<div class="personalityGrid">
+<div class="personalityPanel" id="personalityTopicPanel" aria-live="polite">
+<h3>Črty osobnosti: typické vzorce, nie pevné osudy</h3>
+<p>Osobnosť označuje relatívne stabilné vzorce prežívania, myslenia a správania. Črty opisujú tendencie, nie nemenné pravidlá.</p>
+<ul><li>Črta je pravdepodobnostná: človek môže konať inak podľa situácie.</li><li>Stabilita neznamená nemennosť; osobnosť sa môže vyvíjať.</li><li>Opis črty nie je hodnotenie charakteru ani morálky.</li></ul>
+<p><strong>Príklad:</strong> človek, ktorý je zvyčajne spoločenský, môže v neznámej skupine najprv mlčať.</p>
+</div>
+<div class="personalityActivity">
+<h3>Malé sebapozorovanie: päť dimenzií</h3>
+<p>Posuň škály podľa toho, ako sa zvyčajne vnímaš v poslednom období. Neexistujú správne ani nesprávne hodnoty.</p>
+<div class="personalityScale">
+<label>Otvorenosť voči skúsenostiam <small>1 = skôr známe a overené · 5 = rád/rada skúmam nové</small><input type="range" min="1" max="5" value="3" id="pOpen"><strong id="pOpenVal">3 / 5</strong></label>
+<label>Svedomitosť <small>1 = skôr spontánne · 5 = plánovanie a systematickosť</small><input type="range" min="1" max="5" value="3" id="pCon"><strong id="pConVal">3 / 5</strong></label>
+<label>Extraverzia <small>1 = skôr pokoj a samota · 5 = energia zo spoločnosti</small><input type="range" min="1" max="5" value="3" id="pExtra"><strong id="pExtraVal">3 / 5</strong></label>
+<label>Prívetivosť <small>1 = skôr priamosť a odstup · 5 = spolupráca a ohľaduplnosť</small><input type="range" min="1" max="5" value="3" id="pAgree"><strong id="pAgreeVal">3 / 5</strong></label>
+<label>Emocionálna reaktivita <small>1 = zvyčajne pokojnejšie reakcie · 5 = citlivejšie reakcie na záťaž</small><input type="range" min="1" max="5" value="3" id="pReact"><strong id="pReactVal">3 / 5</strong></label>
+</div>
+<button type="button" class="personalityAction primary" id="personalityReflect">Vytvoriť neutrálnu reflexiu</button>
+<div class="personalityFeedback" id="personalityResult" aria-live="polite">Tvoje nastavenia zostávajú v tomto cvičení iba na obrazovke. Výsledok nie je psychologický test ani diagnóza.</div>
+</div>
+</div>
+<div class="personalityGrid" style="margin-top:14px">
+<div class="personalityActivity">
+<h3>Situácia mení prejav</h3>
+<p>Predstav si, že máš predniesť krátku prezentáciu. Ako sa môže zmeniť tvoje správanie podľa okolností?</p>
+<div class="personalityChoices" id="personalitySituationChoices">
+<button type="button" data-situation="safe">Som medzi známymi a cítim sa bezpečne.</button>
+<button type="button" data-situation="new">Som pred neznámou skupinou a nepoznám očakávania.</button>
+<button type="button" data-situation="tired">Som unavený/á a mám málo času na prípravu.</button>
+</div>
+<div class="personalityFeedback" id="personalitySituationResult" aria-live="polite">Vyber situáciu a pozoruj, ako kontext môže meniť prejav tej istej osoby.</div>
+</div>
+<div class="personalityActivity">
+<h3>Črta, stav alebo rola?</h3>
+<p>„Dnes som nervózny/á pred skúškou.“ Čo tento výrok najlepšie opisuje?</p>
+<div class="personalityChoices" id="personalitySortChoices">
+<button type="button" data-psort="state">Dočasný stav v konkrétnej situácii.</button>
+<button type="button" data-psort="trait">Stabilnú črtu osobnosti.</button>
+<button type="button" data-psort="role">Sociálnu rolu.</button>
+</div>
+<div class="personalityFeedback" id="personalitySortResult" aria-live="polite">Vyber odpoveď a prečítaj si vysvetlenie.</div>
+</div>
+</div>
+<p class="personalityNote"><strong>Dôležité:</strong> Big Five je výskumný model piatich širokých dimenzií, nie typológia, ktorá rozdelí ľudí do piatich kategórií. Toto krátke sebapozorovanie nie je validovaný dotazník, neposkytuje normy ani diagnózu. Skóre sa nedá použiť na výber partnera, zamestnanca ani na predpovedanie správania jednotlivca. Osobnosť je len jedna časť človeka a jej prejav závisí aj od situácie, kultúry, zdravia, skúseností a cieľov.</p>
+</section>
 <section id="socialCognitionLab" class="socialCognitionLab">
 <h2>Laboratórium sociálnej kognície a medziľudského správania</h2>
 <p class="intro">Ako si vysvetľujeme správanie druhých? Ako rozlišujeme vlastné pocity od perspektívy iného človeka? A prečo skupina niekedy ovplyvní naše rozhodnutie? Preskúmame mechanizmy, ktoré pomáhajú orientovať sa v sociálnom svete — aj chyby, ku ktorým nás môžu viesť.</p>
@@ -2001,6 +2077,25 @@ root.querySelectorAll('[data-empathy]').forEach(b=>b.addEventListener('click',()
 root.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.group;root.querySelector('#socialGroupFeedback').textContent=v==='norm'?'To je normatívny vplyv: súhlas kvôli prijatiu alebo obave z vyčlenenia.':v==='info'?'To je informačný vplyv: súhlas, pretože skupinu považuješ za informovanejšiu.':'Oba vplyvy sa môžu kombinovať; rozhodnutie môže ovplyvniť aj neistota a situácia.';}));
 const labels={stereotype:'Stereotyp — zovšeobecnená predstava o skupine.',prejudice:'Predsudok — hodnotiaci postoj bez dostatočného poznania jednotlivca.',discrimination:'Diskriminácia — nerovnaké zaobchádzanie alebo konanie na základe skupinovej príslušnosti.'};
 root.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#socialSortFeedback').textContent=labels[b.dataset.sort];}));
+})();
+</script>
+
+<script>
+(function(){
+const root=document.getElementById('personalityLab');if(!root)return;
+const topics={
+traits:{title:'Črty osobnosti: tendencie, nie nálepky',html:'<p>Črty sú relatívne stabilné rozdiely medzi ľuďmi v typickom prežívaní a správaní. Vyjadrujú pravdepodobnosť, nie istotu.</p><ul><li>Opisujú, čo býva typické naprieč viacerými situáciami.</li><li>Prejav sa mení podľa cieľa, roly, únavy a sociálneho prostredia.</li><li>Jedno správanie nestačí na spoľahlivý záver o osobnosti.</li></ul><p><strong>Príklad:</strong> niekto môže byť obyčajne pokojný, no pri dôležitej udalosti reagovať intenzívne.</p>'},
+bigfive:{title:'Big Five: päť širokých dimenzií',html:'<p>Model piatich faktorov opisuje osobnosť na piatich kontinuálnych osiach:</p><ul><li><strong>Otvorenosť:</strong> zvedavosť, predstavivosť a záujem o nové skúsenosti.</li><li><strong>Svedomitosť:</strong> organizovanosť, vytrvalosť a plánovanie.</li><li><strong>Extraverzia:</strong> spoločenská energia, aktivita a vyhľadávanie stimulácie.</li><li><strong>Prívetivosť:</strong> spolupráca, dôvera a ohľaduplnosť.</li><li><strong>Neuroticizmus / emocionálna reaktivita:</strong> sklon častejšie alebo intenzívnejšie prežívať negatívne emócie.</li></ul><p>Každá dimenzia má viacero stránok. Vyššia ani nižšia hodnota nie je automaticky lepšia.</p>'},
+temperament:{title:'Temperament: biologické základy a regulácia',html:'<p>Temperament označuje skoré individuálne rozdiely v reaktivite a sebaregulácii. Súvisí s biologickými predispozíciami, ale jeho prejav formujú skúsenosti a prostredie.</p><ul><li>Reaktivita: ako rýchlo a intenzívne reagujeme na podnety.</li><li>Regulácia: ako dokážeme reakciu usmerniť alebo obnoviť rovnováhu.</li><li>Temperament nie je osud ani jednoduchá škatuľka typu „cholerik“.</li></ul><p><strong>Príklad:</strong> dvaja ľudia môžu na hlučné prostredie reagovať rozdielne a obaja sa môžu naučiť stratégie, ktoré im pomáhajú.</p>'},
+identity:{title:'Sebapoňatie a identita: ako vnímame sami seba',html:'<p>Sebapoňatie je súbor predstáv a hodnotení, ktoré máme o sebe. Identita zahŕňa aj hodnoty, vzťahy, príslušnosti, životné príbehy a roly.</p><ul><li>Identita má osobnú aj sociálnu stránku.</li><li>Niektoré časti sú stabilné, iné sa menia s vývinom a skúsenosťami.</li><li>Roly sa môžu meniť bez toho, aby človek stratil svoju hodnotu.</li></ul><p><strong>Reflexia:</strong> „Kto som?“ môže mať viac odpovedí podľa toho, či hovoríme o hodnotách, záujmoch, vzťahoch alebo cieľoch.</p>'},
+development:{title:'Vývin osobnosti: gény, prostredie a skúsenosti',html:'<p>Individuálne rozdiely vznikajú pôsobením mnohých faktorov. Genetické vplyvy a prostredie sa navzájom ovplyvňujú; nejde o súťaž, v ktorej musí vyhrať iba jedna príčina.</p><ul><li>Rodina, škola, kultúra a vzťahy vytvárajú príležitosti aj obmedzenia.</li><li>Ľudia si čiastočne vyberajú prostredia, ktoré im vyhovujú, a tým ovplyvňujú vlastný vývin.</li><li>Osobnostné črty majú určitú stabilitu, no zmena je možná počas života.</li></ul><p>Genetická dedičnosť opisuje rozdiely v konkrétnej populácii a prostredí; nehovorí, aká časť osobnosti konkrétneho človeka je „daná génmi“.</p>'}
+};
+root.querySelectorAll('[data-personality]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-personality]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});const t=topics[b.dataset.personality];root.querySelector('#personalityTopicPanel').innerHTML='<h3>'+t.title+'</h3>'+t.html;}));
+[['pOpen','pOpenVal'],['pCon','pConVal'],['pExtra','pExtraVal'],['pAgree','pAgreeVal'],['pReact','pReactVal']].forEach(([id,out])=>{const el=root.querySelector('#'+id),v=root.querySelector('#'+out);el.addEventListener('input',()=>v.textContent=el.value+' / 5');});
+root.querySelector('#personalityReflect').addEventListener('click',()=>{const names=[['Otvorenosť','pOpen'],['Svedomitosť','pCon'],['Extraverzia','pExtra'],['Prívetivosť','pAgree'],['Emocionálna reaktivita','pReact']];const vals=names.map(([n,id])=>n+': '+root.querySelector('#'+id).value+'/5');root.querySelector('#personalityResult').textContent='Tvoje aktuálne sebapozorovanie — '+vals.join(' · ')+'. Ber ho ako momentálny opis, nie pevnú vlastnosť. Skús si všimnúť, v ktorých situáciách sa prejavuje inak.';});
+const situationText={safe:'V známom a bezpečnom prostredí môže byť jednoduchšie hovoriť spontánne a zapojiť sa. To však neznamená, že každý človek sa tak musí správať.',new:'Neistota a neznáme publikum môžu zvýšiť opatrnosť alebo napätie. Prejav ovplyvňuje aj skúsenosť, príprava a vnímaná bezpečnosť.',tired:'Únava a časový tlak môžu znížiť trpezlivosť, sústredenie či schopnosť regulovať emócie. Nie je fér zamieňať dočasný stav za stabilnú črtu.'};
+root.querySelectorAll('[data-situation]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#personalitySituationResult').textContent=situationText[b.dataset.situation];}));
+root.querySelectorAll('[data-psort]').forEach(b=>b.addEventListener('click',()=>{const out=root.querySelector('#personalitySortResult');out.textContent=b.dataset.psort==='state'?'Správne: nervozita pred skúškou je opísaná ako dočasný stav viazaný na situáciu. Ak by sa opakovala často, stále by bolo potrebné skúmať kontext.':b.dataset.psort==='trait'?'Jedna konkrétna epizóda nestačí na záver o stabilnej črte. Črta sa odhaduje z opakujúcich sa vzorcov v rôznych situáciách.':'Sociálna rola označuje napríklad rolu študenta, rodiča alebo kolegu. Výrok opisuje skôr momentálne prežívanie.';}));
 })();
 </script>
 </body></html>
