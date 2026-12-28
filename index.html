@@ -186,6 +186,38 @@
 .receptorNote{font-size:.9em;line-height:1.6;color:#c5d7d6;margin:14px 0 0}
 @media(max-width:680px){.receptorGrid{grid-template-columns:1fr}.receptorVisual svg{min-height:170px}.receptorControls button{padding:9px 7px;font-size:.9rem}}
 
+
+/* v31 — synaptická plasticita */
+.plasticityLab{margin:22px auto;padding:clamp(14px,3vw,24px);max-width:1100px;background:linear-gradient(145deg,rgba(42,43,65,.96),rgba(22,48,61,.97));border:1px solid rgba(164,178,218,.3);border-radius:18px;color:#f0f2fb}
+.plasticityLab h2{margin-top:0}.plasticityLab .intro{line-height:1.6;color:#cbd3e8}
+.plasticityTabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.plasticityLab button{min-height:44px;padding:10px 13px;border:1px solid #7182a5;border-radius:11px;background:#303b59;color:#f5f6ff;font:inherit;cursor:pointer;touch-action:manipulation}
+.plasticityLab button.active{background:#d0ad68;border-color:#f1d99f;color:#20283b;font-weight:700}
+.plasticityLab button:focus-visible{outline:3px solid #f5d98c;outline-offset:2px}
+.plasticityGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:15px}
+.plasticityVisual,.plasticityInfo{padding:13px;border:1px solid rgba(174,190,224,.22);border-radius:14px;background:rgba(7,15,32,.34)}
+.plasticityVisual svg{width:100%;height:auto;display:block}
+.plasticityVisual .synapseMem{stroke:#8cb5c6;stroke-width:10;stroke-linecap:round}
+.plasticityVisual .vesicle{fill:#e7bd72;stroke:#fff0c7;stroke-width:1.5}
+.plasticityVisual .transmitter{fill:#f4d68e;stroke:#fff5d8;stroke-width:1}
+.plasticityVisual .spine{fill:#8bb4d7;stroke:#d9ecff;stroke-width:3}
+.plasticityVisual .receptor{fill:#d7b16b;stroke:#fff0c7;stroke-width:2}
+.plasticityVisual .flow{stroke:#f5d78f;stroke-width:3;stroke-dasharray:5 6;opacity:.85}
+.plasticityVisual .extra{opacity:0}
+.plasticityVisual.is-strong .extra{opacity:1}
+.plasticityVisual.is-weak .receptor{opacity:.42}
+.plasticityVisual.is-homeo .spine{fill:#9d9bc8}
+.plasticityInfo h3{margin:3px 0 8px;color:#f0d18b}
+.plasticityInfo p{line-height:1.62}
+.plasticityStep{padding:13px;border-left:3px solid #d5ad61;background:rgba(213,173,97,.1);border-radius:8px;margin-top:12px;line-height:1.6}
+.plasticityMetric{margin:12px 0;padding:12px;background:rgba(7,15,32,.36);border-radius:10px}
+.plasticityMeter{height:12px;border-radius:20px;background:#39435d;overflow:hidden;margin-top:8px}
+.plasticityMeter span{display:block;height:100%;width:50%;background:linear-gradient(90deg,#789fc8,#e6c47b);transition:width .25s ease}
+.plasticityControls{display:flex;gap:9px;margin-top:12px}
+.plasticityControls button{flex:1}
+.plasticityNote{font-size:.9em;line-height:1.6;color:#cbd3e8;margin:14px 0 0}
+@media(max-width:680px){.plasticityGrid{grid-template-columns:1fr}.plasticityControls button{padding:9px 7px;font-size:.9rem}}
+
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -495,6 +527,52 @@
 <button type="button" id="receptorNext">Ďalší krok →</button>
 </div>
 <p class="receptorNote"><strong>Dôležité:</strong> obsadenie receptoru automaticky neznamená rovnakú veľkosť účinku. Výsledok závisí od typu a množstva receptorov, ich umiestnenia, väzbovej afinity, účinnosti ligandu, citlivosti bunky a regulačných procesov vrátane desenzitizácie. Toto je učebný model, nie návod na výber alebo užívanie liekov.</p>
+</section>
+
+
+<section id="plasticityLab" class="plasticityLab">
+<h2>Laboratórium neuroplasticity a synaptického učenia</h2>
+<p class="intro">Mozog sa mení skúsenosťou. Synaptická plasticita označuje zmeny účinnosti spojení medzi neurónmi; niektoré zmeny sú krátkodobé, iné sa pri vhodných podmienkach stabilizujú. Preskúmaj štyri dôležité princípy.</p>
+<div class="plasticityTabs" role="group" aria-label="Typ synaptickej plasticity">
+<button type="button" data-plastic="ltp" class="active">Dlhodobé zosilnenie (LTP)</button>
+<button type="button" data-plastic="ltd">Dlhodobé oslabenie (LTD)</button>
+<button type="button" data-plastic="stdp">Časovanie impulzov (STDP)</button>
+<button type="button" data-plastic="homeo">Homeostatická plasticita</button>
+</div>
+<div class="plasticityGrid">
+<div class="plasticityVisual" id="plasticityVisual">
+<svg viewBox="0 0 520 310" role="img" aria-label="Schéma synaptického spojenia medzi dvoma neurónmi">
+<path d="M75 26 Q75 8 100 8 H330 Q355 8 355 34 V112 Q355 136 331 136 H98 Q75 136 75 112Z" fill="#46617c" stroke="#a9c8e3" stroke-width="3"/>
+<text x="92" y="34" fill="#edf5ff" font-size="14">Presynaptické zakončenie</text>
+<circle class="vesicle" cx="145" cy="82" r="13"/><circle class="vesicle" cx="190" cy="88" r="13"/><circle class="vesicle" cx="235" cy="77" r="13"/>
+<circle class="transmitter" cx="145" cy="82" r="4"/><circle class="transmitter" cx="190" cy="88" r="4"/><circle class="transmitter" cx="235" cy="77" r="4"/>
+<path class="flow" d="M180 145V181M170 171L180 183L190 171"/>
+<path class="synapseMem" d="M55 194H465" opacity=".7"/>
+<text x="190" y="169" fill="#d9e7f7" font-size="13">Synaptická štrbina</text>
+<path d="M55 239 Q85 211 115 239 T175 239 T235 239 T295 239 T355 239 T415 239 T475 239 V294 H55Z" fill="#34576a" stroke="#a9d2d7" stroke-width="3"/>
+<text x="68" y="286" fill="#eaf7f7" font-size="13">Postsynaptická bunka</text>
+<path class="spine" d="M218 238 Q207 216 218 204 Q232 194 246 204 Q257 216 246 238Z"/>
+<path class="receptor" d="M220 207L220 185Q232 175 244 185L244 207Z"/>
+<path class="receptor extra" d="M265 207L265 185Q277 175 289 185L289 207Z"/>
+<path class="receptor extra" d="M310 207L310 185Q322 175 334 185L334 207Z"/>
+<text x="354" y="219" fill="#f3d99e" font-size="12">Receptory</text>
+<path d="M340 222L330 207" stroke="#f3d99e" stroke-width="1.5"/>
+</svg>
+<div class="receptorCaption">Schéma je koncepčná: počet receptorov, tvar tŕňa a sila spojenia sa v skutočnom mozgu menia zložitejšie.</div>
+</div>
+<div class="plasticityInfo" aria-live="polite">
+<h3 id="plasticityTitle">Dlhodobé zosilnenie (LTP)</h3>
+<p id="plasticityDescription"></p>
+<div class="plasticityStep" id="plasticityStep"></div>
+<div class="plasticityMetric"><strong id="plasticityMetricLabel">Modelová účinnosť spojenia</strong><div><span id="plasticityMetricText">Zvýšená</span></div><div class="plasticityMeter"><span id="plasticityMeterFill"></span></div></div>
+<p id="plasticityExample"></p>
+</div>
+</div>
+<div class="plasticityControls">
+<button type="button" id="plasticityPrev">← Predchádzajúci krok</button>
+<button type="button" id="plasticityNext">Ďalší krok →</button>
+</div>
+<p class="plasticityNote"><strong>Vedecké spresnenie:</strong> LTP a LTD sú experimentálne opísané formy zmeny synaptickej účinnosti, nie jediné vysvetlenie učenia. Pamäť vzniká v rozsiahlych sieťach a zahŕňa aj zmeny vnútri neurónov, inhibičné okruhy, spánok, opakovanie a kontext. Plasticita nie je automaticky vždy prospešná.</p>
 </section>
 
 <div id="glossary" class="glossary">
@@ -1033,6 +1111,39 @@ root.querySelectorAll('[data-receptor]').forEach(b=>b.addEventListener('click',(
 root.querySelectorAll('[data-rtype]').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.rtype;root.querySelectorAll('[data-rtype]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
 $('receptorPrev').addEventListener('click',()=>{if(step>0){step--;draw()}});
 $('receptorNext').addEventListener('click',()=>{if(step<2){step++;draw()}});
+draw();
+})();
+</script>
+
+
+<script>
+(()=> {
+const root=document.querySelector('#plasticityLab');if(!root)return;
+const $=id=>root.querySelector('#'+id);
+const topics={
+ltp:{title:'Dlhodobé zosilnenie (LTP)',desc:'LTP je pretrvávajúce zvýšenie účinnosti prenosu na synapse po určitých vzorcoch aktivity. V mnohých glutamátergických synapsiách hipokampu sa na jeho indukcii podieľajú NMDA receptory a vstup vápnika do postsynaptickej bunky.',steps:['Neuróny sa aktivujú vo vhodnom časovom a frekvenčnom vzorci.','Pri niektorých synapsiách sa aktivujú NMDA receptory a do bunky vstupuje Ca²⁺.','Vnútrobunkové signály môžu zvýšiť účinnosť AMPA receptorov a podporiť ďalšie štrukturálne zmeny.'],metric:82,label:'Zvýšená',example:'Príklad: opakované aktívne vybavovanie učiva môže podporiť stabilnejšie pamäťové stopy. Samotné opakovanie však nezaručuje LTP v konkrétnej synapse.'},
+ltd:{title:'Dlhodobé oslabenie (LTD)',desc:'LTD je dlhšie trvajúce zníženie synaptickej účinnosti po určitých vzorcoch aktivity. V niektorých systémoch sa spája s odlišným priebehom vápnikových signálov a s odstraňovaním alebo preskupovaním receptorov.',steps:['Synapsa dostáva určitý vzorec opakovanej alebo časovo rozloženej aktivity.','V bunke vznikne signál, ktorý podporuje mechanizmy oslabenia prenosu.','Môže sa znížiť počet alebo účinnosť niektorých postsynaptických receptorov.'],metric:28,label:'Znížená',example:'Príklad: oslabenie niektorých spojení môže pomáhať aktualizovať naučené asociácie a prispievať k flexibilite siete.'},
+stdp:{title:'Plasticita závislá od časovania (STDP)',desc:'Pri STDP môže smer zmeny synaptickej účinnosti závisieť od presného časového poradia aktivácie presynaptického a postsynaptického neurónu. Klasický model často zosilňuje spojenie, keď presynaptický impulz krátko predchádza postsynaptickému; opačné poradie môže viesť k oslabeniu. Pravidlá sa líšia podľa synapsie a okruhu.',steps:['Presynaptický neurón vyšle signál a krátko nato sa aktivuje postsynaptický neurón.','Časový odstup sa môže interpretovať ako súvislosť medzi vstupom a odpoveďou.','Pri opačnom poradí impulzov môže byť zmena odlišná; presné pravidlo závisí od biologického systému.'],metric:65,label:'Závisí od časovania',example:'Príklad: časová súvislosť medzi podnetom a odpoveďou môže ovplyvňovať, ktoré spojenia sa v sieti posilnia.'},
+homeo:{title:'Homeostatická plasticita',desc:'Homeostatické mechanizmy pomáhajú stabilizovať celkovú aktivitu neurónov a okruhov. Ak je aktivita dlhšie príliš vysoká alebo nízka, bunky môžu upravovať svoju citlivosť alebo synaptické vstupy tak, aby sa sieť neodchýlila do extrémov.',steps:['Sieť dlhší čas zaznamenáva odchýlku od svojho regulačného rozsahu aktivity.','Neuróny menia citlivosť, excitabilitu alebo silu viacerých synaptických vstupov.','Úpravy pomáhajú zachovať stabilitu, pričom nevymažú všetky špecifické rozdiely medzi spojeniami.'],metric:54,label:'Stabilizácia',example:'Príklad: homeostatické mechanizmy môžu vyvažovať lokálne zosilňovanie a oslabovanie, aby sieť zostala funkčná.'}
+};
+let topic='ltp',step=0;
+function draw(){
+const t=topics[topic];
+$('plasticityTitle').textContent=t.title;
+$('plasticityDescription').textContent=t.desc;
+$('plasticityStep').textContent='Krok '+(step+1)+' / 3 — '+t.steps[step];
+$('plasticityMetricText').textContent=t.label;
+$('plasticityMeterFill').style.width=t.metric+'%';
+$('plasticityExample').textContent=t.example;
+$('plasticityVisual').classList.toggle('is-strong',topic==='ltp');
+$('plasticityVisual').classList.toggle('is-weak',topic==='ltd');
+$('plasticityVisual').classList.toggle('is-homeo',topic==='homeo');
+$('plasticityPrev').disabled=step===0;$('plasticityNext').disabled=step===2;
+$('plasticityPrev').style.opacity=step===0?'.45':'1';$('plasticityNext').style.opacity=step===2?'.45':'1';
+}
+root.querySelectorAll('[data-plastic]').forEach(b=>b.addEventListener('click',()=>{topic=b.dataset.plastic;step=0;root.querySelectorAll('[data-plastic]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
+$('plasticityPrev').addEventListener('click',()=>{if(step>0){step--;draw()}});
+$('plasticityNext').addEventListener('click',()=>{if(step<2){step++;draw()}});
 draw();
 })();
 </script>
