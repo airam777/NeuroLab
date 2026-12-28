@@ -379,6 +379,26 @@
 .cognitionStep b{color:#f0d99c;min-width:25px}
 @media(max-width:720px){.cognitionGrid,.cognitionActivities{grid-template-columns:1fr}.cognitionLab{padding:15px}.cognitionTabs button{flex:1 1 44%}}
 
+
+/* NeuroLab v38 – sociálna kognícia */
+.socialCognitionLab{margin:28px auto;padding:22px;max-width:1180px;background:linear-gradient(145deg,#14243a,#101a2b);border:1px solid #36506b;border-radius:22px}
+.socialCognitionLab .intro{color:#c1d0e3;line-height:1.65}
+.socialTabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.socialTabs button,.socialAction{border:1px solid #45617e;background:#1a2c43;color:#edf4ff;border-radius:12px;padding:11px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.socialTabs button.active,.socialAction.primary{background:#236b70;border-color:#70d6cf}
+.socialGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.socialPanel,.socialActivity{background:#0d1929;border:1px solid #2c435d;border-radius:16px;padding:17px;line-height:1.6}
+.socialPanel h3,.socialActivity h3{margin-top:0;color:#9ce3dc}
+.socialPanel li{margin:8px 0}
+.socialFlow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:15px 0}
+.socialFlow span{background:#20364f;border:1px solid #3a5874;border-radius:10px;padding:9px;font-size:.9rem}
+.socialFlow b{color:#70d6cf}
+.socialOptions{display:grid;gap:8px;margin:12px 0}
+.socialOptions button{width:100%;text-align:left;background:#17283d;color:#edf4ff;border:1px solid #3a526d;border-radius:11px;padding:12px;min-height:46px;cursor:pointer}
+.socialOptions button:focus,.socialOptions button:hover{border-color:#70d6cf}
+.socialFeedback{margin-top:12px;padding:12px;border-left:3px solid #70d6cf;background:#14283a;border-radius:8px;min-height:44px}
+.socialNote{font-size:.92rem;color:#b5c5d8;border-top:1px solid #31465f;margin-top:18px;padding-top:14px}
+@media(max-width:600px){.socialCognitionLab{padding:14px;margin:18px 10px}.socialTabs button{flex:1 1 44%;font-size:.9rem}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -795,6 +815,71 @@
 
 
 
+
+<section id="socialCognitionLab" class="socialCognitionLab">
+<h2>Laboratórium sociálnej kognície a medziľudského správania</h2>
+<p class="intro">Ako si vysvetľujeme správanie druhých? Ako rozlišujeme vlastné pocity od perspektívy iného človeka? A prečo skupina niekedy ovplyvní naše rozhodnutie? Preskúmame mechanizmy, ktoré pomáhajú orientovať sa v sociálnom svete — aj chyby, ku ktorým nás môžu viesť.</p>
+<div class="socialFlow" aria-label="Zjednodušený model sociálneho porozumenia"><span>Situácia</span><b>→</b><span>Interpretácia</span><b>→</b><span>Odhad zámeru a emócie</span><b>→</b><span>Reakcia</span><b>→</b><span>Spätná väzba a korekcia</span></div>
+<div class="socialTabs" role="group" aria-label="Témy sociálnej kognície">
+<button type="button" class="active" data-social="social">Sociálna kognícia</button>
+<button type="button" data-social="theory">Teória mysle</button>
+<button type="button" data-social="empathy">Empatia</button>
+<button type="button" data-social="attribution">Atribúcie</button>
+<button type="button" data-social="groups">Skupiny a stereotypy</button>
+</div>
+<div class="socialGrid">
+<div class="socialPanel" id="socialTopicPanel" aria-live="polite">
+<h3>Ako čítame sociálne situácie</h3>
+<p>Sociálna kognícia je spracovanie informácií o ľuďoch, vzťahoch, skupinách a sociálnych situáciách. Vytvárame odhady, no tie sú vždy čiastočné a opraviteľné.</p>
+<ul><li>Všímame si správanie, kontext a predchádzajúce skúsenosti.</li><li>Rýchle úsudky šetria čas, ale môžu prehliadnuť dôležité okolnosti.</li><li>Presnejšie porozumenie často vyžaduje otázku a nové informácie.</li></ul>
+<p><strong>Príklad:</strong> krátka odpoveď nemusí znamenať hnev — človek môže byť v strese alebo sa ponáhľať.</p>
+</div>
+<div class="socialActivity">
+<h3>Mini laboratórium: čo si myslí druhý?</h3>
+<p id="socialActivityPrompt">Kamarátka si prečíta správu, ale zatiaľ neodpovie. Čo z toho môžeme bezpečne vyvodiť?</p>
+<div class="socialOptions" id="socialActivityOptions">
+<button type="button" data-social-choice="a">Určite sa na mňa hnevá.</button>
+<button type="button" data-social-choice="b">Zatiaľ neviem; existuje viac vysvetlení.</button>
+<button type="button" data-social-choice="c">Určite ma ignoruje.</button>
+</div>
+<div class="socialFeedback" id="socialActivityFeedback" aria-live="polite">Vyber možnosť. Potom odkryjeme ďalšie možné kontexty.</div>
+<button type="button" class="socialAction" id="socialRevealContext">Odhaľ možné okolnosti</button>
+</div>
+</div>
+<div class="socialGrid" style="margin-top:14px">
+<div class="socialActivity">
+<h3>Empatia v rozhovore</h3>
+<p>Niekto povie: „Dnes toho mám naozaj veľa a mám pocit, že nič nestíham.“ Ktorá reakcia najlepšie prejaví porozumenie bez vnucovania riešenia?</p>
+<div class="socialOptions" id="socialEmpathyOptions">
+<button type="button" data-empathy="a">„To nič nie je, iní to majú horšie.“</button>
+<button type="button" data-empathy="b">„Znie to vyčerpávajúco. Chceš mi povedať, čo je teraz najťažšie?“</button>
+<button type="button" data-empathy="c">„Musíš si lepšie zorganizovať čas.“</button>
+</div>
+<div class="socialFeedback" id="socialEmpathyFeedback" aria-live="polite">Skús vybrať odpoveď, ktorá najprv uzná prežívanie druhého.</div>
+</div>
+<div class="socialActivity">
+<h3>Skupinový vplyv: dva dôvody súhlasu</h3>
+<p>Skupina tvrdí, že nejednoznačný obrázok zobrazuje určitý predmet. Ty si si neistý/á. Prečo by si mohol/mohla súhlasiť?</p>
+<div class="socialOptions" id="socialGroupOptions">
+<button type="button" data-group="norm">Aby som nevyčnieval/a a skupina ma prijala.</button>
+<button type="button" data-group="info">Lebo predpokladám, že ostatní majú viac informácií.</button>
+<button type="button" data-group="both">Oba dôvody môžu pôsobiť súčasne.</button>
+</div>
+<div class="socialFeedback" id="socialGroupFeedback" aria-live="polite">Normatívny vplyv súvisí s prijatím; informačný s presvedčením, že druhí môžu mať pravdu.</div>
+</div>
+</div>
+<div class="socialActivity" style="margin-top:14px">
+<h3>Rozlíš tri pojmy</h3>
+<p><strong>Stereotyp</strong> je zovšeobecnená predstava o skupine. <strong>Predsudok</strong> je hodnotiaci postoj. <strong>Diskriminácia</strong> je nerovnaké zaobchádzanie alebo konanie.</p>
+<div class="socialOptions" id="socialSortOptions">
+<button type="button" data-sort="stereotype">„Ľudia z tejto skupiny sú vraj všetci rovnakí.“</button>
+<button type="button" data-sort="prejudice">„Nemám ich rád/rada, hoci ich osobne nepoznám.“</button>
+<button type="button" data-sort="discrimination">„Odmietnem uchádzača iba pre jeho skupinovú príslušnosť.“</button>
+</div>
+<div class="socialFeedback" id="socialSortFeedback" aria-live="polite">Ťukni na výrok a zobraz jeho kategóriu. Potom si všimni rozdiel medzi predstavou, postojom a konaním.</div>
+</div>
+<p class="socialNote"><strong>Vedecké a etické upozornenie:</strong> tieto modelové situácie nie sú testom empatie, osobnosti ani schopnosti „čítať ľudí“. Z jedného gesta, správy či správania nemožno spoľahlivo určiť úmysel. Stereotypy nie sú nástrojom na posudzovanie jednotlivca. Najspoľahlivejšou cestou k porozumeniu býva kontext, otvorená otázka a ochota opraviť prvý úsudok.</p>
+</section>
 <section id="cognitionLab" class="cognitionLab">
 <h2>Laboratórium pozornosti, myslenia a kognitívnej kontroly</h2>
 <p class="intro">Ako si vyberáme, čomu venujeme pozornosť? Prečo nás zahltenie informáciami spomaľuje? A ako zistíme, či niečomu naozaj rozumieme? Toto laboratórium skúma kognitívne procesy a výkonné funkcie, ktoré nám pomáhajú plánovať, kontrolovať impulzy a riešiť problémy.</p>
@@ -1898,4 +1983,24 @@ drawSwitch();
 })();
 </script>
 
+
+<script>
+(function(){
+const root=document.getElementById('socialCognitionLab');if(!root)return;
+const topics={
+social:{title:'Sociálna kognícia: ako si vytvárame obraz o druhých',html:'<p>Sociálna kognícia zahŕňa vnímanie, interpretáciu, zapamätanie a predvídanie informácií o ľuďoch a sociálnych situáciách.</p><ul><li><strong>Automatické spracovanie:</strong> rýchle, často bez vedomého úsilia.</li><li><strong>Kontrolované spracovanie:</strong> pomalšie preverovanie dôkazov a alternatív.</li><li><strong>Kontext:</strong> rovnaké správanie môže mať rôzne príčiny podľa situácie.</li></ul><p><strong>Príklad:</strong> mlčanie môže znamenať nesúhlas, únavu, premýšľanie alebo rešpektovanie priestoru.</p>'},
+theory:{title:'Teória mysle: odhad perspektívy druhého',html:'<p>Teória mysle je schopnosť uvažovať o tom, že iní ľudia majú vlastné presvedčenia, vedomosti, túžby a zámery, ktoré sa môžu líšiť od našich.</p><ul><li>Rozlišujeme, čo viem ja a čo môže vedieť druhý.</li><li>Uvažujeme o presvedčení druhého aj vtedy, keď je neúplné alebo nesprávne.</li><li>Schopnosť sa vyvíja a závisí od úlohy, jazyka, kontextu aj skúseností.</li></ul><p><strong>Príklad:</strong> človek hľadá kľúče tam, kde si myslí, že ich nechal — nie tam, kde ich v skutočnosti niekto premiestnil.</p><p>Neznamená to, že vieme čítať myšlienky. Ide o hypotézy, ktoré treba overovať.</p>'},
+empathy:{title:'Empatia: porozumenie nie je to isté ako súhlas',html:'<ul><li><strong>Kognitívna empatia:</strong> snaha pochopiť perspektívu a myšlienky druhého.</li><li><strong>Afektívna empatia:</strong> emocionálna odozva na prežívanie druhého.</li><li><strong>Súcit:</strong> záujem o dobro druhého a ochota podporiť ho.</li></ul><p>Empatia neznamená, že musíme cítiť presne to isté, ani že musíme so všetkým súhlasiť. Pomáha pomenovať neistotu: „Možno to vnímaš inak — chceš mi o tom povedať viac?“</p>'},
+attribution:{title:'Atribúcie: ako vysvetľujeme príčiny správania',html:'<p>Atribúcia je pripisovanie príčiny správaniu alebo udalosti.</p><ul><li><strong>Dispozičné vysvetlenie:</strong> zameriava sa na vlastnosti človeka.</li><li><strong> situačné vysvetlenie:</strong> zohľadňuje okolnosti, tlak a prostredie.</li><li><strong>Fundamentálna atribučná chyba:</strong> v niektorých situáciách máme sklon preceňovať osobné príčiny správania druhých a podceňovať situáciu.</li></ul><p>Nejde o univerzálne pravidlo; vplyv majú kultúra, rola, dostupné informácie aj konkrétna situácia.</p>'},
+groups:{title:'Skupiny, normy a stereotypy',html:'<p>Skupiny poskytujú identitu, pravidlá a informácie. Môžu však vytvárať tlak na prispôsobenie.</p><ul><li><strong>Normatívny vplyv:</strong> prispôsobenie sa kvôli prijatiu alebo vyhnutiu sa odmietnutiu.</li><li><strong>Informačný vplyv:</strong> prispôsobenie sa, pretože druhých považujeme za zdroj informácií.</li><li><strong>Stereotyp:</strong> zovšeobecnená predstava; <strong>predsudok:</strong> hodnotiaci postoj; <strong>diskriminácia:</strong> konanie alebo nerovnaké zaobchádzanie.</li></ul><p>Kategórie môžu pomáhať triediť informácie, ale neumožňujú spoľahlivo predpovedať vlastnosti konkrétneho človeka.</p>'}
+};
+root.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-social]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});const t=topics[b.dataset.social];root.querySelector('#socialTopicPanel').innerHTML='<h3>'+t.title+'</h3>'+t.html;}));
+root.querySelectorAll('[data-social-choice]').forEach(b=>b.addEventListener('click',()=>{const f=root.querySelector('#socialActivityFeedback');f.textContent=b.dataset.socialChoice==='b'?'Presne: zatiaľ máme málo informácií. Aj iné možnosti môžu byť pravdivé; dôležité je nepliesť si domnienku s faktom.':'Toto je možné vysvetlenie, ale zatiaľ ho nevieme potvrdiť. Jedna udalosť má často viac príčin.';}));
+root.querySelector('#socialRevealContext').addEventListener('click',()=>{root.querySelector('#socialActivityFeedback').textContent='Možné okolnosti: šoféruje, má pracovné stretnutie, vybila sa mu batéria, potrebuje čas na premyslenie odpovede alebo správu len otvoril/a omylom. Bez ďalších informácií nevieme, ktorá možnosť platí.';});
+root.querySelectorAll('[data-empathy]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#socialEmpathyFeedback').textContent=b.dataset.empathy==='b'?'Táto odpoveď uznáva prežívanie a dáva druhému priestor. Je to podporná možnosť, nie jediná správna veta pre každú situáciu.':'Táto reakcia môže zľahčiť prežívanie alebo predčasne ponúknuť riešenie. Skús najprv overiť, čo druhý potrebuje.';}));
+root.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.group;root.querySelector('#socialGroupFeedback').textContent=v==='norm'?'To je normatívny vplyv: súhlas kvôli prijatiu alebo obave z vyčlenenia.':v==='info'?'To je informačný vplyv: súhlas, pretože skupinu považuješ za informovanejšiu.':'Oba vplyvy sa môžu kombinovať; rozhodnutie môže ovplyvniť aj neistota a situácia.';}));
+const labels={stereotype:'Stereotyp — zovšeobecnená predstava o skupine.',prejudice:'Predsudok — hodnotiaci postoj bez dostatočného poznania jednotlivca.',discrimination:'Diskriminácia — nerovnaké zaobchádzanie alebo konanie na základe skupinovej príslušnosti.'};
+root.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#socialSortFeedback').textContent=labels[b.dataset.sort];}));
+})();
+</script>
 </body></html>
