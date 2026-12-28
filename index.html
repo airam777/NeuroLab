@@ -801,7 +801,7 @@
 <div class="memoryActivities">
 <div class="memoryActivity">
 <h3>Experiment: vybav si slová</h3>
-<p>Krátka hra s pracovnou a epizodickou pamäťou. Zobrazíme sedem slov na niekoľko sekúnd, potom ich skryjeme. Skús si ich vybaviť bez nápovedy.</p>
+<p>Krátka hra s pracovnou a verbálnou pamäťou. Zobrazíme sedem slov na niekoľko sekúnd, potom ich skryjeme. Skús si ich vybaviť bez nápovedy.</p>
 <div id="memoryWordDisplay" class="memoryFact" aria-live="polite">Keď budeš pripravená, spusti pokus.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="primary" id="memoryWordStart">Spustiť pokus</button><button type="button" id="memoryWordReset">Reset</button></div>
 <label for="memoryWordAnswer">Napíš zapamätané slová (oddeľ ich čiarkou alebo novým riadkom)</label>
@@ -1755,7 +1755,7 @@ learning:{title:'Ako sa učiť efektívnejšie',html:'<p><strong>Aktívne vybavo
 function showTopic(key){const t=topics[key];if(!t)return;root.querySelector('#memoryTopicPanel').innerHTML='<h3>'+t.title+'</h3>'+t.html;root.querySelectorAll('[data-memory]').forEach(b=>{const active=b.dataset.memory===key;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});}
 root.querySelector('.memoryTabs').addEventListener('click',e=>{const b=e.target.closest('[data-memory]');if(b)showTopic(b.dataset.memory);});
 let wordTimer=null;const words=['kompas','jablko','most','sviečka','rieka','kľúč','oblak'];const display=root.querySelector('#memoryWordDisplay'),answer=root.querySelector('#memoryWordAnswer'),status=root.querySelector('#memoryWordStatus'),check=root.querySelector('#memoryWordCheck');
-function resetWords(){if(wordTimer)clearTimeout(wordTimer);wordTimer=null;display.textContent='Keď budeš pripravená, spusti pokus.';answer.value='';answer.disabled=true;check.disabled=true;status.textContent='';}
+function resetWords(){if(wordTimer)clearTimeout(wordTimer);wordTimer=null;display.textContent='Keď budeš pripravená, spusti pokus.';answer.value='';answer.disabled=true;check.disabled=true;status.textContent='';root.querySelector('#memoryWordStart').disabled=false;}
 root.querySelector('#memoryWordStart').addEventListener('click',()=>{resetWords();display.textContent=words.join(' · ');root.querySelector('#memoryWordStart').disabled=true;wordTimer=setTimeout(()=>{display.textContent='Slová sú skryté. Skús si ich vybaviť.';answer.disabled=false;check.disabled=false;answer.focus();root.querySelector('#memoryWordStart').disabled=false;},7000);});
 root.querySelector('#memoryWordReset').addEventListener('click',resetWords);
 check.addEventListener('click',()=>{const norm=s=>s.toLocaleLowerCase('sk').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();const entered=answer.value.split(/[\n,;]+/).map(norm).filter(Boolean);const unique=[...new Set(entered)];const found=words.filter(w=>unique.includes(norm(w)));const missing=words.filter(w=>!unique.includes(norm(w)));status.textContent='Rozpoznané slová: '+found.length+' zo 7. '+(found.length?'Podarilo sa vybaviť: '+found.join(', ')+'. ':'')+(missing.length?'Ešte chýbali: '+missing.join(', ')+'.':'Všetky slová si vybavila!');});
