@@ -419,6 +419,25 @@
 .personalityChoices button{width:100%;text-align:left;background:#17283d;color:#edf4ff;border:1px solid #3a526d;border-radius:11px;padding:12px;min-height:46px;cursor:pointer}
 .personalityFeedback{margin-top:12px;padding:12px;border-left:3px solid #70d6cf;background:#14283a;border-radius:8px;min-height:44px}
 @media(max-width:600px){.personalityLab{padding:14px;margin:18px 10px}.personalityTabs button{flex:1 1 44%;font-size:.9rem}}
+
+/* NeuroLab v40 – komunikácia a medziľudské vzťahy */
+.communicationLab{margin:28px auto;padding:22px;max-width:1180px;background:linear-gradient(145deg,#17283c,#101a2b);border:1px solid #405b70;border-radius:22px}
+.communicationLab .intro{color:#c1d0e3;line-height:1.65}
+.communicationTabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.communicationTabs button,.communicationAction{border:1px solid #45617e;background:#1a2c43;color:#edf4ff;border-radius:12px;padding:11px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.communicationTabs button.active,.communicationAction.primary{background:#236b70;border-color:#70d6cf}
+.communicationGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.communicationPanel,.communicationActivity{background:#0d1929;border:1px solid #2c435d;border-radius:16px;padding:17px;line-height:1.6}
+.communicationPanel h3,.communicationActivity h3{margin-top:0;color:#9ce3dc}
+.communicationPanel li{margin:8px 0}
+.communicationChoices{display:grid;gap:8px;margin:12px 0}
+.communicationChoices button{width:100%;text-align:left;background:#17283d;color:#edf4ff;border:1px solid #3a526d;border-radius:11px;padding:12px;min-height:46px;cursor:pointer}
+.communicationFeedback{margin-top:12px;padding:12px;border-left:3px solid #70d6cf;background:#14283a;border-radius:8px;min-height:44px}
+.communicationNote{font-size:.92rem;color:#b5c5d8;border-top:1px solid #31465f;margin-top:18px;padding-top:14px}
+.communicationRole{display:grid;gap:10px}
+.communicationRole label{display:grid;gap:5px;color:#d9e5f3}
+.communicationRole select,.communicationRole textarea{width:100%;padding:11px;border-radius:10px;background:#17283d;color:#edf4ff;border:1px solid #3a526d;font:inherit}
+@media(max-width:600px){.communicationLab{padding:14px;margin:18px 10px}.communicationTabs button{flex:1 1 44%;font-size:.9rem}}
 </style>
 </head>
 <body><div id="app"><header><h1>NeuroLab · Ľudský mozog 3D</h1><div class="sub">Anatomický model · interaktívne štúdium mozgových štruktúr</div></header>
@@ -837,6 +856,83 @@
 
 
 
+
+<section id="communicationLab" class="communicationLab">
+<h2>Laboratórium komunikácie a medziľudských vzťahov</h2>
+<p class="intro">Komunikácia nie je iba výmena slov. Zahŕňa počúvanie, interpretáciu, emócie, kontext, mocenské rozdiely aj hranice. V tomto laboratóriu budeme skúmať, ako viesť jasnejšie rozhovory, zvládať nezhody a rozpoznať rozdiel medzi rešpektujúcim presviedčaním a manipuláciou.</p>
+<div class="communicationTabs" role="group" aria-label="Témy komunikácie">
+<button type="button" class="active" data-communication="basics">Základy komunikácie</button>
+<button type="button" data-communication="listening">Aktívne počúvanie</button>
+<button type="button" data-communication="nonverbal">Neverbálna komunikácia</button>
+<button type="button" data-communication="conflict">Konflikty</button>
+<button type="button" data-communication="influence">Vplyv a presviedčanie</button>
+</div>
+<div class="communicationGrid">
+<div class="communicationPanel" id="communicationTopicPanel" aria-live="polite">
+<h3>Komunikácia ako obojstranný proces</h3>
+<p>Komunikácia zahŕňa odosielanie, prijímanie a spoločné vyjednávanie významu. Rovnaké slová môžu mať odlišný účinok podľa vzťahu, tónu, situácie a predchádzajúcich skúseností.</p>
+<ul><li>Obsah: čo doslova hovoríme.</li><li>Vzťahová rovina: čo komunikácia naznačuje o našom vzťahu.</li><li>Kontext: kde, kedy a za akých okolností rozhovor prebieha.</li></ul>
+<p><strong>Príklad:</strong> „Dobre.“ môže znamenať súhlas, ukončenie rozhovoru alebo neistotu — samotné slovo nestačí.</p>
+</div>
+<div class="communicationActivity">
+<h3>Simulácia rozhovoru: aktívne počúvanie</h3>
+<p>Blízky človek povie: „Mám pocit, že ma v poslednom čase nikto nepočúva.“ Ktorá reakcia najlepšie otvorí rozhovor?</p>
+<div class="communicationChoices" id="communicationListeningChoices">
+<button type="button" data-listen="a">„To nie je pravda, veď sa s tebou rozprávam.“</button>
+<button type="button" data-listen="b">„Znie to, že sa cítiš prehliadaný/á. Čo sa stalo?“</button>
+<button type="button" data-listen="c">„Mal/a by si sa menej zaoberať tým, čo si myslia ostatní.“</button>
+</div>
+<div class="communicationFeedback" id="communicationListeningFeedback" aria-live="polite">Vyber reakciu a preskúmaj, čo môže podporiť ďalší rozhovor.</div>
+</div>
+</div>
+<div class="communicationGrid" style="margin-top:14px">
+<div class="communicationActivity">
+<h3>Neverbálne signály: pozoruj, neuhádni</h3>
+<p>Počas rozhovoru človek odvráti pohľad a prekríži ruky. Čo z toho môžeme vyvodiť?</p>
+<div class="communicationChoices" id="communicationBodyChoices">
+<button type="button" data-body="a">Určite klame.</button>
+<button type="button" data-body="b">Určite sa nudí a nechce hovoriť.</button>
+<button type="button" data-body="c">Vidíme správanie, ale jeho príčina zostáva nejasná.</button>
+</div>
+<div class="communicationFeedback" id="communicationBodyFeedback" aria-live="polite">Jeden neverbálny signál nemá univerzálny význam.</div>
+</div>
+<div class="communicationActivity">
+<h3>Konflikt: potreba, nie útok</h3>
+<p>Predstav si, že druhý človek opakovane mešká a ty sa cítiš nerešpektovaný/á. Ktorá formulácia jasne vyjadrí dopad a potrebu?</p>
+<div class="communicationChoices" id="communicationConflictChoices">
+<button type="button" data-conflict="a">„Ty nikdy nerešpektuješ môj čas.“</button>
+<button type="button" data-conflict="b">„Keď čakám bez správy, som neistý/á. Potrebujem vedieť, ak sa zdržíš.“</button>
+<button type="button" data-conflict="c">„Už sa s tebou nedá nič plánovať.“</button>
+</div>
+<div class="communicationFeedback" id="communicationConflictFeedback" aria-live="polite">Skús formuláciu, ktorá opisuje konkrétne správanie, dopad a potrebu.</div>
+</div>
+</div>
+<div class="communicationGrid" style="margin-top:14px">
+<div class="communicationActivity">
+<h3>Presviedčanie alebo manipulácia?</h3>
+<p>Človek ti vysvetlí dôvody svojho návrhu, prizná aj jeho nevýhody a nechá ti čas rozhodnúť sa. Ako to najlepšie opísať?</p>
+<div class="communicationChoices" id="communicationInfluenceChoices">
+<button type="button" data-influence="ethical">Transparentné presviedčanie s rešpektom k slobodnému rozhodnutiu.</button>
+<button type="button" data-influence="manip">Manipulácia, pretože sa snaží zmeniť môj názor.</button>
+<button type="button" data-influence="unsure">Nedá sa rozhodnúť bez ďalšieho kontextu.</button>
+</div>
+<div class="communicationFeedback" id="communicationInfluenceFeedback" aria-live="polite">Všímaj si transparentnosť, možnosť odmietnuť a to, či sú dôležité informácie zamlčané.</div>
+</div>
+<div class="communicationActivity">
+<h3>Vytvor si vlastnú odpoveď</h3>
+<p>Vyber komunikačný cieľ a napíš jednu vetu, ktorú by si mohol/mohla použiť.</p>
+<div class="communicationRole">
+<label for="communicationGoal">Môj cieľ</label>
+<select id="communicationGoal"><option value="boundary">Nastaviť hranicu</option><option value="clarify">Vyjasniť nedorozumenie</option><option value="support">Podporiť druhého</option><option value="request">Požiadať o zmenu</option></select>
+<label for="communicationDraft">Moja veta</label>
+<textarea id="communicationDraft" rows="3" placeholder="Napríklad: Keď sa zmení plán, pomohlo by mi, keby si mi dal/a vedieť."></textarea>
+<button type="button" class="communicationAction primary" id="communicationBuild">Získať návrh formulácie</button>
+<div class="communicationFeedback" id="communicationDraftResult" aria-live="polite">Tvoj text sa spracuje iba v tejto ukážke; môžeš ho upraviť podľa vlastnej situácie.</div>
+</div>
+</div>
+</div>
+<p class="communicationNote"><strong>Vedecké a etické upozornenie:</strong> reč tela nie je spoľahlivý detektor klamstva ani priamy prístup k myšlienkam. Význam signálov závisí od osoby, kultúry, zdravotného stavu a kontextu. Zdravé presviedčanie umožňuje otázky, nesúhlas a slobodné odmietnutie. Nátlak, vyhrážky, klamanie a zámerné zamlčiavanie podstatných informácií nie sú férovou komunikáciou.</p>
+</section>
 <section id="personalityLab" class="personalityLab">
 <h2>Laboratórium osobnosti a individuálnych rozdielov</h2>
 <p class="intro">Prečo sa ľudia v rovnakej situácii správajú odlišne? Čo tvorí osobnosť, ako sa mení a do akej miery ju ovplyvňujú biologické predispozície, skúsenosti a prostredie? Budeme skúmať osobnosť bez nálepkovania a bez predstierania, že krátky dotazník dokáže človeka úplne opísať.</p>
@@ -2096,6 +2192,25 @@ root.querySelector('#personalityReflect').addEventListener('click',()=>{const na
 const situationText={safe:'V známom a bezpečnom prostredí môže byť jednoduchšie hovoriť spontánne a zapojiť sa. To však neznamená, že každý človek sa tak musí správať.',new:'Neistota a neznáme publikum môžu zvýšiť opatrnosť alebo napätie. Prejav ovplyvňuje aj skúsenosť, príprava a vnímaná bezpečnosť.',tired:'Únava a časový tlak môžu znížiť trpezlivosť, sústredenie či schopnosť regulovať emócie. Nie je fér zamieňať dočasný stav za stabilnú črtu.'};
 root.querySelectorAll('[data-situation]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#personalitySituationResult').textContent=situationText[b.dataset.situation];}));
 root.querySelectorAll('[data-psort]').forEach(b=>b.addEventListener('click',()=>{const out=root.querySelector('#personalitySortResult');out.textContent=b.dataset.psort==='state'?'Správne: nervozita pred skúškou je opísaná ako dočasný stav viazaný na situáciu. Ak by sa opakovala často, stále by bolo potrebné skúmať kontext.':b.dataset.psort==='trait'?'Jedna konkrétna epizóda nestačí na záver o stabilnej črte. Črta sa odhaduje z opakujúcich sa vzorcov v rôznych situáciách.':'Sociálna rola označuje napríklad rolu študenta, rodiča alebo kolegu. Výrok opisuje skôr momentálne prežívanie.';}));
+})();
+</script>
+
+<script>
+(function(){
+const root=document.getElementById('communicationLab');if(!root)return;
+const topics={
+basics:{title:'Základy komunikácie: obsah, vzťah a kontext',html:'<p>Komunikácia je proces, v ktorom ľudia vytvárajú a vyjednávajú význam. Nie je to iba odovzdanie informácie z bodu A do bodu B.</p><ul><li><strong>Obsah:</strong> doslovné slová a informácie.</li><li><strong>Vzťah:</strong> ako vnímame vzájomnú blízkosť, rešpekt či moc.</li><li><strong>Kontext:</strong> čas, prostredie, kultúrne normy a predchádzajúce udalosti.</li></ul><p>Pri nedorozumení pomáha overiť si význam: „Rozumiem tomu správne, že…?“</p>'},
+listening:{title:'Aktívne počúvanie: porozumieť pred odpoveďou',html:'<p>Aktívne počúvanie je súbor zručností, ktorými dávame najavo pozornosť a overujeme si porozumenie.</p><ul><li>Neprerušovať a neponáhľať sa s radou.</li><li>Parafrázovať: „Ak tomu dobre rozumiem…“</li><li>Pomenovať emóciu opatrne: „Znie to, že ťa to sklamalo — je to tak?“</li><li>Pýtať sa otvorene a rešpektovať, ak druhý nechce pokračovať.</li></ul><p>Počúvanie neznamená automatický súhlas.</p>'},
+nonverbal:{title:'Neverbálna komunikácia: signály v kontexte',html:'<p>Neverbálna komunikácia zahŕňa mimiku, gestá, držanie tela, vzdialenosť, hlas, tempo reči a očný kontakt.</p><ul><li>Signály sa navzájom dopĺňajú a môžu si odporovať.</li><li>Očný kontakt sa líši podľa kultúry, osobnosti a situácie.</li><li>Rovnaké gesto môže mať rôzne príčiny.</li><li>Jednotlivý signál neumožňuje spoľahlivo odhaliť klamstvo.</li></ul><p>Všímaj si zmenu oproti obvyklému správaniu človeka, ale nepovažuj ju za dôkaz konkrétnej emócie alebo úmyslu.</p>'},
+conflict:{title:'Konflikt: potreby, hranice a dohoda',html:'<p>Konflikt vzniká, keď sa stretnú odlišné potreby, ciele, interpretácie alebo záujmy. Nemusí znamenať zlyhanie vzťahu.</p><ul><li>Opisuj konkrétne správanie bez nálepiek.</li><li>Pomenúvaj vlastný dopad a potrebu.</li><li>Navrhni konkrétnu, realistickú dohodu.</li><li>Vypočuj druhú stranu a skontroluj, či je dohoda dobrovoľná.</li></ul><p>Ak je prítomný strach, vyhrážky alebo násilie, prioritou je bezpečie, nie spoločné vyjednávanie.</p>'},
+influence:{title:'Sociálny vplyv: presviedčanie a hranice',html:'<p>Presviedčanie je snaha ovplyvniť postoje alebo rozhodnutie pomocou dôvodov a komunikácie. Etická forma rešpektuje autonómiu druhej osoby.</p><ul><li><strong>Transparentnosť:</strong> otvorene uvádza dôvody aj relevantné nevýhody.</li><li><strong>Sloboda voľby:</strong> človek môže odmietnuť bez trestu alebo ponižovania.</li><li><strong>Možnosť overenia:</strong> tvrdenia sa dajú preveriť.</li><li><strong>Manipulatívne postupy:</strong> využívajú klamstvo, nátlak, umelú naliehavosť alebo zamlčanie dôležitých informácií.</li></ul><p>Samotný fakt, že niekto chce ovplyvniť názor, ešte automaticky neznamená manipuláciu. Rozhoduje spôsob a kontext.</p>'}
+};
+root.querySelectorAll('[data-communication]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-communication]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});const t=topics[b.dataset.communication];root.querySelector('#communicationTopicPanel').innerHTML='<h3>'+t.title+'</h3>'+t.html;}));
+root.querySelectorAll('[data-listen]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#communicationListeningFeedback').textContent=b.dataset.listen==='b'?'Táto reakcia odráža možné prežívanie a kladie otvorenú otázku. Dôležité je nepredpokladať, že sme emóciu trafili — druhý ju môže opraviť.':'Táto reakcia môže pôsobiť obranne alebo zľahčujúco a rozhovor uzavrieť skôr, než zistíme, čo druhý potrebuje.';}));
+root.querySelectorAll('[data-body]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#communicationBodyFeedback').textContent=b.dataset.body==='c'?'Presne: pozorujeme pohyb, nie jeho jednoznačnú príčinu. Môže ísť o únavu, zvyk, nepohodlie, sústredenie či množstvo iných dôvodov.':'Taký záver je príliš istý. Odvrátený pohľad ani prekrížené ruky samy osebe nedokazujú klamstvo či nezáujem.';}));
+root.querySelectorAll('[data-conflict]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#communicationConflictFeedback').textContent=b.dataset.conflict==='b'?'Táto formulácia opisuje konkrétnu situáciu, vlastný dopad a jasnú potrebu. Druhý človek má priestor reagovať a dohodnúť sa.':'Veta používa zovšeobecnenie alebo obvinenie, ktoré môže vyvolať obranu. Skús pomenovať konkrétnu udalosť a to, čo potrebuješ.';}));
+root.querySelectorAll('[data-influence]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.influence;root.querySelector('#communicationInfluenceFeedback').textContent=v==='ethical'?'Áno. Transparentné dôvody, priznanie nevýhod a sloboda rozhodnutia sú znaky férového presviedčania.':v==='manip'?'Zmena názoru sama osebe nie je manipulácia. Rozhodujú nátlak, klamstvo, zamlčovanie a obmedzenie slobodnej voľby.':'V reálnom živote treba poznať aj ďalšie okolnosti: či sú informácie pravdivé, či je možné odmietnuť a či neexistuje skrytý nátlak.';}));
+root.querySelector('#communicationBuild').addEventListener('click',()=>{const goal=root.querySelector('#communicationGoal').value,txt=root.querySelector('#communicationDraft').value.trim();const lead={boundary:'Chcem nastaviť hranicu rešpektujúco: ',clarify:'Chcem si overiť porozumenie: ',support:'Chcem prejaviť podporu: ',request:'Chcem požiadať o konkrétnu zmenu: '}[goal];root.querySelector('#communicationDraftResult').textContent=txt?'Možná úvodná formulácia: „'+lead+txt+'“ Skontroluj, či veta opisuje tvoju skúsenosť, je konkrétna a ponecháva priestor na odpoveď.':'Najprv napíš vlastnú vetu. Potom ti pomôžeme upraviť ju tak, aby bola jasná a rešpektujúca.';});
 })();
 </script>
 </body></html>
